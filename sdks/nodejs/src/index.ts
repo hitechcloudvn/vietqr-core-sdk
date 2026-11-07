@@ -2,6 +2,7 @@ export * from './emvco';
 export * from './banks';
 export * from './deeplink';
 export * from './quicklink';
+export * from './vnpay';
 export * from './integrations/express';
 export * from './integrations/nextjs';
 

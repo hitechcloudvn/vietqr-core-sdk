@@ -6,9 +6,19 @@ import (
 	"strings"
 )
 
-// GenerateQuickLink creates a self-hosted link-based QR image URL.
+// GenerateQuickLink creates a self-hosted link-based QR image URL (.png).
 // If baseURL is empty, it returns a relative path "/image/..." for use on your own domain.
 func GenerateQuickLink(baseURL, bankBinOrCode, account, template string, amount uint64, memo, accountName string) string {
+	return GenerateQuickLinkWithFormat(baseURL, bankBinOrCode, account, template, "png", amount, memo, accountName)
+}
+
+// GenerateQuickLinkSvg creates a self-hosted link-based SVG vector QR image URL (.svg).
+func GenerateQuickLinkSvg(baseURL, bankBinOrCode, account, template string, amount uint64, memo, accountName string) string {
+	return GenerateQuickLinkWithFormat(baseURL, bankBinOrCode, account, template, "svg", amount, memo, accountName)
+}
+
+// GenerateQuickLinkWithFormat creates a self-hosted link-based QR image URL with specified format ("png" or "svg").
+func GenerateQuickLinkWithFormat(baseURL, bankBinOrCode, account, template, format string, amount uint64, memo, accountName string) string {
 	base := strings.TrimRight(baseURL, "/")
 	if base == "" {
 		base = "/image"
@@ -19,7 +29,12 @@ func GenerateQuickLink(baseURL, bankBinOrCode, account, template string, amount 
 		tpl = "compact2"
 	}
 
-	res := fmt.Sprintf("%s/%s-%s-%s.png", base, bin, account, tpl)
+	ext := ".png"
+	if strings.ToLower(format) == "svg" {
+		ext = ".svg"
+	}
+
+	res := fmt.Sprintf("%s/%s-%s-%s%s", base, bin, account, tpl, ext)
 	var params []string
 
 	if amount > 0 {

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VietQR Studio - Trình Tạo Mã QR Thanh Toán & Standee Để Bàn</title>
+  <title>VietQR Studio - Trình Tạo & Quét Mã QR Thanh Toán (SVG & PNG Vector Engine)</title>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -631,29 +632,48 @@
       </div>
     </div>
 
-    <!-- Template Selector -->
-    <label style="margin-bottom: 8px;">Mẫu Khung QR (Template)</label>
-    <div class="template-grid">
-      <div class="template-card active" data-template="ptn">
-        <div class="template-name">Chuẩn PTN</div>
-        <div class="template-sub">Full Màu</div>
+    <!-- Template Selector (7 Modern Official Templates) -->
+    <label style="margin-bottom: 8px; font-weight: 700;">Mẫu Khung VietQR (Hỗ trợ Vector SVG & Raster PNG)</label>
+    <div class="template-grid" style="grid-template-columns: repeat(4, 1fr);">
+      <div class="template-card active" data-template="compact2">
+        <div class="template-name">Banner Chuẩn 2</div>
+        <div class="template-sub">compact2 (Khuyên Dùng)</div>
       </div>
       <div class="template-card" data-template="compact">
-        <div class="template-name">Thu Gọn</div>
+        <div class="template-name">Thẻ Tinh Gọn</div>
         <div class="template-sub">compact</div>
       </div>
-      <div class="template-card" data-template="qronly">
-        <div class="template-name">Chỉ Mã QR</div>
-        <div class="template-sub">qronly</div>
+      <div class="template-card" data-template="qr_only">
+        <div class="template-name">Mã QR Thuần</div>
+        <div class="template-sub">qr_only</div>
       </div>
-      <div class="template-card" data-template="default">
-        <div class="template-name">Chuẩn Khung</div>
-        <div class="template-sub">default</div>
+      <div class="template-card" data-template="print">
+        <div class="template-name">In Ấn Standee</div>
+        <div class="template-sub">print (A4/A5)</div>
       </div>
-      <div class="template-card" data-template="standee">
-        <div class="template-name">Standee Card</div>
-        <div class="template-sub">standee</div>
+      <div class="template-card" data-template="loax">
+        <div class="template-name">LoaX Soundbox</div>
+        <div class="template-sub">loax (Báo Tiền)</div>
       </div>
+      <div class="template-card" data-template="vietqr_pro">
+        <div class="template-name">Doanh Nghiệp Pro</div>
+        <div class="template-sub">vietqr_pro (Gold)</div>
+      </div>
+      <div class="template-card" data-template="payos">
+        <div class="template-name">payOS Tối Giản</div>
+        <div class="template-sub">payos (Indigo)</div>
+      </div>
+    </div>
+
+    <!-- QR Image Upload & Paste Scanner Section -->
+    <div class="section-heading" style="margin-top: 18px;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+      Quét / Tải Lên / Dán Mã QR (Trích Xuất Thông Tin Thụ Hưởng)
+    </div>
+    <div class="file-dropzone" id="qrScanDropzone" style="margin-bottom: 20px; padding: 18px; background: #f0fdf4; border-color: #86efac; border-style: dashed;">
+      <input type="file" id="qrScanInput" accept="image/*" style="display: none;">
+      <div style="font-weight: 700; color: #166534; font-size: 13px;">Kéo thả ảnh QR vào đây, bấm để tải ảnh, hoặc nhấn Ctrl + V để DÁN ảnh trực tiếp từ bộ nhớ tạm (Clipboard)</div>
+      <div style="font-size: 12px; color: #15803d; margin-top: 4px;">Hỗ trợ EMVCo TLV & CRC16-CCITT, trích xuất: Ngân hàng, Số tài khoản, Chủ tài khoản, Số tiền, Nội dung</div>
     </div>
 
     <div class="section-heading">
@@ -663,7 +683,11 @@
 
     <div class="form-grid">
       <div class="form-group full">
-        <label for="bankSelect">Ngân hàng thụ hưởng</label>
+        <label for="bankSearch">Tìm kiếm ngân hàng nhanh (Prefix search: Tên, Mã BIN, Tên viết tắt)</label>
+        <input type="text" id="bankSearch" placeholder="Gõ tìm kiếm: MB, VCB, 970422, Techcom, Viettin, Ngoai thuong..." autocomplete="off">
+      </div>
+      <div class="form-group full">
+        <label for="bankSelect">Ngân hàng thụ hưởng đã chọn</label>
         <select id="bankSelect">
           <option value="TPB" selected>TPBank (Ngân hàng TMCP Tiên Phong)</option>
           <option value="VCB">Vietcombank (Ngân hàng Ngoại Thương)</option>
@@ -806,13 +830,26 @@
       <label for="scaleRange">Độ phân giải / Kích thước: <span id="scaleVal">8x</span></label>
       <input type="range" id="scaleRange" min="5" max="14" value="8" step="1">
     </div>
+
+    <!-- Format Selector -->
+    <div class="form-group" style="margin-top: 14px;">
+      <label>Định Dạng Hiển Thị &amp; Tải Về (Format Engine)</label>
+      <div class="radio-group" style="grid-template-columns: 1fr 1fr;">
+        <div class="mode-pill active" data-fmt="svg" id="fmtSvg">
+          <span>SVG Vector (Siêu Nét, Vô Hạn Phóng To)</span>
+        </div>
+        <div class="mode-pill" data-fmt="png" id="fmtPng">
+          <span>PNG Raster (Ảnh Bitmap Chuẩn)</span>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- RIGHT: Sticky Preview & Actions -->
   <div class="preview-sticky">
     <div class="preview-box">
       <div class="qr-container">
-        <img id="qrPreview" src="/img?bank=TPB&acc=69238686888&amount=500000&template=ptn" alt="VietQR Preview">
+        <img id="qrPreview" src="/image/970422-69238686888-compact2.svg?amount=500000" alt="VietQR Preview">
         <div class="qr-meta">
           <span id="qrDim">...</span>
           <span id="qrSize">Đang tạo...</span>
@@ -828,29 +865,37 @@
       </div>
 
       <div class="action-grid">
-        <button type="button" class="btn btn-primary" id="btnDownload">
+        <button type="button" class="btn btn-primary" id="btnDownloadSvg" style="background: #047857;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-          Tải Ảnh PNG
+          Tải Vector SVG (.svg)
+        </button>
+        <button type="button" class="btn btn-primary" id="btnDownload" style="background: #0284c7;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Tải Ảnh PNG (.png)
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnCopySvgUrl">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+          Copy Link .SVG
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnCopyPngUrl">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          Copy Link .PNG
         </button>
         <button type="button" class="btn btn-secondary" id="btnPrintStandee">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           In Ấn Standee
         </button>
-        <button type="button" class="btn btn-secondary" id="btnCopyHtml">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          Mã Nhúng HTML
-        </button>
-        <button type="button" class="btn btn-secondary" id="btnCopyMarkdown">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
-          Markdown Embed
-        </button>
         <button type="button" class="btn btn-secondary" id="btnCopyPayload">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          EMVCo String
+          Sao Chép EMVCo
         </button>
         <button type="button" class="btn btn-secondary" id="btnCopyDeeplink">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
           App Deeplink
+        </button>
+        <button type="button" class="btn btn-secondary" id="btnCopyHtml">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Mã Nhúng HTML
         </button>
         <a href="#" target="_blank" class="btn btn-secondary" id="btnOpenWebHub" style="grid-column: 1 / -1;">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -895,6 +940,7 @@
   var purposeOnline = document.getElementById('purposeOnline');
   var purposeStandee = document.getElementById('purposeStandee');
   var templateCards = document.querySelectorAll('.template-card');
+  var bankSearch = document.getElementById('bankSearch');
   var bankSelect = document.getElementById('bankSelect');
   var accInput = document.getElementById('accInput');
   var nameInput = document.getElementById('nameInput');
@@ -911,17 +957,25 @@
   var qrDim = document.getElementById('qrDim');
   var qrSize = document.getElementById('qrSize');
   var directUrlInput = document.getElementById('directUrlInput');
-  var btnCopyDirectUrl = document.getElementById('btnCopyDirectUrl');
+  var btnDownloadSvg = document.getElementById('btnDownloadSvg');
   var btnDownload = document.getElementById('btnDownload');
+  var btnCopySvgUrl = document.getElementById('btnCopySvgUrl');
+  var btnCopyPngUrl = document.getElementById('btnCopyPngUrl');
+  var btnCopyDirectUrl = document.getElementById('btnCopyDirectUrl');
   var btnPrintStandee = document.getElementById('btnPrintStandee');
   var btnCopyPayload = document.getElementById('btnCopyPayload');
   var btnCopyDeeplink = document.getElementById('btnCopyDeeplink');
   var btnCopyHtml = document.getElementById('btnCopyHtml');
-  var btnCopyMarkdown = document.getElementById('btnCopyMarkdown');
   var btnOpenWebHub = document.getElementById('btnOpenWebHub');
   var toast = document.getElementById('toast');
   var toastText = document.getElementById('toastText');
   var appScroller = document.getElementById('appScroller');
+
+  var fmtSvg = document.getElementById('fmtSvg');
+  var fmtPng = document.getElementById('fmtPng');
+
+  var qrScanDropzone = document.getElementById('qrScanDropzone');
+  var qrScanInput = document.getElementById('qrScanInput');
 
   var modeAuto = document.getElementById('modeAuto');
   var modeNone = document.getElementById('modeNone');
@@ -935,7 +989,8 @@
   var logoFileInput = document.getElementById('logoFileInput');
 
   var currentPurpose = 'online';
-  var currentTemplate = 'ptn';
+  var currentTemplate = 'compact2';
+  var currentFormat = 'svg';
   var currentMode = 'auto';
   var uploadedLogoFile = null;
   var debounceTimer = null;
@@ -946,7 +1001,146 @@
     if (toastTimer) clearTimeout(toastTimer);
     toastText.textContent = msg;
     toast.classList.add('show');
-    toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2200);
+    toastTimer = setTimeout(function() { toast.classList.remove('show'); }, 2400);
+  }
+
+  // Format Switcher (SVG vs PNG)
+  if (fmtSvg && fmtPng) {
+    fmtSvg.addEventListener('click', function() {
+      currentFormat = 'svg';
+      fmtSvg.classList.add('active');
+      fmtPng.classList.remove('active');
+      triggerRefresh();
+    });
+    fmtPng.addEventListener('click', function() {
+      currentFormat = 'png';
+      fmtPng.classList.add('active');
+      fmtSvg.classList.remove('active');
+      triggerRefresh();
+    });
+  }
+
+  // QR Image Drag-and-Drop, Upload, and Paste (Ctrl+V) Scanner
+  if (qrScanDropzone && qrScanInput) {
+    qrScanDropzone.addEventListener('click', function() {
+      qrScanInput.click();
+    });
+    qrScanInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        handleImageScan(this.files[0]);
+      }
+    });
+
+    qrScanDropzone.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      qrScanDropzone.style.background = '#dcfce7';
+    });
+    qrScanDropzone.addEventListener('dragleave', function() {
+      qrScanDropzone.style.background = '#f0fdf4';
+    });
+    qrScanDropzone.addEventListener('drop', function(e) {
+      e.preventDefault();
+      qrScanDropzone.style.background = '#f0fdf4';
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleImageScan(e.dataTransfer.files[0]);
+      }
+    });
+
+    window.addEventListener('paste', function(e) {
+      if (e.clipboardData && e.clipboardData.items) {
+        for (var i = 0; i < e.clipboardData.items.length; i++) {
+          var item = e.clipboardData.items[i];
+          if (item.type.indexOf('image') !== -1) {
+            var file = item.getAsFile();
+            if (file) {
+              handleImageScan(file);
+              showToast('Đang quét mã QR từ ảnh dán...');
+              break;
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function handleImageScan(file) {
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        var imgData = ctx.getImageData(0, 0, img.width, img.height);
+        if (window.jsQR) {
+          var code = jsQR(imgData.data, img.width, img.height);
+          if (code && code.data) {
+            decodePayloadAndPopulate(code.data);
+            return;
+          }
+        }
+        showToast('Không quét được mã QR. Vui lòng thử ảnh rõ nét hơn.');
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function decodePayloadAndPopulate(payloadStr) {
+    fetch('/api/v1/decode', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ payload: payloadStr })
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(decoded) {
+      if (decoded && (decoded.account || decoded.bin)) {
+        if (decoded.bin) {
+          for (var i = 0; i < bankSelect.options.length; i++) {
+            if (bankSelect.options[i].value === decoded.bin) {
+              bankSelect.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (decoded.account) accInput.value = decoded.account;
+        if (decoded.amount) amountInput.value = decoded.amount;
+        if (decoded.memo) memoInput.value = decoded.memo;
+        if (decoded.merchant_name) nameInput.value = decoded.merchant_name;
+        showToast('Đã trích xuất thông tin: ' + (decoded.merchant_name || decoded.account));
+        triggerRefresh();
+      } else {
+        showToast('Mã QR không đúng chuẩn VietQR EMVCo.');
+      }
+    })
+    .catch(function() {
+      showToast('Lỗi khi phân tích chuỗi VietQR.');
+    });
+  }
+
+  // Bank Prefix Search
+  if (bankSearch) {
+    bankSearch.addEventListener('input', function() {
+      var q = this.value.trim();
+      if (!q) return;
+      fetch('/api/v1/banks/search?q=' + encodeURIComponent(q) + '&limit=5')
+        .then(function(r) { return r.json(); })
+        .then(function(banks) {
+          if (banks && banks.length > 0) {
+            var best = banks[0];
+            for (var i = 0; i < bankSelect.options.length; i++) {
+              var optVal = bankSelect.options[i].value.toUpperCase();
+              if (optVal === best.code.toUpperCase() || optVal === best.bin) {
+                bankSelect.selectedIndex = i;
+                triggerRefresh();
+                break;
+              }
+            }
+          }
+        });
+    });
   }
 
   function setPurpose(purpose) {
@@ -954,13 +1148,13 @@
     if (purpose === 'online') {
       purposeOnline.classList.add('active');
       purposeStandee.classList.remove('active');
-      if (currentTemplate === 'standee') {
-        setTemplate('ptn');
+      if (currentTemplate === 'print') {
+        setTemplate('compact2');
       }
     } else {
       purposeStandee.classList.add('active');
       purposeOnline.classList.remove('active');
-      setTemplate('standee');
+      setTemplate('print');
     }
   }
 
@@ -976,15 +1170,6 @@
         card.classList.remove('active');
       }
     });
-    if (tmpl === 'standee') {
-      purposeStandee.classList.add('active');
-      purposeOnline.classList.remove('active');
-      footerFields.style.display = 'none';
-    } else if (tmpl === 'ptn' || tmpl === 'sepay' || tmpl === 'qronly') {
-      footerFields.style.display = 'none';
-    } else {
-      footerFields.style.display = 'grid';
-    }
     triggerRefresh();
   }
 
@@ -1076,9 +1261,9 @@
     var params = new URLSearchParams();
     params.append('bank', bank);
     params.append('acc', acc);
-    if (name) params.append('name', name);
+    if (name) params.append('accountName', name);
     if (amount > 0) params.append('amount', amount);
-    if (memo) params.append('des', memo);
+    if (memo) params.append('addInfo', memo);
     params.append('template', currentTemplate);
     if (!showInfo) params.append('showinfo', 'false');
     if (!fullAcc) params.append('fullacc', 'false');
@@ -1086,11 +1271,6 @@
     if (f2) params.append('footer2', f2);
     params.append('scale', scale);
 
-    if (currentMode === 'text') {
-      params.append('badge', badgeText.value || 'PAY');
-    } else if (currentMode === 'none') {
-      params.append('badge', 'none');
-    }
     return {
       bank: bank,
       acc: acc,
@@ -1109,7 +1289,8 @@
 
   function updateLinks() {
     var p = buildParams();
-    var directImgUrl = window.location.origin + '/img?' + p.queryParams.toString();
+    var ext = currentFormat === 'svg' ? '.svg' : '.png';
+    var directImgUrl = window.location.origin + '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + ext + '?' + p.queryParams.toString();
     directUrlInput.value = directImgUrl;
 
     var hubUrl = '/qr/pay?ba=' + encodeURIComponent(p.acc) + '@' + encodeURIComponent(p.bank) + '&am=' + p.amount;
@@ -1123,82 +1304,104 @@
     updateLinks();
     var p = buildParams();
 
-    if (currentMode === 'image' && uploadedLogoFile) {
-      var formData = new FormData();
-      formData.append('bank', p.bank);
-      formData.append('acc', p.acc);
-      formData.append('name', p.name);
-      formData.append('amount', p.amount);
-      formData.append('des', p.memo);
-      formData.append('template', p.template);
-      formData.append('showinfo', p.showInfo ? 'true' : 'false');
-      formData.append('fullacc', p.fullAcc ? 'true' : 'false');
-      formData.append('footer1', p.f1);
-      formData.append('footer2', p.f2);
-      formData.append('scale', p.scale);
-      formData.append('logo', uploadedLogoFile);
+    var ext = currentFormat === 'svg' ? '.svg' : '.png';
+    var url = '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + ext + '?' + p.queryParams.toString();
 
-      fetch('/img', { method: 'POST', body: formData })
-        .then(function(res) {
-          if (!res.ok) throw new Error('API Error');
-          return res.blob();
-        })
-        .then(applyBlob)
-        .catch(function(err) {
-          qrPreview.classList.remove('loading');
-        });
-    } else {
-      var url = '/img?' + p.queryParams.toString();
-      fetch(url)
-        .then(function(res) {
-          if (!res.ok) throw new Error('API Error');
-          return res.blob();
-        })
-        .then(applyBlob)
-        .catch(function(err) {
-          qrPreview.classList.remove('loading');
-        });
-    }
+    fetch(url)
+      .then(function(res) {
+        if (!res.ok) throw new Error('API Error');
+        return res.blob();
+      })
+      .then(applyBlob)
+      .catch(function(err) {
+        qrPreview.classList.remove('loading');
+      });
   }
 
   function applyBlob(blob) {
     if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
     currentBlobUrl = URL.createObjectURL(blob);
     qrPreview.onload = function() {
-      qrDim.textContent = this.naturalWidth + ' × ' + this.naturalHeight + ' px';
-      qrSize.textContent = (blob.size / 1024).toFixed(1) + ' KB (Tốc độ cao)';
+      qrDim.textContent = currentFormat.toUpperCase() + ' Vector Render';
+      qrSize.textContent = (blob.size / 1024).toFixed(1) + ' KB (In-Memory Engine)';
       qrPreview.classList.remove('loading');
     };
     qrPreview.src = currentBlobUrl;
   }
 
+  if (btnDownloadSvg) {
+    btnDownloadSvg.addEventListener('click', function() {
+      var p = buildParams();
+      var url = '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + '.svg?' + p.queryParams.toString();
+      fetch(url)
+        .then(function(r) { return r.blob(); })
+        .then(function(blob) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'vietqr-' + p.bank.toLowerCase() + '-' + p.acc + '.svg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          showToast('Đang tải file SVG Vector...');
+        });
+    });
+  }
+
   btnDownload.addEventListener('click', function() {
-    if (!currentBlobUrl) return;
-    var a = document.createElement('a');
-    a.href = currentBlobUrl;
-    a.download = 'vietqr-' + bankSelect.value.toLowerCase() + '-' + accInput.value + '.png';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    showToast('Đang tải ảnh xuống máy...');
+    var p = buildParams();
+    var url = '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + '.png?' + p.queryParams.toString();
+    fetch(url)
+      .then(function(r) { return r.blob(); })
+      .then(function(blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'vietqr-' + p.bank.toLowerCase() + '-' + p.acc + '.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Đang tải file PNG...');
+      });
   });
 
   btnPrintStandee.addEventListener('click', function() {
-    if (currentTemplate !== 'standee') {
-      setTemplate('standee');
+    if (currentTemplate !== 'print') {
+      setTemplate('print');
       setTimeout(function() { window.print(); }, 300);
     } else {
       window.print();
     }
   });
 
-  btnCopyDirectUrl.addEventListener('click', function() {
-    var p = buildParams();
-    var dl = window.location.origin + '/img?' + p.queryParams.toString();
-    navigator.clipboard.writeText(dl).then(function() {
-      showToast('Đã sao chép URL ảnh trực tiếp!');
+  if (btnCopySvgUrl) {
+    btnCopySvgUrl.addEventListener('click', function() {
+      var p = buildParams();
+      var dl = window.location.origin + '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + '.svg?' + p.queryParams.toString();
+      navigator.clipboard.writeText(dl).then(function() {
+        showToast('Đã sao chép link .SVG Vector!');
+      });
     });
-  });
+  }
+
+  if (btnCopyPngUrl) {
+    btnCopyPngUrl.addEventListener('click', function() {
+      var p = buildParams();
+      var dl = window.location.origin + '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + '.png?' + p.queryParams.toString();
+      navigator.clipboard.writeText(dl).then(function() {
+        showToast('Đã sao chép link .PNG!');
+      });
+    });
+  }
+
+  if (btnCopyDirectUrl) {
+    btnCopyDirectUrl.addEventListener('click', function() {
+      var p = buildParams();
+      var ext = currentFormat === 'svg' ? '.svg' : '.png';
+      var dl = window.location.origin + '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + ext + '?' + p.queryParams.toString();
+      navigator.clipboard.writeText(dl).then(function() {
+        showToast('Đã sao chép URL ảnh trực tiếp!');
+      });
+    });
+  }
 
   btnCopyDeeplink.addEventListener('click', function() {
     var p = buildParams();
@@ -1212,7 +1415,7 @@
 
   btnCopyPayload.addEventListener('click', function() {
     var p = buildParams();
-    fetch('/api/pay?bank=' + encodeURIComponent(p.bank) + '&acc=' + encodeURIComponent(p.acc) + '&amount=' + p.amount + '&memo=' + encodeURIComponent(p.memo) + '&name=' + encodeURIComponent(p.name))
+    fetch('/api/v1/generate?bank=' + encodeURIComponent(p.bank) + '&account=' + encodeURIComponent(p.acc) + '&amount=' + p.amount + '&memo=' + encodeURIComponent(p.memo) + '&name=' + encodeURIComponent(p.name))
       .then(function(r) { return r.json(); })
       .then(function(d) {
         if (d && d.payload) {
@@ -1225,7 +1428,7 @@
 
   btnCopyHtml.addEventListener('click', function() {
     var p = buildParams();
-    var imgUrl = window.location.origin + '/img?' + p.queryParams.toString();
+    var imgUrl = window.location.origin + '/image/' + encodeURIComponent(p.bank) + '-' + encodeURIComponent(p.acc) + '-' + encodeURIComponent(p.template) + '.svg?' + p.queryParams.toString();
     var payUrl = window.location.origin + '/qr/pay?ba=' + p.acc + '@' + p.bank + '&am=' + p.amount + '&tn=' + encodeURIComponent(p.memo);
     var embedHtml = '<a href="' + payUrl + '" target="_blank"><img src="' + imgUrl + '" alt="VietQR ' + p.bank + '" width="300" style="border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,0.15);"/></a>';
     navigator.clipboard.writeText(embedHtml).then(function() {

@@ -48,8 +48,14 @@ namespace VietQR.Core
             return EMVCo.Build(bin, _account, _amount, _memo, _accountName, _serviceType);
         }
 
-        public string ToQuickLink(string template = "compact2", string baseUrl = "/image") =>
-            QuickLink.Generate(_bank, _account, _amount, _memo, _accountName, template, baseUrl);
+        public string ToQuickLink(string template = "compact2", string baseUrl = "/image", string format = "png") =>
+            QuickLink.Generate(_bank, _account, _amount, _memo, _accountName, template, baseUrl, format);
+
+        public string ToSvgUrl(string template = "compact2", string baseUrl = "/image") =>
+            QuickLink.Generate(_bank, _account, _amount, _memo, _accountName, template, baseUrl, "svg");
+
+        public string ToPngUrl(string template = "compact2", string baseUrl = "/image") =>
+            QuickLink.Generate(_bank, _account, _amount, _memo, _accountName, template, baseUrl, "png");
 
         public string ToDeeplink(string appId, bool forIos = false) =>
             Deeplink.Generate(appId, _bank, _account, _amount, _memo, forIos);

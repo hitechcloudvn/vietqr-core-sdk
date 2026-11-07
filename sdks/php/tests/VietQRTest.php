@@ -38,6 +38,20 @@ class VietQRTest extends TestCase
             ->toQuickLink('compact2', 'https://qr.mydomain.vn');
 
         $this->assertStringStartsWith('https://qr.mydomain.vn/970422-0352350917-compact2.png', $link);
+
+        $svgLink = VietQR::create('MB', '0352350917')
+            ->withAmount(25000)
+            ->toSvgUrl('compact2', 'https://qr.mydomain.vn');
+
+        $this->assertStringStartsWith('https://qr.mydomain.vn/970422-0352350917-compact2.svg', $svgLink);
+    }
+
+    public function testVNPayGateway(): void
+    {
+        $vnpay = new \VietQR\VNPay('TESTTMN', 'SECRETKEY1234567890', true);
+        $url = $vnpay->buildPaymentUrl(100000, 'Test PHP VNPay', 'ORDER001', '127.0.0.1', 'https://site.vn/cb', 'NCB');
+        $this->assertStringContainsString('vnp_Amount=10000000', $url);
+        $this->assertStringContainsString('vnp_SecureHash=', $url);
     }
 
     public function testLaravelIntegration(): void

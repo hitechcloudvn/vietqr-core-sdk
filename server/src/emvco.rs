@@ -353,6 +353,11 @@ pub struct DecodedVietQr {
     pub amount: Option<i64>,
     pub memo: Option<String>,
     pub merchant_name: Option<String>,
+    pub merchant_city: Option<String>,
+    pub mcc: Option<String>,
+    pub point_of_initiation: Option<String>,
+    pub terminal_id: Option<String>,
+    pub reference_label: Option<String>,
     pub currency: Option<String>,
     pub country: Option<String>,
     pub service_code: Option<String>,
@@ -370,6 +375,11 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
             amount: None,
             memo: None,
             merchant_name: None,
+            merchant_city: None,
+            mcc: None,
+            point_of_initiation: None,
+            terminal_id: None,
+            reference_label: None,
             currency: None,
             country: None,
             service_code: None,
@@ -388,6 +398,11 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
     let mut amount = None;
     let mut memo = None;
     let mut merchant_name = None;
+    let mut merchant_city = None;
+    let mut mcc = None;
+    let mut point_of_initiation = None;
+    let mut terminal_id = None;
+    let mut reference_label = None;
     let mut currency = None;
     let mut country = None;
     let mut service_code = None;
@@ -406,8 +421,9 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
         let val = std::str::from_utf8(&bytes[val_start..val_end]).unwrap_or("");
 
         match tag {
-            "38" => {
-                // Parse sub-TLVs in Tag 38
+            "01" => point_of_initiation = Some(val.to_string()),
+            "26" | "38" => {
+                // Parse sub-TLVs in Tag 26 / 38
                 let mut sub_idx = 0;
                 let sub_bytes = val.as_bytes();
                 while sub_idx + 4 <= sub_bytes.len() {
@@ -439,12 +455,13 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
                     sub_idx = send;
                 }
             }
+            "52" => mcc = Some(val.to_string()),
             "53" => currency = Some(val.to_string()),
             "54" => amount = val.parse().ok(),
             "58" => country = Some(val.to_string()),
             "59" => merchant_name = Some(val.to_string()),
+            "60" => merchant_city = Some(val.to_string()),
             "62" => {
-                // Tag 08 in 62 is memo
                 let mut midx = 0;
                 let mbytes = val.as_bytes();
                 while midx + 4 <= mbytes.len() {
@@ -454,8 +471,12 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
                     let mend = mstart + mlen;
                     if mend > mbytes.len() { break; }
                     let mval = std::str::from_utf8(&mbytes[mstart..mend]).unwrap_or("");
-                    if mtag == "08" {
-                        memo = Some(mval.to_string());
+                    match mtag {
+                        "01" => reference_label = Some(mval.to_string()),
+                        "05" => reference_label = Some(mval.to_string()),
+                        "07" => terminal_id = Some(mval.to_string()),
+                        "08" => memo = Some(mval.to_string()),
+                        _ => {}
                     }
                     midx = mend;
                 }
@@ -472,6 +493,11 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
         amount,
         memo,
         merchant_name,
+        merchant_city,
+        mcc,
+        point_of_initiation,
+        terminal_id,
+        reference_label,
         currency,
         country,
         service_code,

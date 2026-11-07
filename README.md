@@ -40,14 +40,15 @@ Engineered for **PaaS & SaaS architectures**, it operates with **100% self-hoste
 | Feature | Description |
 | :--- | :--- |
 | **Zero 3rd-Party Calls** | 100% of bank logos (62+ banks), brand badges, and fonts are hosted locally. Zero external dependency on `img.vietqr.io` or `cdn.vietqr.io`. |
-| **Custom Domain Ready** | Automatic generation of image QuickLinks (`/image/{bin}-{acc}-{template}.png`) and Deeplink Hubs (`/qr/pay`) on your own branded domain. |
+| **Vector SVG Engine & PNG**| High-precision SVG rendering (`.svg`) with embedded vector paths, crisp typography, and base64 bank logos. Seamlessly coexists with high-speed raster PNG (`.png`). |
+| **7 Card Templates** | `compact2` (default), `compact`, `qr_only`, `print`, `loax`, `vietqr_pro`, and `payos`. Custom themes auto-map to `compact2`; unknown/casing mismatches fallback to `compact`. |
+| **Custom Domain & Flexible Routing** | Full compatibility with `/image/<BANK_ID>-<ACCOUNT_NO>-<TEMPLATE>.(svg|png)`, `/image/<BANK_ID>-<ACCOUNT_NO>.(svg|png)`, and legacy routes `/<BANK_ID>/<ACCOUNT_NO>/<AMOUNT>/<DESC>/<TEMPLATE>.<MEDIA>`. |
+| **Smart Raster-to-SVG Redirect** | `REDIRECT_RASTER_TO_SVG=true` automatically redirects desktop and non-mobile browsers to ultra-sharp `.svg` while preserving PNG for mobile WebView compatibility. |
 | **Ultra-Fast Gateway Engine** | Built in **Rust (Axum + Tokio)**. Capable of handling 50,000+ requests/sec with < 50MB RAM footprint. |
-| **Polyglot SDKs (13 Languages)**| Native client libraries in **Rust**, **Go**, **Node.js/TypeScript**, **PHP**, **Java**, **Python**, **.NET C#**, **C (C99)**, **C++ (C++17)**, **Dart/Flutter**, **Kotlin**, **Swift**, and **Ruby**. |
-| **Multi-QR Standards** | VietQR (NAPAS 247), VNPay-QR, MoMo QR, ZaloPay QR, ShopeePay QR, and EVN QR. |
-| **Multi-Arch & Multi-OS** | Windows, Linux, and macOS supported across `x86`, `x64`, `ARMv7`, and `ARM64`. All builds handled via GitHub CI/CD matrix. |
-| **Rich Card Templates** | 5 layout designs: `compact`, `compact2`, `qr_only`, `standee`, and `sepay`. |
+| **Polyglot SDKs (55+ Languages)**| Native client libraries across **55+ programming languages** (Rust, Go, Node.js/TypeScript, PHP/Laravel, Python, C# .NET, Java, Kotlin, Swift, Ruby, Dart/Flutter, C, C++, Scala, Groovy, Clojure, Elixir, Erlang, Haskell, OCaml, F#, R, Julia, Lua, Perl, Zig, Nim, Crystal, D, Pascal, Fortran, V, Racket, Common Lisp, Scheme, Tcl, Ada, Prolog, Bash, PowerShell, Objective-C, Solidity, WASM, AWK, Haxe, VB.NET, Elm, PureScript, CoffeeScript, ReScript, Apex, ActionScript, Vyper, Ballerina, Smalltalk). |
+| **VNPay v2.1.0 Gateway** | Official VNPay v2.1.0 HMAC-SHA512 checkout payment URL generator and IPN return validation. |
+| **Interactive Studio & QR Scanner** | Drag-drop, paste, or upload QR images to extract account, bank, and amount via client-side `jsQR` and server-side `/api/v1/decode`. Real-time prefix search for banks. |
 | **44+ Banking & Wallet Deeplinks** | Direct URL schemes and Android intent URIs for 44+ Vietnamese mobile banking and wallet apps on iOS and Android. |
-| **Enterprise Production Ready**| Complete Systemd unit, automated Linux installer, multi-stage Dockerfile, Docker Compose with automated Let's Encrypt SSL via Caddy/Nginx. |
 
 ---
 
@@ -146,15 +147,45 @@ sudo journalctl -u vietqr -f
 
 ## 🔗 QuickLinks & Deeplinks (Zero 3rd-Party)
 
-### 1. Direct Image Embedding via URL
-Embed payment QR codes directly into invoices, e-commerce checkouts, and emails:
+### 1. Vector SVG & High-Res PNG Image Endpoints
+Embed crisp vector or high-speed raster QR codes directly into invoices, web apps, emails, and PDFs:
+
+**Modern SVG Vector Route:**
 ```html
-<img src="https://qr.yourdomain.com/image/970436-1234567890-compact2.png?amount=100000&addInfo=ORDER100&accountName=NGUYEN+VAN+A" alt="VietQR Payment" />
+<img src="https://qr.yourdomain.com/image/970422-0352350917-compact2.svg?amount=50000&addInfo=ORDER100&accountName=NGUYEN+VAN+A" alt="VietQR SVG" />
 ```
 
-Supported templates: `compact`, `compact2`, `qr_only`, `standee`, `sepay`.
+**Short SVG Route (defaults to `compact2`):**
+```html
+<img src="https://qr.yourdomain.com/image/970422-0352350917.svg" alt="VietQR Default SVG" />
+```
 
-### 2. Interactive Mobile Deeplink Hub
+**7 Official & Community Templates:**
+- `compact2` (Default standard card with bank header, account, and recipient)
+- `compact` (Minimalist card)
+- `qr_only` (Pure QR matrix without frame or text)
+- `print` (High-contrast clean layout for POS thermal and A4/A5 printers)
+- `loax` (Modern gradient badge with bank branding)
+- `vietqr_pro` (Enterprise VietQR Pro gold/dark theme)
+- `payos` (Modern tech-forward fintech styling)
+
+*Note:* Custom user themes auto-render as `compact2`. Unknown or casing mismatches gracefully fallback to `compact`.
+
+**Legacy API Route Compatibility:**
+```html
+<img src="https://qr.yourdomain.com/MB/0352350917/50000/ORDER100/compact2.svg" alt="Legacy VietQR Route" />
+```
+
+**Smart Raster-to-SVG Redirect:**
+When `REDIRECT_RASTER_TO_SVG=true` is enabled, non-mobile desktop browsers requesting `.png` URLs are automatically redirected (HTTP 307) to the infinitely scalable `.svg` image, while mobile user agents (iOS/Android) continue receiving `.png` for optimal native rendering.
+
+### 2. VNPay v2.1.0 Gateway (HMAC-SHA512)
+Directly build authenticated VNPay checkout URLs and verify return/IPN signatures using the updated VNPay v2.1.0 standard:
+- Multiply amount by 100 (`vnp_Amount = amount * 100`)
+- URL-encoded alphabetically sorted key-value hash buffer
+- HMAC-SHA512 checksum with merchant `HashSecret`
+
+### 3. Interactive Mobile Deeplink Hub
 Redirect customers on mobile or desktop to a clean, responsive payment hub:
 ```
 https://qr.yourdomain.com/qr/pay?bin=970436&acc=1234567890&amount=100000&desc=ORDER100

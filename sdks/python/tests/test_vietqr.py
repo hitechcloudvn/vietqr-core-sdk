@@ -26,6 +26,21 @@ class TestVietQR(unittest.TestCase):
         link = qr.to_quicklink("compact2", "https://qr.mydomain.vn")
         self.assertTrue(link.startswith("https://qr.mydomain.vn/970436-0011002233-compact2.png"))
 
+    def test_vnpay_gateway(self):
+        from vietqr.vnpay import VNPayGateway
+        gw = VNPayGateway("DEMOVNPAY", "SECRETKEY123456", test_mode=True)
+        url = gw.build_payment_url(
+            amount=100000,
+            order_info="Test Order",
+            txn_ref="DH001",
+            ip_addr="127.0.0.1",
+            return_url="https://site.vn/cb",
+            create_date="20260408120000",
+        )
+        self.assertTrue(url.startswith("https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?"))
+        self.assertIn("vnp_Amount=10000000", url)
+        self.assertIn("vnp_SecureHash=", url)
+
     def test_cli_import_and_catalog(self):
         from vietqr.cli import main
         from vietqr.banks import get_all_banks

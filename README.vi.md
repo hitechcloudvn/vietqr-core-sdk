@@ -41,29 +41,33 @@ Bộ giải pháp hạ tầng thanh toán số **VietQR Core SDK** toàn diện,
 2. **Cấu hình Domain Riêng (Custom Domain PaaS/SaaS):**
    - Sinh ảnh VietQR trực tiếp qua đường dẫn: `https://qr.yourdomain.com/image/{bin}-{acc}-{template}.png`.
    - Cung cấp cổng thanh toán trực quan Deeplink Hub: `https://qr.yourdomain.com/qr/pay?...`.
-3. **Engine Gateway Siêu Tốc (Rust Axum & Tokio):**
-   - Xử lý hàng chục ngàn lượt sinh ảnh và chuỗi TLV mỗi giây.
-   - Mức tiêu thụ bộ nhớ RAM < 50MB.
-4. **Bộ Thư Viện SDK Hỗ Trợ 13 Ngôn Ngữ:**
-   - **Rust**, **Go**, **Node.js/TypeScript**, **PHP**, **Java**, **Python**, **.NET C#**, **C (C99)**, **C++ (C++17)**, **Dart/Flutter**, **Kotlin (Android)**, **Swift (iOS/macOS)**, **Ruby**.
-5. **Hỗ Trợ Toàn Diện Các Chuẩn QR Thanh Toán (Multi-QR):**
-   - **VietQR (NAPAS 247)**: Chuyển khoản nhanh liên ngân hàng định danh theo số tài khoản hoặc số thẻ.
-   - **VNPay-QR**: Tiêu chuẩn VNPay Merchant QR (Tag 26 AID A000000775).
-   - **MoMo QR**: Tích hợp MoMo P2P chuyển tiền / thanh toán ví.
-   - **ZaloPay QR**: Thanh toán liên kết ví ZaloPay và VietQR.
-   - **ShopeePay (AirPay) & EVN QR**: Thanh toán ví điện tử ShopeePay và hóa đơn điện EVN.
-6. **Hỗ trợ Đa Kiến Trúc & Đa Hệ Điều Hành:**
-   - Windows (x86, x64, ARM64)
-   - Linux (x86 32-bit, x86_64, ARMv7, ARM64)
-   - macOS (Intel x86_64 & Apple Silicon M1/M2/M3)
-   - Tất cả bản build nhị phân cross-platform đều được biên dịch tự động qua **GitHub Actions CI/CD** (không tốn tài nguyên build tại local).
-7. **Mẫu Giao Diện VietQR Đa Dạng (Templates):**
-   - `compact`: Nhỏ gọn, hiển thị số tiền và logo.
-   - `compact2`: Đầy đủ thông tin người thụ hưởng, số tiền, nội dung và dải nhận diện NAPAS / VietQR.
-   - `qr_only`: Mã QR chuẩn có logo ngân hàng ở giữa.
-   - `standee`: Standee dọc để bàn cho quầy thu ngân.
-   - `sepay`: Phong cách fintech hiện đại.
-8. **Deeplink Tự Động Kích Hoạt 44+ App Ngân Hàng & Ví Điện Tử:**
+3. **Engine Gateway Siêu Tốc (Rust Axum & Tokio) & Vector SVG Engine:**
+   - Động cơ sinh vector SVG trực tiếp (`.svg`) siêu nét, sắc nét vô hạn trên màn hình Retina / 4K và tài liệu in ấn PDF/In nhiệt POS.
+   - Song hành hoàn hảo với định dạng ảnh raster PNG (`.png`).
+   - Xử lý hàng chục ngàn lượt sinh ảnh và chuỗi TLV mỗi giây với mức RAM < 50MB.
+4. **Bộ Thư Viện SDK Đa Ngôn Ngữ (55+ Ngôn Ngữ Phổ Biến):**
+   - Hỗ trợ đầy đủ **55+ ngôn ngữ lập trình**: Rust, Go, Node.js/TypeScript, PHP/Laravel, Python, C# .NET, Java, Kotlin, Swift, Ruby, Dart/Flutter, C, C++, Scala, Groovy, Clojure, Elixir, Erlang, Haskell, OCaml, F#, R, Julia, Lua, Perl, Zig, Nim, Crystal, D, Pascal, Fortran, V, Racket, Common Lisp, Scheme, Tcl, Ada, Prolog, Bash, PowerShell, Objective-C, Solidity, WASM, AWK, Haxe, VB.NET, Elm, PureScript, CoffeeScript, ReScript, Apex, ActionScript, Vyper, Ballerina, Smalltalk.
+5. **Cổng Thanh Toán VNPay v2.1.0 Chuẩn HMAC-SHA512:**
+   - Tạo URL thanh toán VNPay chuẩn v2.1.0 với thuật toán mã hóa HMAC-SHA512.
+   - Kiểm thử và xác thực dữ liệu phản hồi (Return URL) / IPN webhook.
+6. **7 Mẫu Giao Diện VietQR Chuẩn & Cơ Chế Fallback:**
+   - `compact2` (Mặc định: thẻ chuẩn đầy đủ logo ngân hàng, số tài khoản, người thụ hưởng, dải nhận diện NAPAS / VietQR).
+   - `compact` (Tối giản, nhỏ gọn).
+   - `qr_only` (Chỉ mã QR thuần túy kèm logo trung tâm).
+   - `print` (Độ tương phản cao, tối ưu cho máy in hóa đơn nhiệt POS và khổ giấy A4/A5).
+   - `loax` (Thẻ hiện đại với gradient nổi bật thương hiệu).
+   - `vietqr_pro` (Phong cách VietQR Pro sang trọng tông vàng kim/dark mode).
+   - `payos` (Phong cách thanh toán fintech trẻ trung).
+   - *Quy tắc fallback:* Custom theme người dùng truyền vào tự động hiển thị theo template `compact2`; tên template lạ/sai định dạng tự động fallback về `compact`.
+7. **Đường Dẫn Linh Hoạt & Tương Thích Tuyệt Đối:**
+   - Định dạng hiện đại: `/image/<BANK_ID>-<ACCOUNT_NO>-<TEMPLATE>.(svg|png)`, `/image/<BANK_ID>-<ACCOUNT_NO>.(svg|png)`.
+   - Đường dẫn Legacy: `/<BANK_ID>/<ACCOUNT_NO>/<AMOUNT>/<DESC>/<TEMPLATE>.<MEDIA>`, `/<BANK_ID>/<ACCOUNT_NO>`.
+   - Cơ chế `REDIRECT_RASTER_TO_SVG=true`: Tự động chuyển hướng (HTTP 307) trình duyệt máy tính đến ảnh `.svg` siêu sắc nét, trong khi giữ nguyên ảnh `.png` cho các thiết bị di động (iOS/Android).
+8. **Web Studio & Trình Quét QR Thông Minh:**
+   - Kéo-thả (drag-drop), dán (Ctrl+V) hoặc tải tệp ảnh QR bất kỳ để trích xuất ngay lập tức số tài khoản, tên ngân hàng, số tiền và nội dung thanh toán (giải mã offline qua `jsQR` và fallback API `/api/v1/decode`).
+   - Tìm kiếm ngân hàng theo prefix/tên/mã BIN real-time.
+   - Nút tải ảnh định dạng PNG/SVG và sao chép mã payload chuỗi EMVCo chỉ với 1 cú click.
+9. **Deeplink Tự Động Kích Hoạt 44+ App Ngân Hàng & Ví Điện Tử:**
    - Tự động mở ứng dụng ngân hàng tương ứng trên iOS & Android với số tài khoản và số tiền điền sẵn.
 
 ---

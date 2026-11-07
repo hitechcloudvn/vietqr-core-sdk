@@ -1,6 +1,7 @@
 mod config;
 mod emvco;
 mod canvas;
+mod svg_renderer;
 mod png_encoder;
 mod banks;
 mod deeplink;

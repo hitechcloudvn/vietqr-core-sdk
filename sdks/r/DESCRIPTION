@@ -1,0 +1,9 @@
+Package: vietqr
+Title: Official VietQR & QuickLink SDK for R
+Version: 2.0.0
+Author: HiTechCloud VietQR Team
+Maintainer: HiTechCloud <support@hitechcloud.vn>
+Description: High performance VietQR, NAPAS 247, QuickLink SVG/PNG generator for R data science and analytics.
+License: MIT
+Encoding: UTF-8
+RoxygenNote: 7.2.3

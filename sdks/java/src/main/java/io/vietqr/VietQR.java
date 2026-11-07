@@ -50,6 +50,14 @@ public class VietQR {
         return toQuickLink("compact2", "/image");
     }
 
+    public String toSvgUrl(String template, String baseUrl) {
+        return QuickLink.generateSvg(baseUrl, this.bank, this.account, template, this.amount, this.memo, this.accountName);
+    }
+
+    public String toPngUrl(String template, String baseUrl) {
+        return toQuickLink(template, baseUrl);
+    }
+
     public String toDeeplink(String appId, boolean forIos) {
         return Deeplink.generate(appId, this.bank, this.account, this.amount, this.memo, forIos);
     }

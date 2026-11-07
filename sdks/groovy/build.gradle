@@ -1,0 +1,15 @@
+plugins {
+    id 'groovy'
+}
+
+group = 'io.vietqr'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.groovy:groovy:4.0.15'
+    testImplementation 'org.spockframework:spock-core:2.3-groovy-4.0'
+}

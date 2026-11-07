@@ -16,12 +16,38 @@ public class QuickLink {
             String memo,
             String accountName
     ) {
+        return generateWithFormat(baseUrl, bankBinOrCode, account, template, "png", amount, memo, accountName);
+    }
+
+    public static String generateSvg(
+            String baseUrl,
+            String bankBinOrCode,
+            String account,
+            String template,
+            long amount,
+            String memo,
+            String accountName
+    ) {
+        return generateWithFormat(baseUrl, bankBinOrCode, account, template, "svg", amount, memo, accountName);
+    }
+
+    public static String generateWithFormat(
+            String baseUrl,
+            String bankBinOrCode,
+            String account,
+            String template,
+            String format,
+            long amount,
+            String memo,
+            String accountName
+    ) {
         String base = (baseUrl != null && !baseUrl.trim().isEmpty()) ? baseUrl.replaceAll("/+$", "") : "/image";
         String bin = BankCatalog.normalizeToBin(bankBinOrCode);
         String tpl = (template != null && !template.trim().isEmpty()) ? template : "compact2";
+        String ext = ("svg".equalsIgnoreCase(format)) ? ".svg" : ".png";
 
         StringBuilder sb = new StringBuilder();
-        sb.append(base).append("/").append(bin).append("-").append(account).append("-").append(tpl).append(".png");
+        sb.append(base).append("/").append(bin).append("-").append(account).append("-").append(tpl).append(ext);
 
         boolean hasQuery = false;
         try {

@@ -1,0 +1,6 @@
+{
+    "name": "vietqr",
+    "description": "VietQR and QuickLink SDK for D programming language",
+    "version": "2.0.0",
+    "license": "MIT"
+}

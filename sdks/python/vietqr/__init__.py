@@ -2,6 +2,7 @@ from .emvco import build_payload, build_vnpay_payload, verify_crc, crc16, crc16_
 from .banks import get_all_banks, find_bank, normalize_to_bin
 from .deeplink import get_all_deeplinks, find_deeplink_app, generate_deeplink
 from .quicklink import generate_quicklink
+from .vnpay import VNPayGateway, VNPAY_BANK_CODES
 
 class VNPayQR:
     def __init__(self, merchant_id: str, merchant_name: str, **kwargs):
@@ -72,7 +73,7 @@ class VietQR:
             self.service_type
         )
 
-    def to_quicklink(self, template: str = "compact2", base_url: str = "/image") -> str:
+    def to_quicklink(self, template: str = "compact2", base_url: str = "/image", format: str = "png") -> str:
         return generate_quicklink(
             self.bank,
             self.account,
@@ -80,8 +81,15 @@ class VietQR:
             self.amount,
             self.memo,
             self.account_name,
-            base_url
+            base_url,
+            format,
         )
+
+    def to_svg_url(self, template: str = "compact2", base_url: str = "/image") -> str:
+        return self.to_quicklink(template, base_url, format="svg")
+
+    def to_png_url(self, template: str = "compact2", base_url: str = "/image") -> str:
+        return self.to_quicklink(template, base_url, format="png")
 
     def to_deeplink(self, app_id: str, for_ios: bool = False) -> str:
         return generate_deeplink(

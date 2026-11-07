@@ -1,0 +1,15 @@
+cabal-version:      2.4
+name:               vietqr
+version:            2.0.0
+synopsis:           Official VietQR, NAPAS 247 & QuickLink SVG/PNG SDK for Haskell
+license:            MIT
+author:             HiTechCloud VietQR Team
+
+library
+    exposed-modules:  VietQR
+    build-depends:    base >= 4.14 && < 5,
+                      bytestring,
+                      text,
+                      network-uri
+    hs-source-dirs:   src
+    default-language: Haskell2010

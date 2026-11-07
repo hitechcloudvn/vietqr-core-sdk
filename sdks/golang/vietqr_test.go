@@ -51,6 +51,23 @@ func TestQuickLinkLocal(t *testing.T) {
 	if link != expected {
 		t.Errorf("Expected %s, got %s", expected, link)
 	}
+
+	svgLink := GenerateQuickLinkSvg("https://qr.mydomain.vn", "MB", "0352350917", "compact2", 50000, "Cafe", "")
+	expectedSvg := "https://qr.mydomain.vn/970422-0352350917-compact2.svg?amount=50000&addInfo=Cafe"
+	if svgLink != expectedSvg {
+		t.Errorf("Expected %s, got %s", expectedSvg, svgLink)
+	}
+}
+
+func TestVNPayGateway(t *testing.T) {
+	cfg := NewVNPayConfig("TESTMN01", "SECRET1234567890", true)
+	url := cfg.BuildPaymentURL(100000, "Don hang 101", "DH101", "127.0.0.1", "https://site.vn/cb", "NCB", "other", "vn")
+	if !strings.Contains(url, "vnp_Amount=10000000") {
+		t.Errorf("Expected multiplied amount in URL: %s", url)
+	}
+	if !strings.Contains(url, "vnp_SecureHash=") {
+		t.Errorf("Expected signature in URL: %s", url)
+	}
 }
 func TestHTTPHandler(t *testing.T) {
 	handler := NewHTTPHandler(HandlerOptions{

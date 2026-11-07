@@ -14,8 +14,14 @@ module VietQR
       @memo = ""
       @account_name = ""
       @template = "compact2"
+      @format = "png"
       @domain = "localhost:8080"
       @scheme = "https"
+    end
+
+    def with_format(fmt)
+      @format = fmt.to_s.downcase == "svg" ? "svg" : "png"
+      self
     end
 
     def with_amount(amt)
@@ -51,7 +57,8 @@ module VietQR
     def build
       clean_acc = EMVCo.sanitize_account(@account)
       clean_dom = @domain.sub(%r{/+$}, "")
-      slug = "#{@bank}-#{clean_acc}-#{@template}.png"
+      ext = @format == "svg" ? ".svg" : ".png"
+      slug = "#{@bank}-#{clean_acc}-#{@template}#{ext}"
 
       params = []
       params << "amount=#{@amount}" if @amount.positive?
@@ -60,6 +67,14 @@ module VietQR
 
       query = params.empty? ? "" : "?#{params.join('&')}"
       "#{@scheme}://#{clean_dom}/image/#{slug}#{query}"
+    end
+
+    def build_svg
+      with_format("svg").build
+    end
+
+    def build_png
+      with_format("png").build
     end
   end
 end

@@ -24,4 +24,26 @@ fn test_bank_lookup() {
 fn test_quicklink() {
     let ql = generate_quicklink(None, "VCB", "001100223344", Some("compact2"), 100000, Some("Coffee"), None);
     assert!(ql.contains("970436-001100223344-compact2.png"));
+
+    let svg = vietqr::generate_quicklink_svg(None, "VCB", "001100223344", Some("compact2"), 100000, Some("Coffee"), None);
+    assert!(svg.contains("970436-001100223344-compact2.svg"));
+}
+
+#[test]
+fn test_vnpay_gateway() {
+    let gw = vietqr::VNPayGateway::new("TESTTMN", "SECRETKEY123456", true);
+    let url = gw.build_payment_url(
+        100000,
+        "Order 123",
+        "DH123",
+        "127.0.0.1",
+        "https://site.vn/cb",
+        "20260408120000",
+        Some("NCB"),
+        None,
+        None,
+    ).expect("Failed to build VNPay URL");
+
+    assert!(url.contains("vnp_Amount=10000000"));
+    assert!(url.contains("vnp_SecureHash="));
 }

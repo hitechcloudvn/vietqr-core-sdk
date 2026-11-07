@@ -59,7 +59,7 @@ class VietQR
         );
     }
 
-    public function toQuickLink(string $template = 'compact2', string $baseUrl = '/image'): string
+    public function toQuickLink(string $template = 'compact2', string $baseUrl = '/image', string $format = 'png'): string
     {
         return QuickLink::generate(
             $this->bank,
@@ -68,8 +68,19 @@ class VietQR
             $this->memo,
             $this->accountName,
             $template,
-            $baseUrl
+            $baseUrl,
+            $format
         );
+    }
+
+    public function toSvgUrl(string $template = 'compact2', string $baseUrl = '/image'): string
+    {
+        return $this->toQuickLink($template, $baseUrl, 'svg');
+    }
+
+    public function toPngUrl(string $template = 'compact2', string $baseUrl = '/image'): string
+    {
+        return $this->toQuickLink($template, $baseUrl, 'png');
     }
 
     public function toDeeplink(string $appId, bool $forIos = false): string

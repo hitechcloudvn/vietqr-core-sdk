@@ -8,6 +8,7 @@ class QuickLink {
   String memo = "";
   String accountName = "";
   String template = "compact2";
+  String format = "png";
   String domain = "localhost:8080";
   String scheme = "https";
 
@@ -15,6 +16,11 @@ class QuickLink {
 
   QuickLink setAmount(int amt) {
     amount = amt;
+    return this;
+  }
+
+  QuickLink setFormat(String fmt) {
+    format = fmt.toLowerCase() == "svg" ? "svg" : "png";
     return this;
   }
 
@@ -43,11 +49,12 @@ class QuickLink {
     return this;
   }
 
-  /// Generate self-hosted image URL: https://{domain}/image/{bin}-{acc}-{template}.png
+  /// Generate self-hosted image URL: https://{domain}/image/{bin}-{acc}-{template}.(png|svg)
   String build() {
     final cleanAcc = EMVCo.sanitizeAccount(account);
     final dom = domain.replaceAll(RegExp(r'/+$'), '');
-    final slug = "$bank-$cleanAcc-$template.png";
+    final ext = format == "svg" ? ".svg" : ".png";
+    final slug = "$bank-$cleanAcc-$template$ext";
 
     final queryParams = <String>[];
     if (amount > 0) {
@@ -64,5 +71,15 @@ class QuickLink {
 
     final query = queryParams.isNotEmpty ? "?${queryParams.join('&')}" : "";
     return "$scheme://$dom/image/$slug$query";
+  }
+
+  String buildSvg() {
+    setFormat("svg");
+    return build();
+  }
+
+  String buildPng() {
+    setFormat("png");
+    return build();
   }
 }

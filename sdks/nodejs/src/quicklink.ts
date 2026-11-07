@@ -1,10 +1,21 @@
 import { normalizeToBin } from './banks';
 
+export type QuickLinkTemplate =
+  | 'compact2'
+  | 'compact'
+  | 'qr_only'
+  | 'print'
+  | 'loax'
+  | 'vietqr_pro'
+  | 'payos'
+  | string;
+
 export interface QuickLinkOptions {
   baseUrl?: string; // Configured self-hosted domain or gateway url (e.g. "https://qr.mydomain.vn"). Defaults to relative "/image"
   bank: string;
   account: string;
-  template?: string; // e.g. "compact2", "qr_only"
+  template?: QuickLinkTemplate; // e.g. "compact2", "compact", "qr_only", "print", "loax", "vietqr_pro", "payos"
+  format?: 'svg' | 'png'; // Output media format (defaults to 'svg' for vector or 'png')
   amount?: number;
   memo?: string;
   accountName?: string;
@@ -16,6 +27,7 @@ export function generateQuickLink(options: QuickLinkOptions): string {
     bank,
     account,
     template = 'compact2',
+    format = 'png',
     amount = 0,
     memo,
     accountName,
@@ -23,8 +35,9 @@ export function generateQuickLink(options: QuickLinkOptions): string {
 
   const base = baseUrl.replace(/\/+$/, '');
   const bin = normalizeToBin(bank);
+  const ext = format === 'svg' ? '.svg' : '.png';
 
-  let url = `${base}/${bin}-${account}-${template}.png`;
+  let url = `${base}/${bin}-${account}-${template}${ext}`;
   const params: string[] = [];
 
   if (amount > 0) {
@@ -80,7 +93,20 @@ export class QuickLink {
     return this;
   }
 
+  public setFormat(format: 'svg' | 'png'): this {
+    this.options.format = format;
+    return this;
+  }
+
   public toUrl(): string {
     return generateQuickLink(this.options);
+  }
+
+  public toSvgUrl(): string {
+    return generateQuickLink({ ...this.options, format: 'svg' });
+  }
+
+  public toPngUrl(): string {
+    return generateQuickLink({ ...this.options, format: 'png' });
   }
 }

@@ -10,11 +10,37 @@ pub fn generate_quicklink(
     memo: Option<&str>,
     account_name: Option<&str>,
 ) -> String {
+    generate_quicklink_with_format(base_url, bank_bin_or_code, account, template, "png", amount, memo, account_name)
+}
+
+pub fn generate_quicklink_svg(
+    base_url: Option<&str>,
+    bank_bin_or_code: &str,
+    account: &str,
+    template: Option<&str>,
+    amount: u64,
+    memo: Option<&str>,
+    account_name: Option<&str>,
+) -> String {
+    generate_quicklink_with_format(base_url, bank_bin_or_code, account, template, "svg", amount, memo, account_name)
+}
+
+pub fn generate_quicklink_with_format(
+    base_url: Option<&str>,
+    bank_bin_or_code: &str,
+    account: &str,
+    template: Option<&str>,
+    format: &str,
+    amount: u64,
+    memo: Option<&str>,
+    account_name: Option<&str>,
+) -> String {
     let base = base_url.unwrap_or("/image").trim_end_matches('/');
     let bin = normalize_to_bin(bank_bin_or_code);
     let tpl = template.unwrap_or("compact2");
+    let ext = if format.eq_ignore_ascii_case("svg") { ".svg" } else { ".png" };
 
-    let mut url = format!("{}/{}-{}-{}.png", base, bin, account, tpl);
+    let mut url = format!("{}/{}-{}-{}{}", base, bin, account, tpl, ext);
     let mut has_param = false;
 
     if amount > 0 {
