@@ -1,4 +1,16 @@
-from .emvco import build_payload, build_vnpay_payload, verify_crc, crc16, crc16_hex, ServiceType, VNPAY_AID, NAPAS_AID
+from .emvco import (
+    build_payload,
+    build_vnpay_payload,
+    verify_crc,
+    crc16,
+    crc16_hex,
+    ServiceType,
+    VNPAY_AID,
+    NAPAS_AID,
+    decode_payload,
+    parse_tlv,
+    DecodedVietQr,
+)
 from .banks import get_all_banks, find_bank, normalize_to_bin
 from .deeplink import get_all_deeplinks, find_deeplink_app, generate_deeplink
 from .quicklink import generate_quicklink
@@ -105,9 +117,34 @@ class VietQR:
     def verify(payload: str) -> bool:
         return verify_crc(payload)
 
+    @staticmethod
+    def decode(payload: str) -> DecodedVietQr:
+        return decode_payload(payload)
+
+    @staticmethod
+    def parse(payload: str) -> DecodedVietQr:
+        return decode_payload(payload)
+
+class QRPay:
+    @staticmethod
+    def parse(payload: str) -> DecodedVietQr:
+        return decode_payload(payload)
+
+    @staticmethod
+    def build(bank: str, account: str, amount: int = 0, memo: str = "", account_name: str = "", service_type: ServiceType = ServiceType.ACCOUNT) -> str:
+        bin_code = normalize_to_bin(bank)
+        return build_payload(bin_code, account, amount, memo, account_name, service_type)
+
 __all__ = [
     "VietQR",
+    "QRPay",
+    "VNPayQR",
+    "VNPayGateway",
+    "VNPAY_BANK_CODES",
     "ServiceType",
+    "DecodedVietQr",
+    "decode_payload",
+    "parse_tlv",
     "build_payload",
     "verify_crc",
     "crc16",

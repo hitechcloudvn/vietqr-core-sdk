@@ -79,3 +79,40 @@ func TestHTTPHandler(t *testing.T) {
 		t.Fatalf("Expected non-nil handler")
 	}
 }
+
+func TestCardAndDecode(t *testing.T) {
+	payload, err := Build(VietQrRequest{
+		BankBinOrCode: "VCB",
+		AccountNumber: "9704360012345678",
+		Amount:        250000,
+		Memo:          "Card Transfer",
+		AccountName:   "Nguyen Van B",
+		ServiceType:   ServiceTypeCard,
+	})
+	if err != nil {
+		t.Fatalf("Build failed: %v", err)
+	}
+	if !VerifyCRC(payload) {
+		t.Fatalf("CRC validation failed")
+	}
+	if !strings.Contains(payload, ServiceCard) {
+		t.Fatalf("Expected %s in payload", ServiceCard)
+	}
+
+	decoded := DecodePayload(payload)
+	if !decoded.IsValid {
+		t.Fatalf("Expected decoded to be valid")
+	}
+	if decoded.Bin != "970436" {
+		t.Errorf("Expected BIN 970436, got %s", decoded.Bin)
+	}
+	if decoded.Account != "9704360012345678" {
+		t.Errorf("Expected Account 9704360012345678, got %s", decoded.Account)
+	}
+	if decoded.Amount != 250000 {
+		t.Errorf("Expected Amount 250000, got %d", decoded.Amount)
+	}
+	if decoded.ServiceType != ServiceCard {
+		t.Errorf("Expected ServiceType %s, got %s", ServiceCard, decoded.ServiceType)
+	}
+}

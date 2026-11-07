@@ -98,3 +98,23 @@ pub fn bank_app_launch_url_for_app(
     }
     Some(hub_url)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_get_all_deeplinks_loads_successfully() {
+        let links = get_all_deeplinks();
+        assert!(!links.is_empty(), "Deeplinks should not be empty");
+        assert!(links.len() >= 40, "Should have at least 40 bank apps");
+
+        let vcb = find_bank_app_deeplink("vcb");
+        assert!(vcb.is_some());
+        assert_eq!(vcb.unwrap().bank_code, "VCB");
+
+        let mb = find_bank_app_deeplink("970422");
+        assert!(mb.is_some());
+        assert_eq!(mb.unwrap().app_id, "mb");
+    }
+}

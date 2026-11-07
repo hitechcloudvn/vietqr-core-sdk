@@ -153,3 +153,117 @@ def build_vnpay_payload(
     buf += "6304"
     crc = crc16_hex(buf.encode("ascii"))
     return buf + crc
+
+class DecodedVietQr:
+    def __init__(self):
+        self.is_valid: bool = False
+        self.version: Optional[str] = None
+        self.init_method: Optional[str] = None
+        self.bin: Optional[str] = None
+        self.account: Optional[str] = None
+        self.amount: Optional[int] = None
+        self.memo: Optional[str] = None
+        self.account_name: Optional[str] = None
+        self.service_type: Optional[str] = None
+        self.currency: Optional[str] = None
+        self.country: Optional[str] = None
+        self.merchant_name: Optional[str] = None
+        self.merchant_city: Optional[str] = None
+        self.terminal: Optional[str] = None
+        self.reference: Optional[str] = None
+        self.bill_number: Optional[str] = None
+        self.mobile_number: Optional[str] = None
+        self.store: Optional[str] = None
+        self.raw_crc: Optional[str] = None
+        self.expected_crc: Optional[str] = None
+        self.provider_guid: Optional[str] = None
+        self.provider_merchant_id: Optional[str] = None
+
+    def to_dict(self):
+        return {k: v for k, v in self.__dict__.items() if v is not None}
+
+def parse_tlv(raw: str):
+    res = []
+    idx = 0
+    while idx + 4 <= len(raw):
+        tag = raw[idx:idx+2]
+        try:
+            length = int(raw[idx+2:idx+4])
+        except ValueError:
+            break
+        start = idx + 4
+        end = start + length
+        if end > len(raw):
+            break
+        value = raw[start:end]
+        res.append((tag, length, value))
+        idx = end
+    return res
+
+def decode_payload(payload: str) -> DecodedVietQr:
+    decoded = DecodedVietQr()
+    trimmed = payload.strip()
+    if len(trimmed) < 8:
+        return decoded
+    data_len = len(trimmed) - 4
+    data_part = trimmed[:data_len]
+    raw_crc = trimmed[data_len:]
+    expected_crc = crc16_hex(data_part.encode("ascii"))
+    decoded.is_valid = raw_crc.upper() == expected_crc.upper()
+    decoded.raw_crc = raw_crc
+    decoded.expected_crc = expected_crc
+
+    root_tlvs = parse_tlv(data_part)
+    for tag, _, val in root_tlvs:
+        if tag == "00":
+            decoded.version = val
+        elif tag == "01":
+            decoded.init_method = val
+        elif tag in ("26", "38"):
+            sub_tlvs = parse_tlv(val)
+            for stag, _, sval in sub_tlvs:
+                if stag == "00":
+                    decoded.provider_guid = sval
+                elif stag == "01":
+                    if decoded.provider_guid == NAPAS_AID or tag == "38":
+                        acc_tlvs = parse_tlv(sval)
+                        for atag, _, aval in acc_tlvs:
+                            if atag == "00":
+                                decoded.bin = aval
+                            elif atag == "01":
+                                decoded.account = aval
+                    else:
+                        decoded.provider_merchant_id = sval
+                elif stag == "02":
+                    decoded.service_type = sval
+        elif tag == "53":
+            decoded.currency = val
+        elif tag == "54":
+            try:
+                decoded.amount = int(float(val))
+            except ValueError:
+                pass
+        elif tag == "58":
+            decoded.country = val
+        elif tag == "59":
+            decoded.account_name = val
+            decoded.merchant_name = val
+        elif tag == "60":
+            decoded.merchant_city = val
+        elif tag == "62":
+            add_tlvs = parse_tlv(val)
+            for atag, _, aval in add_tlvs:
+                if atag == "01":
+                    decoded.bill_number = aval
+                elif atag == "02":
+                    decoded.mobile_number = aval
+                elif atag == "03":
+                    decoded.store = aval
+                elif atag == "05":
+                    decoded.reference = aval
+                elif atag == "07":
+                    decoded.terminal = aval
+                elif atag == "08":
+                    decoded.memo = aval
+
+    return decoded

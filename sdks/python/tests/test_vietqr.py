@@ -47,5 +47,30 @@ class TestVietQR(unittest.TestCase):
         banks = get_all_banks()
         self.assertGreater(len(banks), 40)
 
+    def test_card_and_decode(self):
+        from vietqr import ServiceType, QRPay
+        qr = (
+            VietQR.create("VCB", "9704360012345678")
+            .with_amount(250000)
+            .with_memo("Card Transfer")
+            .with_account_name("Tran Van B")
+            .with_service_type(ServiceType.CARD)
+        )
+        payload = qr.build()
+        self.assertTrue(verify_crc(payload))
+        self.assertIn("QRIBFTTC", payload)
+
+        decoded = VietQR.decode(payload)
+        self.assertTrue(decoded.is_valid)
+        self.assertEqual(decoded.bin, "970436")
+        self.assertEqual(decoded.account, "9704360012345678")
+        self.assertEqual(decoded.amount, 250000)
+        self.assertEqual(decoded.service_type, "QRIBFTTC")
+
+        # Test QRPay alias
+        decoded_qrpay = QRPay.parse(payload)
+        self.assertTrue(decoded_qrpay.is_valid)
+        self.assertEqual(decoded_qrpay.account, "9704360012345678")
+
 if __name__ == "__main__":
     unittest.main()

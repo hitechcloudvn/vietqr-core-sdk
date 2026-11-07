@@ -1,8 +1,9 @@
 name: vietqr
 description: Enterprise VietQR, VNPay-QR, Deeplinks and QuickLink SDK for Flutter and Dart. Zero 3rd-party dependencies.
 version: 1.0.0
-homepage: https://github.com/hitechcloud-vietnam/vietqr-core-sdk
+homepage: https://hitechcloud-vietnam.github.io/vietqr-core-sdk
 repository: https://github.com/hitechcloud-vietnam/vietqr-core-sdk
+issue_tracker: https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

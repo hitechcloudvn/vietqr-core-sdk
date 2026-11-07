@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VietQR Studio & Polyglot SDK Developer Hub | HiTechCloud Vietnam</title>
+  <meta name="description" content="Nền tảng tạo và quét mã VietQR chuẩn EMVCo / NAPAS 247, render SVG vector 7 template, bộ SDK 55+ ngôn ngữ và plugin WooCommerce/WHMCS/HostBill.">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-section">
+      <div class="brand-badge">
+        <span>⚡</span> VietQR Core
+      </div>
+      <div class="brand-titles">
+        <div class="brand-title">
+          VietQR Studio & Developer Hub
+          <span class="version-tag">v2.0.0</span>
+        </div>
+        <div class="brand-subtitle">
+          By HiTechCloud Vietnam · Pho Tue SoftWare Solutions JSC
+        </div>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <div class="mode-badge">
+        <span class="dot"></span>
+        <span>Client-Side Vector Engine</span>
+      </div>
+      <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk" target="_blank" rel="noopener" class="btn-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs-nav">
+    <button class="tab-btn active" data-tab="generator">
+      <span>🎨</span> Trình Tạo Mã QR
+    </button>
+    <button class="tab-btn" data-tab="scanner">
+      <span>📷</span> Quét & Giải Mã EMVCo
+    </button>
+    <button class="tab-btn" data-tab="deeplinks">
+      <span>📱</span> 45+ DeepLinks Ngân Hàng
+    </button>
+    <button class="tab-btn" data-tab="vnpay">
+      <span>💳</span> Cổng VNPay v2.1.0
+    </button>
+    <button class="tab-btn" data-tab="sdks">
+      <span>💻</span> Polyglot SDK Generator
+    </button>
+    <button class="tab-btn" data-tab="plugins">
+      <span>🧩</span> Plugins (WooCommerce / WHMCS / HostBill)
+    </button>
+    <button class="tab-btn" data-tab="docs">
+      <span>📖</span> Tài Liệu & Kiến Trúc
+    </button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container">
+    <!-- TAB 1: GENERATOR -->
+    <section id="generatorPane" class="tab-pane active">
+      <div class="studio-grid">
+        <!-- Left: Form Controls -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cấu Hình Giao Dịch Chuyển Khoản</h2>
+              <p class="card-desc">Chuẩn NAPAS 247 · EMVCo Merchant-Presented Mode</p>
+            </div>
+          </div>
+
+          <!-- Service Type Toggle -->
+          <div class="form-group">
+            <label class="form-label">Hình Thức Thụ Hưởng</label>
+            <div id="serviceTypeControl" class="segmented-control">
+              <button class="seg-btn active" data-value="QRIBFTTA">Số Tài Khoản (QRIBFTTA)</button>
+              <button class="seg-btn" data-value="QRIBFTTC">Số Thẻ ATM/Napas (QRIBFTTC)</button>
+            </div>
+          </div>
+
+          <!-- Bank Autocomplete -->
+          <div class="form-group bank-search-container">
+            <label class="form-label">Ngân Hàng Thụ Hưởng (54+ Ngân hàng Việt Nam)</label>
+            <input type="text" id="bankSearchInput" class="form-input" placeholder="Tìm tên ngân hàng, mã (VCB, MB...), hoặc BIN (970422...)" autocomplete="off">
+            <div id="bankDropdown" class="bank-dropdown-menu"></div>
+          </div>
+
+          <!-- Account Number -->
+          <div class="form-group">
+            <label id="accountLabel" class="form-label">Số tài khoản thụ hưởng (Account Number)</label>
+            <input type="text" id="accountInput" class="form-input" value="0352350917" placeholder="Ví dụ: 0352350917">
+          </div>
+
+          <!-- Recipient Name -->
+          <div class="form-group">
+            <label class="form-label">Tên chủ tài khoản (Không dấu)</label>
+            <input type="text" id="nameInput" class="form-input" value="NGUYEN VAN A" placeholder="Ví dụ: NGUYEN VAN A">
+          </div>
+
+          <!-- Amount -->
+          <div class="form-group">
+            <label class="form-label">Số tiền chuyển (VND)</label>
+            <input type="text" id="amountInput" class="form-input" value="50000" placeholder="Nhập số tiền (hoặc để trống nếu QR động tự nhập)">
+            <div id="amountWords" style="font-size: 12px; color: var(--accent-emerald); font-weight: 600; margin-top: 4px;">Năm mươi nghìn đồng</div>
+          </div>
+
+          <!-- Memo -->
+          <div class="form-group">
+            <label class="form-label">Nội dung chuyển khoản (Memo)</label>
+            <input type="text" id="memoInput" class="form-input" value="UNG HO VIETQR" placeholder="Ví dụ: DH123456">
+          </div>
+
+          <!-- Templates -->
+          <div class="form-group">
+            <label class="form-label">Mẫu Thiết Kế Vector (7 Templates)</label>
+            <div class="template-grid">
+              <div class="template-card active" data-template="compact2">
+                <span class="template-name">compact2</span>
+                <span class="template-desc">Hiện đại (Khuyên dùng)</span>
+              </div>
+              <div class="template-card" data-template="compact">
+                <span class="template-name">compact</span>
+                <span class="template-desc">Tối giản tinh gọn</span>
+              </div>
+              <div class="template-card" data-template="qr_only">
+                <span class="template-name">qr_only</span>
+                <span class="template-desc">Chỉ mã QR thuần</span>
+              </div>
+              <div class="template-card" data-template="print">
+                <span class="template-name">print</span>
+                <span class="template-desc">In ấn POS / Hóa đơn</span>
+              </div>
+              <div class="template-card" data-template="loax">
+                <span class="template-name">loax</span>
+                <span class="template-desc">Khung dọc thanh lịch</span>
+              </div>
+              <div class="template-card" data-template="vietqr_pro">
+                <span class="template-name">vietqr_pro</span>
+                <span class="template-desc">Gradient doanh nghiệp</span>
+              </div>
+              <div class="template-card" data-template="payos">
+                <span class="template-name">payos</span>
+                <span class="template-desc">Thanh toán PayOS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary Color Presets -->
+          <div class="form-group">
+            <label class="form-label">Màu Chủ Đạo Thương Hiệu</label>
+            <div class="color-picker-row">
+              <div class="color-swatch active" style="background: #047857;" data-color="#047857" title="Emerald"></div>
+              <div class="color-swatch" style="background: #0284c7;" data-color="#0284c7" title="Ocean Blue"></div>
+              <div class="color-swatch" style="background: #e11d48;" data-color="#e11d48" title="Crimson"></div>
+              <div class="color-swatch" style="background: #7c3aed;" data-color="#7c3aed" title="Violet"></div>
+              <div class="color-swatch" style="background: #4f46e5;" data-color="#4f46e5" title="Indigo"></div>
+              <div class="color-swatch" style="background: #d97706;" data-color="#d97706" title="Amber"></div>
+              <div class="color-swatch" style="background: #0f172a;" data-color="#0f172a" title="Dark Slate"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Vector Preview -->
+        <div class="preview-sticky">
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Xem Trước Mã VietQR (Vector SVG)</h2>
+              <span style="font-size: 11px; color: var(--text-dim);">Tỷ lệ 100% Vector · Độ nét vô hạn</span>
+            </div>
+
+            <div id="qrPreviewContainer" class="qr-preview-box">
+              <!-- SVG is dynamically inserted here -->
+            </div>
+
+            <div class="qr-actions-row">
+              <button id="btnDownloadSvg" class="btn-primary">
+                <span>📥</span> Tải File Vector SVG
+              </button>
+              <button id="btnDownloadPng" class="btn-secondary">
+                <span>🖼️</span> Tải Ảnh PNG HD
+              </button>
+              <button id="btnCopyPayload" class="btn-secondary">
+                <span>📋</span> Copy Chuỗi EMVCo
+              </button>
+              <button id="btnCopyQuicklink" class="btn-secondary">
+                <span>🔗</span> Copy Link QuickLink
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCANNER & DECODER -->
+    <section id="scannerPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Quét & Giải Mã VietQR / EMVCo / VNPay</h2>
+            <p class="card-desc">Hỗ trợ kéo thả ảnh, tải file, dán từ bộ nhớ tạm (Ctrl+V) hoặc chụp camera</p>
+          </div>
+        </div>
+
+        <input type="file" id="scannerFileInput" accept="image/*" style="display: none;">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-icon">📷</div>
+          <div style="font-weight: 700; font-size: 16px; margin-bottom: 6px;">Kéo & Thả ảnh mã QR vào đây</div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">hoặc nhấn vào để chọn file từ thiết bị</div>
+          <div style="font-size: 11px; color: var(--accent-emerald); font-weight: 600;">Mẹo: Bạn có thể nhấn Ctrl + V bất cứ lúc nào để dán ảnh chụp màn hình!</div>
+        </div>
+
+        <!-- Decoded Result -->
+        <div id="decodeResultContainer" style="display: none; margin-top: 24px;">
+          <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main); margin-bottom: 12px;">Kết Quả Giải Mã EMVCo TLV</h3>
+          <table class="decode-result-table">
+            <tbody>
+              <tr><th>Trạng Thái Checksum</th><td id="resValid"></td></tr>
+              <tr><th>Ngân Hàng Thụ Hưởng</th><td id="resBank"></td></tr>
+              <tr><th>Số Tài Khoản / Thẻ</th><td id="resAccount"></td></tr>
+              <tr><th>Dịch Vụ NAPAS 247</th><td id="resService"></td></tr>
+              <tr><th>Tên Chủ Tài Khoản</th><td id="resName"></td></tr>
+              <tr><th>Số Tiền</th><td id="resAmount"></td></tr>
+              <tr><th>Nội Dung Chuyển Khoản</th><td id="resMemo"></td></tr>
+              <tr><th>Chuỗi EMVCo Gốc</th><td id="resRaw"></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DEEPLINKS -->
+    <section id="deeplinksPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hub Khởi Chạy Ứng Dụng Ngân Hàng (45+ Bank Apps)</h2>
+            <p class="card-desc">Tự động phát hiện iOS (Scheme) & Android (Intent) với tính năng điền tự động (Autofill)</p>
+          </div>
+        </div>
+
+        <div id="deeplinkGrid" class="deeplink-grid">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: VNPAY GATEWAY -->
+    <section id="vnpayPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Mô Phỏng Cổng Thanh Toán VNPay v2.1.0</h2>
+            <p class="card-desc">Tạo URL thanh toán và tính toán mã băm HMAC-SHA512 chuẩn ngân hàng</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label">Mã Định Danh Website (vnp_TmnCode)</label>
+            <input type="text" id="vnpTmn" class="form-input" value="DEMOVNPAY">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Khóa Bí Mật Tạo Băm (Secret Key)</label>
+            <input type="text" id="vnpSecret" class="form-input" value="SECRETKEY1234567890ABCDEF">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Số Tiền Thanh Toán (VND)</label>
+            <input type="number" id="vnpAmount" class="form-input" value="100000">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Phương Thức / Ngân Hàng (vnp_BankCode)</label>
+            <select id="vnpBankCode" class="form-select">
+              <option value="">Tất cả phương thức (VNPAYQR / ATM / Thẻ quốc tế)</option>
+              <option value="VNPAYQR">Cổng VNPAY-QR</option>
+              <option value="NCB">Ngân hàng Quốc Dân (NCB Sandbox)</option>
+              <option value="VCB">Vietcombank</option>
+              <option value="MB">MB Bank</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Nội Dung Thanh Toán (vnp_OrderInfo)</label>
+          <input type="text" id="vnpOrderInfo" class="form-input" value="Thanh toan don hang DH001">
+        </div>
+
+        <button id="btnGenVnpayUrl" class="btn-primary" style="margin-top: 10px;">
+          <span>⚡</span> Khởi Tạo URL Thanh Toán VNPay 2.1.0
+        </button>
+
+        <div class="form-group" style="margin-top: 16px;">
+          <label class="form-label">URL Chuyển Hướng Cổng VNPay (Đã kèm vnp_SecureHash)</label>
+          <textarea id="vnpayUrlResult" class="form-textarea" rows="4" readonly placeholder="Nhấn nút phía trên để tạo URL"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: POLYGLOT SDKS -->
+    <section id="sdksPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Mã Nguồn Mẫu Đa Ngôn Ngữ (55+ Polyglot SDKs)</h2>
+            <p class="card-desc">Code mẫu đồng bộ theo thông tin tài khoản và số tiền đang nhập</p>
+          </div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-header">
+            <div class="code-lang-selector">
+              <button class="lang-btn active" data-lang="nodejs">Node.js / TS</button>
+              <button class="lang-btn" data-lang="python">Python</button>
+              <button class="lang-btn" data-lang="golang">Go</button>
+              <button class="lang-btn" data-lang="php">PHP</button>
+              <button class="lang-btn" data-lang="csharp">C# .NET</button>
+              <button class="lang-btn" data-lang="rust">Rust</button>
+              <button class="lang-btn" data-lang="curl">cURL / API</button>
+            </div>
+            <button class="btn-icon" style="padding: 4px 8px; font-size: 11px;" onclick="navigator.clipboard.writeText(document.getElementById('codeSnippetPre').textContent); showToast('Đã sao chép code!');">
+              <span>📋</span> Copy Code
+            </button>
+          </div>
+          <pre id="codeSnippetPre" class="code-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: PLUGINS -->
+    <section id="pluginsPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Gói Mở Rộng Doanh Nghiệp (Enterprise Plugins)</h2>
+            <p class="card-desc">Tích hợp thanh toán VietQR tự động vào WooCommerce, WHMCS và HostBill</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 12px;">
+          <!-- WooCommerce -->
+          <div style="background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <span style="font-size: 24px;">🛒</span>
+              <div>
+                <div style="font-weight: 700; font-size: 15px;">WordPress WooCommerce Plugin</div>
+                <div style="font-size: 12px; color: var(--accent-emerald);">vietqr-woocommerce · Chuẩn WC_Payment_Gateway</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              Cổng thanh toán tự động cho website bán hàng WordPress. Tự động hiển thị mã QR kèm mã đơn hàng, hỗ trợ nút mở app ngân hàng trên di động và webhook tự động xác nhận đơn hàng khi nhận tiền.
+            </p>
+            <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/tree/main/plugins/wordpress-woocommerce" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration: none; display: inline-flex;">
+              <span>📁</span> Xem Mã Nguồn & Cài Đặt
+            </a>
+          </div>
+
+          <!-- WHMCS -->
+          <div style="background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <span style="font-size: 24px;">☁️</span>
+              <div>
+                <div style="font-weight: 700; font-size: 15px;">WHMCS Payment Gateway Module</div>
+                <div style="font-size: 12px; color: var(--accent-blue);">modules/gateways/vietqr.php</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              Module thanh toán tự động cho WHMCS Hosting & Cloud Billing. Tạo mã QR chính xác theo số hóa đơn (Invoice ID), tự động kích hoạt dịch vụ hosting/VPS khi có webhook xác nhận thanh toán.
+            </p>
+            <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/tree/main/plugins/whmcs" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration: none; display: inline-flex;">
+              <span>📁</span> Xem Mã Nguồn & Cài Đặt
+            </a>
+          </div>
+
+          <!-- HostBill -->
+          <div style="background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+              <span style="font-size: 24px;">🏢</span>
+              <div>
+                <div style="font-weight: 700; font-size: 15px;">HostBill Payment Module</div>
+                <div style="font-size: 12px; color: var(--accent-violet);">class.vietqr.php</div>
+              </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">
+              Module thanh toán doanh nghiệp dành cho nền tảng quản lý hạ tầng đám mây và datacenter HostBill. Hỗ trợ đối soát hóa đơn tự động và bảo mật chữ ký webhook.
+            </p>
+            <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/tree/main/plugins/hostbill" target="_blank" rel="noopener" class="btn-secondary" style="text-decoration: none; display: inline-flex;">
+              <span>📁</span> Xem Mã Nguồn & Cài Đặt
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: DOCS -->
+    <section id="docsPane" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Tài Liệu Kỹ Thuật Song Ngữ (Bilingual Documentation)</h2>
+            <p class="card-desc">Kiến trúc hệ thống, đặc tả chuẩn NAPAS 247, hướng dẫn triển khai PaaS/SaaS</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div style="background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px;">
+            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 10px;">🇻🇳 Tiếng Việt</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+              <li><a href="./vi/architecture.html" style="color: var(--accent-emerald); text-decoration: none;">📐 Kiến Trúc Hệ Thống (Architecture)</a></li>
+              <li><a href="./vi/api-reference.html" style="color: var(--accent-emerald); text-decoration: none;">🔌 Đặc Tả API RESTful (API Reference)</a></li>
+              <li><a href="./vi/deployment.html" style="color: var(--accent-emerald); text-decoration: none;">🚀 Hướng Dẫn Triển Khai Linux / Docker / Caddy</a></li>
+              <li><a href="./vi/sdk-guides.html" style="color: var(--accent-emerald); text-decoration: none;">📚 Hướng Dẫn Sử Dụng SDK Đa Ngôn Ngữ</a></li>
+            </ul>
+          </div>
+
+          <div style="background: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px;">
+            <h3 style="font-size: 15px; font-weight: 700; margin-bottom: 10px;">🇬🇧 English</h3>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+              <li><a href="./en/architecture.html" style="color: var(--accent-blue); text-decoration: none;">📐 System Architecture Overview</a></li>
+              <li><a href="./en/api-reference.html" style="color: var(--accent-blue); text-decoration: none;">🔌 RESTful API Specifications</a></li>
+              <li><a href="./en/deployment.html" style="color: var(--accent-blue); text-decoration: none;">🚀 Deployment Guide (Docker / Systemd / Reverse Proxy)</a></li>
+              <li><a href="./en/sdk-guides.html" style="color: var(--accent-blue); text-decoration: none;">📚 Polyglot SDK Developer Guides</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div>VietQR Core SDK & Studio · Open-Source Project for Community Impact</div>
+    <div style="margin-top: 4px;">Designed with ❤️ by HiTechCloud Vietnam · Licensed under MIT</div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

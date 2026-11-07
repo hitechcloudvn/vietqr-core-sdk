@@ -87,3 +87,26 @@ test('VNPay v2.1.0 payment URL builder & HMAC-SHA512 verification', () => {
   assert.strictEqual(ipnResult.bankCode, 'NCB');
   assert.strictEqual(ipnResult.transactionNo, '1432123');
 });
+
+test('VietQR Card Transfer (QRIBFTTC) & Decode Engine', () => {
+  const cardPayload = VietQR.build({
+    bank: 'VCB',
+    account: '9704360012345678',
+    amount: 250000,
+    memo: 'CARD PAYMENT',
+    accountName: 'TRAN VAN B',
+    serviceType: ('QRIBFTTC' as any),
+  });
+
+  assert.ok(cardPayload.includes('0208QRIBFTTC'));
+  assert.strictEqual(verifyCRC(cardPayload), true);
+
+  const decoded = VietQR.decode(cardPayload);
+  assert.strictEqual(decoded.isValid, true);
+  assert.strictEqual(decoded.bin, '970436');
+  assert.strictEqual(decoded.account, '9704360012345678');
+  assert.strictEqual(decoded.amount, 250000);
+  assert.strictEqual(decoded.memo, 'CARD PAYMENT');
+  assert.strictEqual(decoded.accountName, 'TRAN VAN B');
+  assert.strictEqual(decoded.serviceType, 'QRIBFTTC');
+});

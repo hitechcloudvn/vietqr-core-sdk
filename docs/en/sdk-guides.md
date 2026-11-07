@@ -233,3 +233,95 @@ int main() {
     return 0;
 }
 ```
+
+---
+
+## 10. Card Transfer (`QRIBFTTC`) & QR Decoding / Parsing
+
+All primary SDKs support NAPAS 247 Quick Transfer to Card Number (`QRIBFTTC`) in addition to Account Transfer (`QRIBFTTA`), as well as full EMVCo decoding:
+
+### Node.js / TypeScript:
+```typescript
+import { VietQR, decodePayload, QRPay } from 'vietqr-core-sdk';
+
+// 1. Card Transfer (QRIBFTTC)
+const cardQr = new VietQR('970422', '9704229988776655')
+    .setServiceType('QRIBFTTC')
+    .setAmount(50000)
+    .build();
+
+// 2. Decode & Parse TLV
+const decoded = decodePayload(cardQr);
+console.log(decoded.bankBin);       // 970422
+console.log(decoded.accountNumber); // 9704229988776655
+console.log(decoded.serviceCode);   // QRIBFTTC
+console.log(decoded.amount);        // 50000
+
+// 3. Or using QRPay class
+const parsed = new QRPay(cardQr);
+console.log(parsed.isValid);        // true
+```
+
+### Python:
+```python
+from vietqr import VietQR, decode_payload, QRPay
+
+# Card transfer
+qr = VietQR("970422", "9704229988776655").set_service_type("QRIBFTTC").set_amount(50000).build()
+
+# Decode
+data = decode_payload(qr)
+print(data.bank_bin, data.account_number, data.amount, data.is_card_transfer())
+```
+
+### Go:
+```go
+qr, _ := vietqr.New("970422", "9704229988776655").
+    WithServiceType(vietqr.ServiceCard).
+    WithAmount(50000).
+    Build()
+
+decoded, err := vietqr.DecodePayload(qr)
+fmt.Println(decoded.BankBin, decoded.AccountNumber, decoded.Amount)
+```
+
+### PHP:
+```php
+use VietQR\VietQR;
+use VietQR\EMVCo;
+
+$qr = (new VietQR('970422', '9704229988776655'))
+    ->setServiceType(VietQR::SERVICE_CARD)
+    ->setAmount(50000)
+    ->build();
+
+$data = EMVCo::decode($qr);
+echo $data['bank_bin'] . ' - ' . $data['account_number'] . ' - ' . $data['amount'];
+```
+
+### Rust:
+```rust
+use vietqr::{EMVCoBuilder, decode_payload};
+
+let qr = EMVCoBuilder::new("970422", "9704229988776655")
+    .service_type("QRIBFTTC")
+    .amount(50_000)
+    .build();
+
+let decoded = decode_payload(&qr).unwrap();
+println!("{} - {} - {:?}", decoded.bank_bin, decoded.account_number, decoded.amount);
+```
+
+### .NET C#:
+```csharp
+using VietQR.Core;
+
+var qr = new VietQRBuilder("970422", "9704229988776655")
+    .WithServiceType("QRIBFTTC")
+    .WithAmount(50000)
+    .Build();
+
+var decoded = VietQRBuilder.Decode(qr);
+Console.WriteLine($"{decoded.BankBin} - {decoded.AccountNumber} - {decoded.Amount}");
+```
+

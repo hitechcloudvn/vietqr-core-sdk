@@ -6,12 +6,20 @@ export * from './vnpay';
 export * from './integrations/express';
 export * from './integrations/nextjs';
 
-import { buildPayload, buildVNPayPayload, VietQrRequest, VNPayQrRequest } from './emvco';
+import { buildPayload, buildVNPayPayload, decodePayload, DecodedVietQr, VietQrRequest, VNPayQrRequest } from './emvco';
 import { normalizeToBin } from './banks';
 
 export class VietQR {
   public static build(req: VietQrRequest): string {
     return buildPayload(req, normalizeToBin);
+  }
+
+  public static decode(payload: string): DecodedVietQr {
+    return decodePayload(payload);
+  }
+
+  public static parse(payload: string): DecodedVietQr {
+    return decodePayload(payload);
   }
 
   public static buildVNPay(req: VNPayQrRequest): string {
@@ -34,5 +42,15 @@ export class VietQR {
       amount,
       memo
     }, normalizeToBin);
+  }
+}
+
+export class QRPay {
+  public static parse(payload: string): DecodedVietQr {
+    return decodePayload(payload);
+  }
+
+  public static build(req: VietQrRequest): string {
+    return buildPayload(req, normalizeToBin);
   }
 }

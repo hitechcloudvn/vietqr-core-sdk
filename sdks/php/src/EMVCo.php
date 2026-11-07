@@ -183,4 +183,108 @@ class EMVCo
         $checksum = self::crc16($payload);
         return $payload . $checksum;
     }
+
+    public static function parseTLV(string $raw): array
+    {
+        $items = [];
+        $idx = 0;
+        $totalLen = strlen($raw);
+        while ($idx + 4 <= $totalLen) {
+            $tag = substr($raw, $idx, 2);
+            $len = intval(substr($raw, $idx + 2, 2));
+            $start = $idx + 4;
+            $end = $start + $len;
+            if ($end > $totalLen) break;
+            $val = substr($raw, $start, $len);
+            $items[] = ['tag' => $tag, 'length' => $len, 'value' => $val];
+            $idx = $end;
+        }
+        return $items;
+    }
+
+    public static function decode(string $payload): array
+    {
+        $trimmed = trim($payload);
+        if (strlen($trimmed) < 8) {
+            return ['isValid' => false];
+        }
+        $dataLen = strlen($trimmed) - 4;
+        $dataPart = substr($trimmed, 0, $dataLen);
+        $rawCrc = substr($trimmed, $dataLen);
+        $expectedCrc = self::crc16($dataPart);
+        $isValid = strtoupper($rawCrc) === $expectedCrc;
+
+        $res = [
+            'isValid' => $isValid,
+            'rawCrc' => $rawCrc,
+            'expectedCrc' => $expectedCrc,
+        ];
+
+        $rootTlvs = self::parseTLV($dataPart);
+        foreach ($rootTlvs as $item) {
+            switch ($item['tag']) {
+                case '00':
+                    $res['version'] = $item['value'];
+                    break;
+                case '01':
+                    $res['initMethod'] = $item['value'];
+                    break;
+                case '26':
+                case '38':
+                    $subTlvs = self::parseTLV($item['value']);
+                    foreach ($subTlvs as $sub) {
+                        switch ($sub['tag']) {
+                            case '00':
+                                $res['providerGuid'] = $sub['value'];
+                                break;
+                            case '01':
+                                if (($res['providerGuid'] ?? '') === self::NAPAS_AID || $item['tag'] === '38') {
+                                    $accTlvs = self::parseTLV($sub['value']);
+                                    foreach ($accTlvs as $acc) {
+                                        if ($acc['tag'] === '00') $res['bin'] = $acc['value'];
+                                        if ($acc['tag'] === '01') $res['account'] = $acc['value'];
+                                    }
+                                } else {
+                                    $res['providerMerchantId'] = $sub['value'];
+                                }
+                                break;
+                            case '02':
+                                $res['serviceType'] = $sub['value'];
+                                break;
+                        }
+                    }
+                    break;
+                case '53':
+                    $res['currency'] = $item['value'];
+                    break;
+                case '54':
+                    $res['amount'] = floatval($item['value']);
+                    break;
+                case '58':
+                    $res['country'] = $item['value'];
+                    break;
+                case '59':
+                    $res['accountName'] = $item['value'];
+                    $res['merchantName'] = $item['value'];
+                    break;
+                case '60':
+                    $res['merchantCity'] = $item['value'];
+                    break;
+                case '62':
+                    $addTlvs = self::parseTLV($item['value']);
+                    foreach ($addTlvs as $add) {
+                        switch ($add['tag']) {
+                            case '01': $res['billNumber'] = $add['value']; break;
+                            case '02': $res['mobileNumber'] = $add['value']; break;
+                            case '03': $res['store'] = $add['value']; break;
+                            case '05': $res['reference'] = $add['value']; break;
+                            case '07': $res['terminal'] = $add['value']; break;
+                            case '08': $res['memo'] = $add['value']; break;
+                        }
+                    }
+                    break;
+            }
+        }
+        return $res;
+    }
 }

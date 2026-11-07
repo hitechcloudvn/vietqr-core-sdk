@@ -21,6 +21,7 @@ namespace VietQR.Core
 
     public static class Deeplink
     {
+        private static readonly List<BankAppDeeplink> AllDeeplinks = new();
         private static readonly Dictionary<string, BankAppDeeplink> ByApp = new(StringComparer.OrdinalIgnoreCase);
 
         static Deeplink()
@@ -39,6 +40,7 @@ namespace VietQR.Core
                     });
                     if (list != null)
                     {
+                        AllDeeplinks.AddRange(list);
                         foreach (var d in list)
                         {
                             ByApp[d.AppId] = d;
@@ -52,6 +54,9 @@ namespace VietQR.Core
             {
             }
         }
+
+        public static IReadOnlyList<BankAppDeeplink> GetAll() => AllDeeplinks.AsReadOnly();
+        public static IReadOnlyList<BankAppDeeplink> GetAllDeeplinks() => AllDeeplinks.AsReadOnly();
 
         public static BankAppDeeplink? Find(string appId)
         {

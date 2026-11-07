@@ -99,4 +99,34 @@ class VietQR
     {
         return EMVCo::verifyCRC($payload);
     }
+
+    public static function decode(string $payload): array
+    {
+        return EMVCo::decode($payload);
+    }
+
+    public static function parse(string $payload): array
+    {
+        return EMVCo::decode($payload);
+    }
+}
+
+class QRPay
+{
+    public static function parse(string $payload): array
+    {
+        return EMVCo::decode($payload);
+    }
+
+    public static function build(
+        string $bankBinOrCode,
+        string $account,
+        int $amount = 0,
+        ?string $memo = null,
+        ?string $accountName = null,
+        string $serviceType = EMVCo::SERVICE_ACCOUNT
+    ): string {
+        $bin = BankCatalog::normalizeToBin($bankBinOrCode);
+        return EMVCo::build($bin, $account, $amount, $memo, $accountName, $serviceType);
+    }
 }

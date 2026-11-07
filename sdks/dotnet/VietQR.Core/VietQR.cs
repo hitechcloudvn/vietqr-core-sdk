@@ -61,5 +61,20 @@ namespace VietQR.Core
             Deeplink.Generate(appId, _bank, _account, _amount, _memo, forIos);
 
         public static bool Verify(string payload) => EMVCo.VerifyCrc(payload);
+
+        public static DecodedVietQr Decode(string payload) => EMVCo.Decode(payload);
+
+        public static DecodedVietQr Parse(string payload) => EMVCo.Decode(payload);
+    }
+
+    public static class QRPay
+    {
+        public static DecodedVietQr Parse(string payload) => EMVCo.Decode(payload);
+
+        public static string Build(string bankBinOrCode, string account, long amount = 0, string? memo = null, string? accountName = null, string serviceType = EMVCo.ServiceAccount)
+        {
+            string bin = BankCatalog.NormalizeToBin(bankBinOrCode);
+            return EMVCo.Build(bin, account, amount, memo, accountName, serviceType);
+        }
     }
 }

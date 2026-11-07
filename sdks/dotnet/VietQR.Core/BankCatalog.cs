@@ -55,6 +55,7 @@ namespace VietQR.Core
         }
 
         public static IReadOnlyList<BankInfo> GetAll() => AllBanks.AsReadOnly();
+        public static IReadOnlyList<BankInfo> GetAllBanks() => AllBanks.AsReadOnly();
 
         public static BankInfo? Find(string codeOrBin)
         {
@@ -64,6 +65,8 @@ namespace VietQR.Core
             if (ByCode.TryGetValue(clean, out var byCode)) return byCode;
             return null;
         }
+
+        public static BankInfo? FindBank(string codeOrBin) => Find(codeOrBin);
 
         public static string NormalizeToBin(string codeOrBin)
         {

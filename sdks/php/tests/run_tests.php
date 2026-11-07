@@ -36,4 +36,21 @@ if (!str_contains($url, 'vnp_Amount=10000000') || !str_contains($url, 'vnp_Secur
     exit(1);
 }
 
+// Card Transfer & Decode Test
+$cardQr = VietQR::create('VCB', '9704360012345678')
+    ->withAmount(250000)
+    ->withMemo('Thanh toan the')
+    ->withAccountName('Nguyen Van B')
+    ->withServiceType(\VietQR\EMVCo::SERVICE_CARD);
+$cardPayload = $cardQr->build();
+if (!str_contains($cardPayload, 'QRIBFTTC')) {
+    echo "Card service QRIBFTTC missing in payload\n";
+    exit(1);
+}
+$decoded = VietQR::decode($cardPayload);
+if (!$decoded['isValid'] || $decoded['bin'] !== '970436' || $decoded['account'] !== '9704360012345678' || $decoded['amount'] != 250000 || $decoded['serviceType'] !== 'QRIBFTTC') {
+    echo "Decode failed: " . json_encode($decoded) . "\n";
+    exit(1);
+}
+
 echo "All PHP standalone tests passed successfully!\n";

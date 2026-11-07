@@ -277,3 +277,137 @@ func BuildVNPayPayload(req *VNPayQrRequest) (string, error) {
 
 	return root.String(), nil
 }
+type DecodedVietQr struct {
+        IsValid            bool   `json:"isValid"`
+        Version            string `json:"version,omitempty"`
+        InitMethod         string `json:"initMethod,omitempty"`
+        Bin                string `json:"bin,omitempty"`
+        Account            string `json:"account,omitempty"`
+        Amount             uint64 `json:"amount,omitempty"`
+        Memo               string `json:"memo,omitempty"`
+        AccountName        string `json:"accountName,omitempty"`
+        ServiceType        string `json:"serviceType,omitempty"`
+        Currency           string `json:"currency,omitempty"`
+        Country            string `json:"country,omitempty"`
+        MerchantName       string `json:"merchantName,omitempty"`
+        MerchantCity       string `json:"merchantCity,omitempty"`
+        Terminal           string `json:"terminal,omitempty"`
+        Reference          string `json:"reference,omitempty"`
+        BillNumber         string `json:"billNumber,omitempty"`
+        MobileNumber       string `json:"mobileNumber,omitempty"`
+        Store              string `json:"store,omitempty"`
+        RawCRC             string `json:"rawCrc,omitempty"`
+        ExpectedCRC        string `json:"expectedCrc,omitempty"`
+        ProviderGUID       string `json:"providerGuid,omitempty"`
+        ProviderMerchantID string `json:"providerMerchantId,omitempty"`
+}
+
+type TLVItem struct {
+        Tag    string
+        Length int
+        Value  string
+}
+
+func ParseTLV(raw string) []TLVItem {
+        var items []TLVItem
+        idx := 0
+        for idx+4 <= len(raw) {
+                tag := raw[idx : idx+2]
+                var length int
+                _, err := fmt.Sscanf(raw[idx+2:idx+4], "%02d", &length)
+                if err != nil || length < 0 {
+                        break
+                }
+                start := idx + 4
+                end := start + length
+                if end > len(raw) {
+                        break
+                }
+                items = append(items, TLVItem{Tag: tag, Length: length, Value: raw[start:end]})
+                idx = end
+        }
+        return items
+}
+
+func DecodePayload(payload string) DecodedVietQr {
+        trimmed := strings.TrimSpace(payload)
+        if len(trimmed) < 8 {
+                return DecodedVietQr{IsValid: false}
+        }
+        dataLen := len(trimmed) - 4
+        dataPart := trimmed[:dataLen]
+        rawCRC := trimmed[dataLen:]
+        expectedCRC := CRC16Hex([]byte(dataPart))
+        isValid := strings.EqualFold(rawCRC, expectedCRC)
+
+        res := DecodedVietQr{
+                IsValid:     isValid,
+                RawCRC:      rawCRC,
+                ExpectedCRC: expectedCRC,
+        }
+
+        rootTlvs := ParseTLV(dataPart)
+        for _, item := range rootTlvs {
+                switch item.Tag {
+                case "00":
+                        res.Version = item.Value
+                case "01":
+                        res.InitMethod = item.Value
+                case "26", "38":
+                        subTlvs := ParseTLV(item.Value)
+                        for _, sub := range subTlvs {
+                                switch sub.Tag {
+                                case "00":
+                                        res.ProviderGUID = sub.Value
+                                case "01":
+                                        if res.ProviderGUID == NapasAID || item.Tag == "38" {
+                                                accTlvs := ParseTLV(sub.Value)
+                                                for _, acc := range accTlvs {
+                                                        if acc.Tag == "00" {
+                                                                res.Bin = acc.Value
+                                                        } else if acc.Tag == "01" {
+                                                                res.Account = acc.Value
+                                                        }
+                                                }
+                                        } else {
+                                                res.ProviderMerchantID = sub.Value
+                                        }
+                                case "02":
+                                        res.ServiceType = sub.Value
+                                }
+                        }
+                case "53":
+                        res.Currency = item.Value
+                case "54":
+                        var amt uint64
+                        fmt.Sscanf(item.Value, "%d", &amt)
+                        res.Amount = amt
+                case "58":
+                        res.Country = item.Value
+                case "59":
+                        res.AccountName = item.Value
+                        res.MerchantName = item.Value
+                case "60":
+                        res.MerchantCity = item.Value
+                case "62":
+                        addTlvs := ParseTLV(item.Value)
+                        for _, add := range addTlvs {
+                                switch add.Tag {
+                                case "01":
+                                        res.BillNumber = add.Value
+                                case "02":
+                                        res.MobileNumber = add.Value
+                                case "03":
+                                        res.Store = add.Value
+                                case "05":
+                                        res.Reference = add.Value
+                                case "07":
+                                        res.Terminal = add.Value
+                                case "08":
+                                        res.Memo = add.Value
+                                }
+                        }
+                }
+        }
+        return res
+}

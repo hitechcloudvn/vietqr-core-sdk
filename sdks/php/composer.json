@@ -15,9 +15,16 @@
   },
   "authors": [
     {
-      "name": "HiTechCloud VietQR Team"
+      "name": "HiTechCloud Vietnam",
+      "email": "contact@hitechcloud.vn",
+      "homepage": "https://hitechcloud.vn"
     }
   ],
+  "homepage": "https://hitechcloud-vietnam.github.io/vietqr-core-sdk",
+  "support": {
+    "source": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk",
+    "issues": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
+  },
   "require": {
     "php": ">=7.4 || >=8.0",
     "ext-json": "*"

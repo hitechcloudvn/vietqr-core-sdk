@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "vietqr-core"
 version = "1.0.0"
 authors = [
-  { name="HiTechCloud VietQR Team" },
+  { name="HiTechCloud Vietnam", email="contact@hitechcloud.vn" },
 ]
 description = "VietQR Core SDK for Python - EMVCo / NAPAS 247, Self-hosted Quicklink & Banking Deeplink"
 readme = "README.md"
@@ -19,7 +19,9 @@ classifiers = [
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/vietqr/vietqr-core-sdk"
+"Homepage" = "https://hitechcloud-vietnam.github.io/vietqr-core-sdk"
+"Repository" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
+"Issues" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
 
 [project.scripts]
 vietqr = "vietqr.cli:main"

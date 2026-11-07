@@ -17,7 +17,16 @@
     "payment",
     "vietnam"
   ],
-  "author": "HiTechCloud",
+  "author": "HiTechCloud Vietnam <contact@hitechcloud.vn>",
+  "homepage": "https://hitechcloud-vietnam.github.io/vietqr-core-sdk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk.git",
+    "directory": "sdks/nodejs"
+  },
+  "bugs": {
+    "url": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
+  },
   "license": "MIT",
   "devDependencies": {
     "typescript": "^5.0.0",

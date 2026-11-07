@@ -164,3 +164,143 @@ export function buildVNPayPayload(req: VNPayQrRequest): string {
   const checksum = crc16(payload);
   return payload + checksum;
 }
+
+export interface DecodedVietQr {
+  isValid: boolean;
+  version?: string;
+  initMethod?: string;
+  bin?: string;
+  account?: string;
+  amount?: number;
+  memo?: string;
+  accountName?: string;
+  serviceType?: ServiceType | string;
+  currency?: string;
+  country?: string;
+  merchantName?: string;
+  merchantCity?: string;
+  terminal?: string;
+  reference?: string;
+  billNumber?: string;
+  mobileNumber?: string;
+  store?: string;
+  rawCrc?: string;
+  expectedCrc?: string;
+  providerGuid?: string;
+  providerMerchantId?: string;
+}
+
+export function parseTLV(raw: string): Array<{ tag: string; length: number; value: string }> {
+  const result: Array<{ tag: string; length: number; value: string }> = [];
+  let idx = 0;
+  while (idx + 4 <= raw.length) {
+    const tag = raw.substring(idx, idx + 2);
+    const len = parseInt(raw.substring(idx + 2, idx + 4), 10);
+    if (isNaN(len)) break;
+    const start = idx + 4;
+    const end = start + len;
+    if (end > raw.length) break;
+    const value = raw.substring(start, end);
+    result.push({ tag, length: len, value });
+    idx = end;
+  }
+  return result;
+}
+
+export function decodePayload(payload: string): DecodedVietQr {
+  const trimmed = payload.trim();
+  if (trimmed.length < 8) {
+    return { isValid: false };
+  }
+  const dataLen = trimmed.length - 4;
+  const dataPart = trimmed.substring(0, dataLen);
+  const rawCrc = trimmed.substring(dataLen);
+  const expectedCrc = crc16(dataPart);
+  const isValid = rawCrc.toUpperCase() === expectedCrc.toUpperCase();
+
+  const decoded: DecodedVietQr = {
+    isValid,
+    rawCrc,
+    expectedCrc,
+  };
+
+  const rootTlvs = parseTLV(dataPart);
+  for (const item of rootTlvs) {
+    switch (item.tag) {
+      case '00':
+        decoded.version = item.value;
+        break;
+      case '01':
+        decoded.initMethod = item.value;
+        break;
+      case '26':
+      case '38': {
+        const subTlvs = parseTLV(item.value);
+        for (const sub of subTlvs) {
+          if (sub.tag === '00') {
+            decoded.providerGuid = sub.value;
+          } else if (sub.tag === '01') {
+            if (decoded.providerGuid === 'A000000727' || item.tag === '38') {
+              const accTlvs = parseTLV(sub.value);
+              for (const accItem of accTlvs) {
+                if (accItem.tag === '00') decoded.bin = accItem.value;
+                if (accItem.tag === '01') decoded.account = accItem.value;
+              }
+            } else {
+              decoded.providerMerchantId = sub.value;
+            }
+          } else if (sub.tag === '02') {
+            decoded.serviceType = sub.value;
+          }
+        }
+        break;
+      }
+      case '53':
+        decoded.currency = item.value;
+        break;
+      case '54': {
+        const amt = parseFloat(item.value);
+        if (!isNaN(amt)) decoded.amount = amt;
+        break;
+      }
+      case '58':
+        decoded.country = item.value;
+        break;
+      case '59':
+        decoded.accountName = item.value;
+        decoded.merchantName = item.value;
+        break;
+      case '60':
+        decoded.merchantCity = item.value;
+        break;
+      case '62': {
+        const addTlvs = parseTLV(item.value);
+        for (const add of addTlvs) {
+          switch (add.tag) {
+            case '01':
+              decoded.billNumber = add.value;
+              break;
+            case '02':
+              decoded.mobileNumber = add.value;
+              break;
+            case '03':
+              decoded.store = add.value;
+              break;
+            case '05':
+              decoded.reference = add.value;
+              break;
+            case '07':
+              decoded.terminal = add.value;
+              break;
+            case '08':
+              decoded.memo = add.value;
+              break;
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  return decoded;
+}

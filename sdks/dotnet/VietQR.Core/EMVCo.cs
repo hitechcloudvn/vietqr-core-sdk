@@ -192,5 +192,128 @@ namespace VietQR.Core
 
             return sb.ToString();
         }
+
+        public static System.Collections.Generic.List<(string Tag, int Length, string Value)> ParseTlv(string raw)
+        {
+            var items = new System.Collections.Generic.List<(string, int, string)>();
+            int idx = 0;
+            while (idx + 4 <= raw.Length)
+            {
+                string tag = raw.Substring(idx, 2);
+                if (!int.TryParse(raw.Substring(idx + 2, 2), out int len)) break;
+                int start = idx + 4;
+                int end = start + len;
+                if (end > raw.Length) break;
+                string val = raw.Substring(start, len);
+                items.Add((tag, len, val));
+                idx = end;
+            }
+            return items;
+        }
+
+        public static DecodedVietQr Decode(string payload)
+        {
+            var res = new DecodedVietQr();
+            if (string.IsNullOrWhiteSpace(payload) || payload.Trim().Length < 8)
+                return res;
+
+            string trimmed = payload.Trim();
+            int dataLen = trimmed.Length - 4;
+            string dataPart = trimmed.Substring(0, dataLen);
+            string rawCrc = trimmed.Substring(dataLen);
+            string expectedCrc = CalculateCrc16Hex(dataPart);
+            res.IsValid = rawCrc.Equals(expectedCrc, StringComparison.OrdinalIgnoreCase);
+            res.RawCrc = rawCrc;
+            res.ExpectedCrc = expectedCrc;
+
+            var rootTlvs = ParseTlv(dataPart);
+            foreach (var item in rootTlvs)
+            {
+                switch (item.Tag)
+                {
+                    case "00": res.Version = item.Value; break;
+                    case "01": res.InitMethod = item.Value; break;
+                    case "26":
+                    case "38":
+                        var subTlvs = ParseTlv(item.Value);
+                        foreach (var sub in subTlvs)
+                        {
+                            switch (sub.Tag)
+                            {
+                                case "00": res.ProviderGuid = sub.Value; break;
+                                case "01":
+                                    if (res.ProviderGuid == NapasAid || item.Tag == "38")
+                                    {
+                                        var accTlvs = ParseTlv(sub.Value);
+                                        foreach (var acc in accTlvs)
+                                        {
+                                            if (acc.Tag == "00") res.Bin = acc.Value;
+                                            else if (acc.Tag == "01") res.Account = acc.Value;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        res.ProviderMerchantId = sub.Value;
+                                    }
+                                    break;
+                                case "02": res.ServiceType = sub.Value; break;
+                            }
+                        }
+                        break;
+                    case "53": res.Currency = item.Value; break;
+                    case "54":
+                        if (long.TryParse(item.Value, out long amt)) res.Amount = amt;
+                        break;
+                    case "58": res.Country = item.Value; break;
+                    case "59":
+                        res.AccountName = item.Value;
+                        res.MerchantName = item.Value;
+                        break;
+                    case "60": res.MerchantCity = item.Value; break;
+                    case "62":
+                        var addTlvs = ParseTlv(item.Value);
+                        foreach (var add in addTlvs)
+                        {
+                            switch (add.Tag)
+                            {
+                                case "01": res.BillNumber = add.Value; break;
+                                case "02": res.MobileNumber = add.Value; break;
+                                case "03": res.Store = add.Value; break;
+                                case "05": res.Reference = add.Value; break;
+                                case "07": res.Terminal = add.Value; break;
+                                case "08": res.Memo = add.Value; break;
+                            }
+                        }
+                        break;
+                }
+            }
+            return res;
+        }
+    }
+
+    public class DecodedVietQr
+    {
+        public bool IsValid { get; set; }
+        public string? Version { get; set; }
+        public string? InitMethod { get; set; }
+        public string? Bin { get; set; }
+        public string? Account { get; set; }
+        public long? Amount { get; set; }
+        public string? Memo { get; set; }
+        public string? AccountName { get; set; }
+        public string? ServiceType { get; set; }
+        public string? Currency { get; set; }
+        public string? Country { get; set; }
+        public string? MerchantName { get; set; }
+        public string? MerchantCity { get; set; }
+        public string? Terminal { get; set; }
+        public string? Reference { get; set; }
+        public string? BillNumber { get; set; }
+        public string? MobileNumber { get; set; }
+        public string? Store { get; set; }
+        public string? RawCrc { get; set; }
+        public string? ExpectedCrc { get; set; }
+        public string? ProviderGuid { get; set; }
+        public string? ProviderMerchantId { get; set; }
     }
 }

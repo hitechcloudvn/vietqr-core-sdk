@@ -204,6 +204,138 @@ pub fn build_payload(req: &VietQrRequest) -> Result<String, String> {
     Ok(buf)
 }
 
+#[derive(Debug, Clone, Default, serde::Serialize, serde::Deserialize)]
+pub struct DecodedVietQr {
+    pub is_valid: bool,
+    pub version: Option<String>,
+    pub init_method: Option<String>,
+    pub bin: Option<String>,
+    pub account: Option<String>,
+    pub amount: Option<u64>,
+    pub memo: Option<String>,
+    pub account_name: Option<String>,
+    pub service_type: Option<String>,
+    pub currency: Option<String>,
+    pub country: Option<String>,
+    pub merchant_name: Option<String>,
+    pub merchant_city: Option<String>,
+    pub terminal: Option<String>,
+    pub reference: Option<String>,
+    pub bill_number: Option<String>,
+    pub mobile_number: Option<String>,
+    pub store: Option<String>,
+    pub raw_crc: Option<String>,
+    pub expected_crc: Option<String>,
+    pub provider_guid: Option<String>,
+    pub provider_merchant_id: Option<String>,
+}
+
+pub struct TLVItem {
+    pub tag: String,
+    pub length: usize,
+    pub value: String,
+}
+
+pub fn parse_tlv(raw: &str) -> Vec<TLVItem> {
+    let mut items = Vec::new();
+    let bytes = raw.as_bytes();
+    let mut idx = 0;
+    while idx + 4 <= bytes.len() {
+        let tag = std::str::from_utf8(&bytes[idx..idx + 2]).unwrap_or("");
+        let len_str = std::str::from_utf8(&bytes[idx + 2..idx + 4]).unwrap_or("0");
+        let len: usize = len_str.parse().unwrap_or(0);
+        let start = idx + 4;
+        let end = start + len;
+        if end > bytes.len() {
+            break;
+        }
+        let val = std::str::from_utf8(&bytes[start..end]).unwrap_or("");
+        items.push(TLVItem {
+            tag: tag.to_string(),
+            length: len,
+            value: val.to_string(),
+        });
+        idx = end;
+    }
+    items
+}
+
+pub fn decode_payload(payload: &str) -> DecodedVietQr {
+    let trimmed = payload.trim();
+    if trimmed.len() < 8 {
+        return DecodedVietQr { is_valid: false, ..Default::default() };
+    }
+    let data_len = trimmed.len() - 4;
+    let data_part = &trimmed[..data_len];
+    let raw_crc = trimmed[data_len..].to_string();
+    let expected_crc = crc16_hex(data_part.as_bytes());
+    let is_valid = raw_crc.eq_ignore_ascii_case(&expected_crc);
+
+    let mut res = DecodedVietQr {
+        is_valid,
+        raw_crc: Some(raw_crc),
+        expected_crc: Some(expected_crc),
+        ..Default::default()
+    };
+
+    let root_tlvs = parse_tlv(data_part);
+    for item in root_tlvs {
+        match item.tag.as_str() {
+            "00" => res.version = Some(item.value),
+            "01" => res.init_method = Some(item.value),
+            "26" | "38" => {
+                let sub_tlvs = parse_tlv(&item.value);
+                for sub in sub_tlvs {
+                    match sub.tag.as_str() {
+                        "00" => res.provider_guid = Some(sub.value),
+                        "01" => {
+                            if res.provider_guid.as_deref() == Some(NAPAS_AID) || item.tag == "38" {
+                                let acc_tlvs = parse_tlv(&sub.value);
+                                for acc in acc_tlvs {
+                                    if acc.tag == "00" {
+                                        res.bin = Some(acc.value);
+                                    } else if acc.tag == "01" {
+                                        res.account = Some(acc.value);
+                                    }
+                                }
+                            } else {
+                                res.provider_merchant_id = Some(sub.value);
+                            }
+                        }
+                        "02" => res.service_type = Some(sub.value),
+                        _ => {}
+                    }
+                }
+            }
+            "53" => res.currency = Some(item.value),
+            "54" => res.amount = item.value.parse().ok(),
+            "58" => res.country = Some(item.value),
+            "59" => {
+                res.account_name = Some(item.value.clone());
+                res.merchant_name = Some(item.value);
+            }
+            "60" => res.merchant_city = Some(item.value),
+            "62" => {
+                let add_tlvs = parse_tlv(&item.value);
+                for add in add_tlvs {
+                    match add.tag.as_str() {
+                        "01" => res.bill_number = Some(add.value),
+                        "02" => res.mobile_number = Some(add.value),
+                        "03" => res.store = Some(add.value),
+                        "05" => res.reference = Some(add.value),
+                        "07" => res.terminal = Some(add.value),
+                        "08" => res.memo = Some(add.value),
+                        _ => {}
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    res
+}
+
 pub fn verify_crc(payload: &str) -> bool {
     let trimmed = payload.trim();
     if trimmed.len() < 8 {

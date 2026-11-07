@@ -2,9 +2,11 @@
 name = "vietqr-gateway"
 version = "1.0.0"
 edition = "2021"
-authors = ["HiTechCloud VietQR Team"]
+authors = ["HiTechCloud Vietnam <contact@hitechcloud.vn>"]
 description = "High-performance VietQR Gateway & Self-Hosted PaaS/SaaS Engine (EMVCo, NAPAS 247, Quicklink image generator, Bank App Deeplink Hub)"
 license = "MIT"
+repository = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
+homepage = "https://hitechcloud-vietnam.github.io/vietqr-core-sdk"
 
 [dependencies]
 axum = { version = "0.7", features = ["multipart"] }

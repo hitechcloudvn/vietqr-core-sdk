@@ -47,3 +47,24 @@ fn test_vnpay_gateway() {
     assert!(url.contains("vnp_Amount=10000000"));
     assert!(url.contains("vnp_SecureHash="));
 }
+
+#[test]
+fn test_card_transfer_and_decode() {
+    let req = VietQrRequest::new("970436", "9704360012345678")
+        .amount(250000)
+        .memo("CARD PAYMENT")
+        .account_name("TRAN VAN B")
+        .service_type(vietqr::ServiceType::Card);
+
+    let payload = build_payload(&req).expect("Payload generation failed");
+    assert!(verify_crc(&payload));
+    assert!(payload.contains("QRIBFTTC"));
+
+    let decoded = vietqr::decode_payload(&payload);
+    assert!(decoded.is_valid);
+    assert_eq!(decoded.bin.as_deref(), Some("970436"));
+    assert_eq!(decoded.account.as_deref(), Some("9704360012345678"));
+    assert_eq!(decoded.amount, Some(250000));
+    assert_eq!(decoded.service_type.as_deref(), Some("QRIBFTTC"));
+    assert_eq!(decoded.memo.as_deref(), Some("CARD PAYMENT"));
+}

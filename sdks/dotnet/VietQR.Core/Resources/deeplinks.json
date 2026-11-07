@@ -9,7 +9,10 @@
     "androidIntentHost": "",
     "androidScheme": "mbbank",
     "androidPackage": "com.mbmobile",
-    "autofill": true
+    "appStoreId": "id1205807363",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "vcb",
@@ -21,7 +24,10 @@
     "androidIntentHost": "",
     "androidScheme": "vietcombankmobile",
     "androidPackage": "com.VCB",
-    "autofill": false
+    "appStoreId": "id561433133",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "tcb",
@@ -33,7 +39,10 @@
     "androidIntentHost": "applink",
     "androidScheme": "tcb",
     "androidPackage": "vn.com.techcombank.bb.app",
-    "autofill": false
+    "appStoreId": "id1548623362",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "bidv",
@@ -45,7 +54,10 @@
     "androidIntentHost": "payment",
     "androidScheme": "bidv.smartbanking.partner",
     "androidPackage": "com.vnpay.bidv",
-    "autofill": true
+    "appStoreId": "id1061867449",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "tpb",
@@ -57,7 +69,10 @@
     "androidIntentHost": "onboarding",
     "androidScheme": "hydro",
     "androidPackage": "com.tpb.mb.gprsandroid",
-    "autofill": false
+    "appStoreId": "id450464147",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "icb",
@@ -69,7 +84,10 @@
     "androidIntentHost": "",
     "androidScheme": "vietinbankipay",
     "androidPackage": "com.vietinbank.ipay",
-    "autofill": true
+    "appStoreId": "id689963454",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "vpb",
@@ -81,7 +99,10 @@
     "androidIntentHost": "",
     "androidScheme": "vpbankneo",
     "androidPackage": "com.vnpay.vpbankonline",
-    "autofill": false
+    "appStoreId": "id1209349510",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "acb",
@@ -89,15 +110,33 @@
     "bankName": "Ngân hàng TMCP Á Châu",
     "bankCode": "ACB",
     "bin": "970416",
-    "iosScheme": "acbone://",
+    "iosScheme": "acbapp://",
     "androidIntentHost": "",
-    "androidScheme": "acbone",
+    "androidScheme": "acbapp",
     "androidPackage": "mobile.acb.com.vn",
-    "autofill": true
+    "appStoreId": "id950141024",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "acb-biz",
+    "appName": "ACB ONE Biz",
+    "bankName": "Ngân hàng TMCP Á Châu (Doanh nghiệp)",
+    "bankCode": "ACB",
+    "bin": "970416",
+    "iosScheme": "abaapp://",
+    "androidIntentHost": "",
+    "androidScheme": "abaapp",
+    "androidPackage": "com.acb.acbb.prod",
+    "appStoreId": "id1527633285",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "vba",
-    "appName": "Agribank Plus",
+    "appName": "Agribank E-Mobile Banking",
     "bankName": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
     "bankCode": "VBA",
     "bin": "970405",
@@ -105,67 +144,10 @@
     "androidIntentHost": "",
     "androidScheme": "agribankmobile",
     "androidPackage": "com.vnpay.Agribank3g",
-    "autofill": false
-  },
-  {
-    "appId": "ocb",
-    "appName": "OCB OMNI",
-    "bankName": "Ngân hàng TMCP Phương Đông",
-    "bankCode": "OCB",
-    "bin": "970448",
-    "iosScheme": "newomni-app://",
-    "androidIntentHost": "",
-    "androidScheme": "newomni-app",
-    "androidPackage": "vn.com.ocb.awe",
-    "autofill": true
-  },
-  {
-    "appId": "shb",
-    "appName": "SHB SAHA",
-    "bankName": "Ngân hàng TMCP Sài Gòn - Hà Nội",
-    "bankCode": "SHB",
-    "bin": "970443",
-    "iosScheme": "shbmobile://",
-    "androidIntentHost": "",
-    "androidScheme": "shbmobile",
-    "androidPackage": "vn.shb.saha.mbanking",
-    "autofill": false
-  },
-  {
-    "appId": "lpb",
-    "appName": "LPBank",
-    "bankName": "Ngân hàng TMCP Lộc Phát Việt Nam",
-    "bankCode": "LPB",
-    "bin": "970449",
-    "iosScheme": "lv24h://",
-    "androidIntentHost": "",
-    "androidScheme": "lv24h",
-    "androidPackage": "vn.com.lpb.lienviet24h",
-    "autofill": false
-  },
-  {
-    "appId": "seab",
-    "appName": "SeAMobile",
-    "bankName": "Ngân hàng TMCP Đông Nam Á",
-    "bankCode": "SEAB",
-    "bin": "970440",
-    "iosScheme": "seamobile://",
-    "androidIntentHost": "app",
-    "androidScheme": "seamobile",
-    "androidPackage": "vn.com.seabank.mb1",
-    "autofill": false
-  },
-  {
-    "appId": "cake",
-    "appName": "CAKE by VPBank",
-    "bankName": "Ngân hàng số CAKE by VPBank",
-    "bankCode": "CAKE",
-    "bin": "546034",
-    "iosScheme": "cake.vn://",
-    "androidIntentHost": "",
-    "androidScheme": "cake.vn",
-    "androidPackage": "xyz.be.cake",
-    "autofill": false
+    "appStoreId": "id935944952",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "hdb",
@@ -177,19 +159,175 @@
     "androidIntentHost": "",
     "androidScheme": "hdbankmobile",
     "androidPackage": "com.vnpay.hdbank",
-    "autofill": false
+    "appStoreId": "id1461658565",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "stb",
+    "appName": "Sacombank mBanking",
+    "bankName": "Ngân hàng TMCP Sài Gòn Thương Tín",
+    "bankCode": "STB",
+    "bin": "970403",
+    "iosScheme": "sacombankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "sacombankmobile",
+    "androidPackage": "src.com.sacombank",
+    "appStoreId": "id885814869",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "shb",
+    "appName": "SHB Mobile",
+    "bankName": "Ngân hàng TMCP Sài Gòn - Hà Nội",
+    "bankCode": "SHB",
+    "bin": "970443",
+    "iosScheme": "shbmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "shbmobile",
+    "androidPackage": "vn.shb.mbanking",
+    "appStoreId": "id538278798",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "seab",
+    "appName": "SeAMobile",
+    "bankName": "Ngân hàng TMCP Đông Nam Á",
+    "bankCode": "SEAB",
+    "bin": "970440",
+    "iosScheme": "seabankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "seabankmobile",
+    "androidPackage": "vn.com.seabank.mb1",
+    "appStoreId": "id846407152",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "vib",
+    "appName": "MyVIB 2.0",
+    "bankName": "Ngân hàng TMCP Quốc tế Việt Nam",
+    "bankCode": "VIB",
+    "bin": "970441",
+    "iosScheme": "myvib2://",
+    "androidIntentHost": "",
+    "androidScheme": "myvib2",
+    "androidPackage": "com.vib.myvib2",
+    "appStoreId": "id1626624790",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "msb",
+    "appName": "MSB mBank",
+    "bankName": "Ngân hàng TMCP Hàng Hải Việt Nam",
+    "bankCode": "MSB",
+    "bin": "970426",
+    "iosScheme": "msbmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "msbmobile",
+    "androidPackage": "vn.com.msb.smartBanking",
+    "appStoreId": "id436134873",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "ocb",
+    "appName": "OCB OMNI",
+    "bankName": "Ngân hàng TMCP Phương Đông",
+    "bankCode": "OCB",
+    "bin": "970448",
+    "iosScheme": "omniapp://",
+    "androidIntentHost": "",
+    "androidScheme": "omniapp",
+    "androidPackage": "com.ocb.omniextra",
+    "appStoreId": "id1358682577",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "liobank",
+    "appName": "Liobank",
+    "bankName": "Ngân hàng số Liobank by OCB",
+    "bankCode": "LIO",
+    "bin": "970448",
+    "iosScheme": "lio://",
+    "androidIntentHost": "",
+    "androidScheme": "lio",
+    "androidPackage": "com.ocb.liobank",
+    "appStoreId": "id6444787281",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "lpb",
+    "appName": "LPBank",
+    "bankName": "Ngân hàng TMCP Lộc Phát Việt Nam",
+    "bankCode": "LPB",
+    "bin": "970449",
+    "iosScheme": "lv24h://",
+    "androidIntentHost": "",
+    "androidScheme": "lv24h",
+    "androidPackage": "vn.com.lpb.lienviet24h",
+    "appStoreId": "id1488794748",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "cake",
+    "appName": "CAKE by VPBank",
+    "bankName": "Ngân hàng số Cake",
+    "bankCode": "CAKE",
+    "bin": "546034",
+    "iosScheme": "cake.vn://",
+    "androidIntentHost": "",
+    "androidScheme": "cake.vn",
+    "androidPackage": "xyz.be.cake",
+    "appStoreId": "id1551907051",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "timo",
     "appName": "Timo by BVBank",
-    "bankName": "Ngân hàng TMCP Bản Việt",
+    "bankName": "Ngân hàng số Timo",
     "bankCode": "TIMO",
     "bin": "963388",
     "iosScheme": "plus://",
     "androidIntentHost": "",
     "androidScheme": "plus",
     "androidPackage": "io.lifestyle.plus",
-    "autofill": false
+    "appStoreId": "id1521230347",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "bvb-digimi",
+    "appName": "BVBank Digimi",
+    "bankName": "Ngân hàng TMCP Bản Việt",
+    "bankCode": "VCCB",
+    "bin": "970454",
+    "iosScheme": "bvbankdigimi://",
+    "androidIntentHost": "",
+    "androidScheme": "bvbankdigimi",
+    "androidPackage": "vn.banvietbank.mobilebanking",
+    "appStoreId": "id1526444697",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "shbvn",
@@ -201,7 +339,25 @@
     "androidIntentHost": "",
     "androidScheme": "shinhanglbvnbank",
     "androidPackage": "com.shinhan.global.vn.bank",
-    "autofill": false
+    "appStoreId": "id1071033810",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "nab",
+    "appName": "Nam A Bank Open Banking",
+    "bankName": "Ngân hàng TMCP Nam Á",
+    "bankCode": "NAB",
+    "bin": "970428",
+    "iosScheme": "deeplinkapp://",
+    "androidIntentHost": "nab/softotp",
+    "androidScheme": "deeplinkapp",
+    "androidPackage": "ops.namabank.com.vn",
+    "appStoreId": "id1456997296",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "abb",
@@ -212,8 +368,11 @@
     "iosScheme": "abbankmobile://",
     "androidIntentHost": "",
     "androidScheme": "abbankmobile",
-    "androidPackage": "vn.abbank.retail",
-    "autofill": false
+    "androidPackage": "com.vnpay.abbank",
+    "appStoreId": "id1137160023",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "eib",
@@ -225,7 +384,25 @@
     "androidIntentHost": "",
     "androidScheme": "eximbankmobile",
     "androidPackage": "com.vnpay.EximBankOmni",
-    "autofill": false
+    "appStoreId": "id1242260338",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "coopbank",
+    "appName": "Co-opBank Mobile Banking",
+    "bankName": "Ngân hàng Hợp tác xã Việt Nam",
+    "bankCode": "COOPBANK",
+    "bin": "970446",
+    "iosScheme": "coopbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "coopbankmobile",
+    "androidPackage": "com.vnpay.coopbank",
+    "appStoreId": "id1578445811",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "pvcb",
@@ -237,7 +414,10 @@
     "androidIntentHost": "",
     "androidScheme": "pvcombankapp",
     "androidPackage": "com.pvcombank.retail",
-    "autofill": false
+    "appStoreId": "id957284067",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "wvn",
@@ -249,7 +429,10 @@
     "androidIntentHost": "",
     "androidScheme": "wvbs",
     "androidPackage": "vn.com.woori.smart",
-    "autofill": false
+    "appStoreId": "id1501785125",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "klb",
@@ -261,7 +444,10 @@
     "androidIntentHost": "ksbank.co",
     "androidScheme": "ksbank",
     "androidPackage": "com.sunshine.ksbank",
-    "autofill": false
+    "appStoreId": "id1562823941",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "bvb",
@@ -273,7 +459,40 @@
     "androidIntentHost": "",
     "androidScheme": "baovietmobile",
     "androidPackage": "com.vnpay.bvbank",
-    "autofill": false
+    "appStoreId": "id1504422967",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vab",
+    "appName": "VietABank EzMobile",
+    "bankName": "Ngân hàng TMCP Việt Á",
+    "bankCode": "VAB",
+    "bin": "970427",
+    "iosScheme": "vabmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "vabmobilebanking",
+    "androidPackage": "phn.com.vn.mb",
+    "appStoreId": "id910897337",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vietbank",
+    "appName": "Vietbank Digital Plus",
+    "bankName": "Ngân hàng TMCP Việt Nam Thương Tín",
+    "bankCode": "VIETBANK",
+    "bin": "970433",
+    "iosScheme": "vietbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "vietbankmobilebanking",
+    "androidPackage": "com.vnpay.vietbank",
+    "appStoreId": "id1461658565",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "ncb",
@@ -285,11 +504,119 @@
     "androidIntentHost": "",
     "androidScheme": "ncbizimobile",
     "androidPackage": "com.ncb.bank",
-    "autofill": false
+    "appStoreId": "id1465217154",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "oceanbank",
+    "appName": "OceanBank Mobile Banking",
+    "bankName": "Ngân hàng Thương mại TNHH MTV Đại Dương",
+    "bankCode": "MBV",
+    "bin": "970414",
+    "iosScheme": "oceanbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "oceanbankmobilebanking",
+    "androidPackage": "com.vnpay.ocean",
+    "appStoreId": "id1469028843",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "pbvn",
+    "appName": "PB engage VN",
+    "bankName": "Ngân hàng TNHH MTV Public Việt Nam",
+    "bankCode": "PBVN",
+    "bin": "970439",
+    "iosScheme": "publicbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "publicbankmobile",
+    "androidPackage": "com.vnpay.publicbank",
+    "appStoreId": "id1573736472",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "sgicb",
+    "appName": "SAIGONBANK Smart Banking",
+    "bankName": "Ngân hàng TMCP Sài Gòn Công Thương",
+    "bankCode": "SGICB",
+    "bin": "970400",
+    "iosScheme": "saigonbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "Sgbmobile",
+    "androidPackage": "com.vnpay.sgbank",
+    "appStoreId": "id1481832587",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "scb",
+    "appName": "SCB Mobile Banking",
+    "bankName": "Ngân hàng TMCP Sài Gòn",
+    "bankCode": "SCB",
+    "bin": "970429",
+    "iosScheme": "scbmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "scbmobilebanking",
+    "androidPackage": "com.vnpay.SCB",
+    "appStoreId": "id954973621",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "cimb",
+    "appName": "OCTO by CIMB Vietnam",
+    "bankName": "Ngân hàng TNHH MTV CIMB Việt Nam",
+    "bankCode": "CIMB",
+    "bin": "422589",
+    "iosScheme": "cimb://",
+    "androidIntentHost": "",
+    "androidScheme": "cimb",
+    "androidPackage": "vn.cimbbank.octo",
+    "appStoreId": "id1318127958",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "ivb",
+    "appName": "IVB Mobile Banking",
+    "bankName": "Ngân hàng TNHH Indovina",
+    "bankCode": "IVB",
+    "bin": "970434",
+    "iosScheme": "ivbmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "ivbmobilebanking",
+    "androidPackage": "com.vnpay.ivb",
+    "appStoreId": "id1096963960",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vikki",
+    "appName": "Vikki Digital Bank",
+    "bankName": "Ngân hàng số Vikki by HDBank",
+    "bankCode": "VIKKI",
+    "bin": "970437",
+    "iosScheme": "vikki://",
+    "androidIntentHost": "",
+    "androidScheme": "vikki",
+    "androidPackage": "com.finx.vikki",
+    "appStoreId": "id6471952024",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
   },
   {
     "appId": "momo",
-    "appName": "MoMo",
+    "appName": "Ví MoMo",
     "bankName": "Ví điện tử MoMo",
     "bankCode": "MOMO",
     "bin": "971025",
@@ -297,11 +624,14 @@
     "androidIntentHost": "",
     "androidScheme": "momo",
     "androidPackage": "com.mservice.momotransfer",
-    "autofill": true
+    "appStoreId": "id918786111",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   },
   {
     "appId": "zalopay",
-    "appName": "ZaloPay",
+    "appName": "Ví ZaloPay",
     "bankName": "Ví điện tử ZaloPay",
     "bankCode": "ZALOPAY",
     "bin": "971101",
@@ -309,6 +639,39 @@
     "androidIntentHost": "",
     "androidScheme": "zalopay",
     "androidPackage": "vn.com.vng.zalopay",
-    "autofill": true
+    "appStoreId": "id1112407590",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "shopeepay",
+    "appName": "ShopeePay (AirPay)",
+    "bankName": "Ví điện tử ShopeePay",
+    "bankCode": "AIRPAY",
+    "bin": "971036",
+    "iosScheme": "airpay://",
+    "androidIntentHost": "",
+    "androidScheme": "airpay",
+    "androidPackage": "com.airpay.vietnam",
+    "appStoreId": "id1032301823",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vnpay",
+    "appName": "Ví VNPAY",
+    "bankName": "Ví điện tử VNPAY",
+    "bankCode": "VNPAY",
+    "bin": "971011",
+    "iosScheme": "vnpay://",
+    "androidIntentHost": "",
+    "androidScheme": "vnpay",
+    "androidPackage": "com.vnpay.wallet",
+    "appStoreId": "id720864887",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
   }
 ]
