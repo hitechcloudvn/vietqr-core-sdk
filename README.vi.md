@@ -1,11 +1,35 @@
 # VietQR Core SDK (PaaS & SaaS) - Chuẩn Quốc Gia NAPAS 247 & EMVCo
 
-[![CI](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml)
-[![Docker](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Cross-Platform](https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg)]()
+<p align="center">
+  <a href="https://vietqr.net" target="_blank" rel="noopener noreferrer">
+    <img src="assets/brand/vietqr.png" alt="Chuẩn VietQR Quốc Gia" height="70" />
+  </a>
+  &emsp;&emsp;&emsp;&emsp;
+  <a href="https://napas.com.vn" target="_blank" rel="noopener noreferrer">
+    <img src="assets/brand/napas247.png" alt="Chuyển Nhanh NAPAS 247" height="70" />
+  </a>
+</p>
 
-Bộ giải pháp hạ tầng thanh toán số **VietQR Core SDK** toàn diện, hỗ trợ đa ngôn ngữ, chuẩn hóa theo thông số kỹ thuật **NAPAS 247** và **EMVCo QR Code**. Thiết kế theo kiến trúc **PaaS & SaaS**, hỗ trợ self-host 100% không phụ thuộc dịch vụ bên thứ ba, tự động gắn tên miền riêng và chứng chỉ SSL Let's Encrypt.
+<p align="center">
+  <strong>Hạ Tầng Mã Phản Hồi Nhanh (QR Code) Thanh Toán Liên Ngân Hàng Việt Nam</strong>
+</p>
+
+<p align="center">
+  <a href="README.md"><b>English Documentation</b></a> | 
+  <a href="docs/vi/architecture.md"><b>Kiến Trúc Hệ Thống</b></a> | 
+  <a href="docs/openapi.yaml"><b>Đặc Tả OpenAPI</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/releases"><img src="https://img.shields.io/github/v/release/hitechcloud-vietnam/vietqr-core-sdk?include_prereleases" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg" alt="Nền tảng" />
+  <img src="https://img.shields.io/badge/Architecture-x86%20|%20x64%20|%20ARMv7%20|%20ARM64-orange.svg" alt="Kiến trúc" />
+</p>
+
+Bộ giải pháp hạ tầng thanh toán số **VietQR Core SDK** toàn diện, hỗ trợ đa ngôn ngữ, chuẩn hóa theo thông số kỹ thuật **NAPAS 247** và **EMVCo QR Code**. Thiết kế theo kiến trúc **PaaS & SaaS**, hỗ trợ self-host 100% không phụ thuộc dịch vụ bên thứ ba, tự động gắn tên miền riêng và chứng chỉ SSL Let's Encrypt. Hỗ trợ sẵn các gói tích hợp chính thức cho **Laravel, Node.js (Express/Next.js), Python (FastAPI/Flask/CLI), PHP, Go, .NET C#**.
 
 ---
 
@@ -131,6 +155,129 @@ sudo bash deploy/linux/install.sh --domain tenmien-cua-ban.com --scheme https
 ### Trang Web Pay Hub (Tự động mở App ngân hàng trên điện thoại):
 ```
 https://qr.yourdomain.com/qr/pay?bin=970436&acc=1234567890&amount=100000&desc=DH12345
+```
+
+---
+
+---
+
+## 📦 Hỗ trợ Framework & Package Ecosystem
+
+### 🔴 Laravel Framework (`vietqr/core-sdk`)
+Tương thích hoàn toàn Laravel 8, 9, 10, 11+ với cơ chế tự nhận diện ServiceProvider, Facade và Blade Directive:
+
+```bash
+composer require vietqr/core-sdk
+php artisan vendor:publish --tag=vietqr-config
+```
+
+```php
+use VietQR\Laravel\Facades\VietQR;
+
+// Sinh chuỗi mã QR EMVCo chuẩn NAPAS 247
+$qr = VietQR::generate(bank: 'MB', account: '0352350917', amount: 50000, memo: 'DON HANG #123');
+
+// Sinh URL ảnh QuickLink trực quan trên Gateway riêng
+$imageUrl = VietQR::quicklink(bank: 'MB', account: '0352350917', amount: 50000, template: 'compact2');
+
+// Lấy danh sách 44+ deeplink mở app ngân hàng
+$deeplinks = VietQR::deeplink('MB', '0352350917', 50000, 'DON HANG #123')->getAll();
+```
+
+Trong Blade view:
+```blade
+<img src="@vietqr('MB', '0352350917', 50000, 'DON HANG 123')" alt="Thanh toán VietQR" />
+```
+
+---
+
+### 🟢 Node.js / TypeScript (`@vietqr/core-sdk`)
+Hỗ trợ cả Express.js và Next.js (App Router & Pages Router):
+
+```bash
+npm install @vietqr/core-sdk
+```
+
+**Express.js:**
+```typescript
+import express from 'express';
+import { createVietQRExpressHandler } from '@vietqr/core-sdk';
+
+const app = express();
+app.use('/api/vietqr', createVietQRExpressHandler({
+  defaultBank: '970422',
+  defaultAccount: '0352350917',
+  gatewayUrl: 'https://qr.tenmien-cua-ban.com'
+}));
+```
+
+**Next.js (App Router):**
+```typescript
+// app/api/vietqr/route.ts
+import { createVietQRNextHandler } from '@vietqr/core-sdk';
+
+export const { GET, POST } = createVietQRNextHandler({
+  defaultBank: process.env.VIETQR_DEFAULT_BANK || '970422',
+  defaultAccount: process.env.VIETQR_DEFAULT_ACCOUNT,
+  gatewayUrl: process.env.VIETQR_GATEWAY_URL,
+});
+```
+
+---
+
+### 🐍 Python Package & CLI (`vietqr-core`)
+
+```bash
+pip install vietqr-core
+```
+
+**Sử dụng CLI tiện lợi:**
+```bash
+vietqr generate --bank MB --account 0352350917 --amount 50000 --memo "Don hang"
+vietqr verify "00020101021238540010A00000072701240006970422..."
+vietqr quicklink --bank VCB --account 0011002233 --amount 100000
+vietqr banks --query MB
+```
+
+**Tích hợp FastAPI:**
+```python
+from fastapi import FastAPI
+from vietqr.integrations.fastapi import get_vietqr_router
+
+app = FastAPI()
+app.include_router(get_vietqr_router(
+    default_bank="970422",
+    default_account="0352350917",
+    gateway_url="https://qr.tenmien-cua-ban.com"
+))
+```
+
+---
+
+### 🔵 Go (`net/http`, Gin, Fiber)
+
+```go
+import "github.com/vietqr/vietqr-go"
+
+http.Handle("/vietqr/", vietqr.NewHTTPHandler(vietqr.HandlerOptions{
+    DefaultBank:    "970422",
+    DefaultAccount: "0352350917",
+    GatewayURL:     "https://qr.tenmien-cua-ban.com",
+}))
+```
+
+---
+
+### 🔷 .NET C# (Dependency Injection)
+
+```csharp
+using VietQR.Core;
+
+builder.Services.AddSingleton<IVietQRService>(new VietQRService(new VietQROptions {
+    DefaultBank = "970422",
+    DefaultAccount = "0352350917",
+    GatewayUrl = "https://qr.tenmien-cua-ban.com"
+}));
 ```
 
 ---

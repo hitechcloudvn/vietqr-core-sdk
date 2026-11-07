@@ -52,3 +52,13 @@ func TestQuickLinkLocal(t *testing.T) {
 		t.Errorf("Expected %s, got %s", expected, link)
 	}
 }
+func TestHTTPHandler(t *testing.T) {
+	handler := NewHTTPHandler(HandlerOptions{
+		DefaultBank:    "970422",
+		DefaultAccount: "0352350917",
+		GatewayURL:     "https://qr.test.vn",
+	})
+	if handler == nil {
+		t.Fatalf("Expected non-nil handler")
+	}
+}

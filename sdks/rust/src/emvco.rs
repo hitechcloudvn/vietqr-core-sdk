@@ -1,5 +1,3 @@
-use std::fmt::Write;
-
 pub const NAPAS_AID: &str = "A000000727";
 pub const SERVICE_ACCOUNT: &str = "QRIBFTTA";
 pub const SERVICE_CARD: &str = "QRIBFTTC";

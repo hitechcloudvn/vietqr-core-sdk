@@ -1,17 +1,37 @@
 # VietQR Core SDK (Enterprise PaaS & SaaS Solution)
 
-[**Tiếng Việt (Vietnamese)**](README.vi.md) | [**Documentation (English)**](docs/en/architecture.md) | [**OpenAPI Specification**](docs/openapi.yaml)
+<p align="center">
+  <a href="https://vietqr.net" target="_blank" rel="noopener noreferrer">
+    <img src="assets/brand/vietqr.png" alt="VietQR Official Standard" height="70" />
+  </a>
+  &emsp;&emsp;&emsp;&emsp;
+  <a href="https://napas.com.vn" target="_blank" rel="noopener noreferrer">
+    <img src="assets/brand/napas247.png" alt="NAPAS 247 Quick Transfer" height="70" />
+  </a>
+</p>
 
-[![CI](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml)
-[![Docker](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml)
-[![Release](https://img.shields.io/github/v/release/hitechcloud-vietnam/vietqr-core-sdk?include_prereleases)](https://github.com/hitechcloud-vietnam/vietqr-core-sdk/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platforms](https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg)]()
-[![Architecture](https://img.shields.io/badge/Architecture-x86%20|%20x64%20|%20ARMv7%20|%20ARM64-orange.svg)]()
+<p align="center">
+  <strong>Standard NAPAS 247 &amp; EMVCo QR Code Infrastructure for Vietnam Banking Ecosystem</strong>
+</p>
+
+<p align="center">
+  <a href="README.vi.md"><b>Tiếng Việt (Vietnamese)</b></a> | 
+  <a href="docs/en/architecture.md"><b>Documentation (English)</b></a> | 
+  <a href="docs/openapi.yaml"><b>OpenAPI Specification</b></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
+  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/releases"><img src="https://img.shields.io/github/v/release/hitechcloud-vietnam/vietqr-core-sdk?include_prereleases" alt="Release" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg" alt="Platforms" />
+  <img src="https://img.shields.io/badge/Architecture-x86%20|%20x64%20|%20ARMv7%20|%20ARM64-orange.svg" alt="Architecture" />
+</p>
 
 **VietQR Core SDK** is an enterprise-grade, high-performance polyglot SDK suite and self-hosted Gateway service complying strictly with the **Vietnamese National Standard NAPAS 247** and the international **EMVCo QR Code Specification for Payment Systems**.
 
-Engineered for **PaaS & SaaS architectures**, it operates with **100% self-hosted local assets** (zero external calls to 3rd-party CDNs), binds seamlessly to custom domains, and provides out-of-the-box native SDKs across **9 programming languages**.
+Engineered for **PaaS & SaaS architectures**, it operates with **100% self-hosted local assets** (zero external calls to 3rd-party CDNs), binds seamlessly to custom domains, and provides out-of-the-box native SDKs across **13 programming languages** and major web frameworks (**Laravel, Node.js Express/Next.js, Python FastAPI/Flask, Go, .NET**).
 
 ---
 
@@ -143,7 +163,131 @@ When clicked on iOS or Android, it instantly launches the recipient's bank app w
 
 ---
 
-## 💻 Multilingual SDK Quick Examples
+---
+
+## 📦 Framework & Package Ecosystem Integrations
+
+### 🔴 Laravel Framework (`vietqr/core-sdk`)
+Supports Laravel 8, 9, 10, 11+ with auto-discovery, configuration publishing, Facades, and Blade directives:
+
+```bash
+composer require vietqr/core-sdk
+php artisan vendor:publish --tag=vietqr-config
+```
+
+```php
+use VietQR\Laravel\Facades\VietQR;
+
+// Generate EMVCo QR code string
+$qr = VietQR::generate(bank: 'MB', account: '0352350917', amount: 50000, memo: 'DON HANG #123');
+
+// Generate visual QuickLink image URL on private Gateway
+$imageUrl = VietQR::quicklink(bank: 'MB', account: '0352350917', amount: 50000, template: 'compact2');
+
+// Generate 44+ mobile banking app deeplinks
+$deeplinks = VietQR::deeplink('MB', '0352350917', 50000, 'DON HANG #123')->getAll();
+```
+
+In Blade views:
+```blade
+<img src="@vietqr('MB', '0352350917', 50000, 'INV123')" alt="VietQR Payment" />
+```
+
+---
+
+### 🟢 Node.js / Express & Next.js (`@vietqr/core-sdk`)
+
+```bash
+npm install @vietqr/core-sdk
+```
+
+**Express.js:**
+```typescript
+import express from 'express';
+import { createVietQRExpressHandler } from '@vietqr/core-sdk';
+
+const app = express();
+app.use('/api/vietqr', createVietQRExpressHandler({
+  defaultBank: '970422',
+  defaultAccount: '0352350917',
+  gatewayUrl: 'https://qr.yourdomain.com'
+}));
+```
+
+**Next.js (App Router):**
+```typescript
+// app/api/vietqr/route.ts
+import { createVietQRNextHandler } from '@vietqr/core-sdk';
+
+export const { GET, POST } = createVietQRNextHandler({
+  defaultBank: process.env.VIETQR_DEFAULT_BANK || '970422',
+  defaultAccount: process.env.VIETQR_DEFAULT_ACCOUNT,
+  gatewayUrl: process.env.VIETQR_GATEWAY_URL,
+});
+```
+
+---
+
+### 🐍 Python Package & CLI (`vietqr-core`)
+
+```bash
+pip install vietqr-core
+```
+
+**Command Line Interface (CLI):**
+```bash
+vietqr generate --bank MB --account 0352350917 --amount 50000 --memo "Don hang"
+vietqr verify "00020101021238540010A00000072701240006970422..."
+vietqr quicklink --bank VCB --account 0011002233 --amount 100000
+vietqr banks --query MB
+```
+
+**FastAPI Integration:**
+```python
+from fastapi import FastAPI
+from vietqr.integrations.fastapi import get_vietqr_router
+
+app = FastAPI()
+app.include_router(get_vietqr_router(
+    default_bank="970422",
+    default_account="0352350917",
+    gateway_url="https://qr.yourdomain.com"
+))
+```
+
+---
+
+### 🔵 Go (`net/http`, Gin, Fiber)
+
+```go
+import "github.com/vietqr/vietqr-go"
+
+// Mount standard HTTP handler
+http.Handle("/vietqr/", vietqr.NewHTTPHandler(vietqr.HandlerOptions{
+    DefaultBank:    "970422",
+    DefaultAccount: "0352350917",
+    GatewayURL:     "https://qr.yourdomain.com",
+}))
+```
+
+---
+
+### 🔷 .NET C# (Dependency Injection & Minimal API)
+
+```csharp
+using VietQR.Core;
+
+// Register in ServiceCollection
+builder.Services.AddSingleton<IVietQRService>(new VietQRService(new VietQROptions {
+    DefaultBank = "970422",
+    DefaultAccount = "0352350917",
+    GatewayUrl = "https://qr.yourdomain.com"
+}));
+```
+
+---
+
+## 💻 Multilingual Native SDKs (13 Languages)
 
 ### Rust
 ```rust

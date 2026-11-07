@@ -1,6 +1,7 @@
 use std::env;
 
 #[derive(Debug, Clone)]
+#[allow(dead_code)]
 pub struct AppConfig {
     pub port: u16,
     pub domain: Option<String>,

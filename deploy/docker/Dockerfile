@@ -5,7 +5,7 @@
 # ==============================================================================
 
 # Stage 1: Build stage
-FROM rust:1.78-bookworm AS builder
+FROM rust:1-bookworm AS builder
 
 WORKDIR /usr/src/app
 
@@ -16,7 +16,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy cargo configuration and dependencies
-COPY server/Cargo.toml ./
+COPY server/Cargo.toml server/Cargo.lock ./
 RUN mkdir src && echo "fn main() {}" > src/main.rs && cargo build --release || true && rm -rf src
 
 # Copy source code and assets

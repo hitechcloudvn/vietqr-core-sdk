@@ -26,5 +26,11 @@ class TestVietQR(unittest.TestCase):
         link = qr.to_quicklink("compact2", "https://qr.mydomain.vn")
         self.assertTrue(link.startswith("https://qr.mydomain.vn/970436-0011002233-compact2.png"))
 
+    def test_cli_import_and_catalog(self):
+        from vietqr.cli import main
+        from vietqr.banks import get_all_banks
+        banks = get_all_banks()
+        self.assertGreater(len(banks), 40)
+
 if __name__ == "__main__":
     unittest.main()

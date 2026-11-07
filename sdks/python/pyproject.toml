@@ -21,5 +21,8 @@ classifiers = [
 [project.urls]
 "Homepage" = "https://github.com/vietqr/vietqr-core-sdk"
 
+[project.scripts]
+vietqr = "vietqr.cli:main"
+
 [tool.setuptools.package-data]
 "vietqr" = ["data/*.json"]

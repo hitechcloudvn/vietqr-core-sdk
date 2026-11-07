@@ -38,6 +38,7 @@ impl QrTemplate {
 }
 
 #[derive(Debug, Clone)]
+#[allow(dead_code)]
 pub enum CenterLogo<'a> {
     AutoBadge(&'a str),
     TextBadge(&'a str),

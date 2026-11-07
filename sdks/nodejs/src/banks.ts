@@ -35,3 +35,17 @@ export function normalizeToBin(codeOrBin: string): string {
   const b = findBank(codeOrBin);
   return b ? b.bin : codeOrBin.trim();
 }
+
+export class BankCatalog {
+  public static all(): BankInfo[] {
+    return getAllBanks();
+  }
+
+  public static find(identifier: string): BankInfo | undefined {
+    return findBank(identifier);
+  }
+
+  public static normalizeToBin(identifier: string): string {
+    return normalizeToBin(identifier);
+  }
+}

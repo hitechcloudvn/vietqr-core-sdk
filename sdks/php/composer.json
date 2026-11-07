@@ -3,6 +3,16 @@
   "description": "VietQR Core SDK for PHP - Standard EMVCo / NAPAS 247, Self-hosted Quicklink & Bank Deeplink",
   "type": "library",
   "license": "MIT",
+  "extra": {
+    "laravel": {
+      "providers": [
+        "VietQR\\Laravel\\VietQRServiceProvider"
+      ],
+      "aliases": {
+        "VietQR": "VietQR\\Laravel\\Facades\\VietQR"
+      }
+    }
+  },
   "authors": [
     {
       "name": "HiTechCloud VietQR Team"

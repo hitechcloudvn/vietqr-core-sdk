@@ -43,3 +43,44 @@ export function generateQuickLink(options: QuickLinkOptions): string {
 
   return url;
 }
+
+export class QuickLink {
+  private options: QuickLinkOptions;
+
+  constructor(bank: string, account: string) {
+    this.options = { bank, account };
+  }
+
+  public static create(bank: string, account: string): QuickLink {
+    return new QuickLink(bank, account);
+  }
+
+  public setAmount(amount?: number): this {
+    this.options.amount = amount;
+    return this;
+  }
+
+  public setMemo(memo?: string): this {
+    this.options.memo = memo;
+    return this;
+  }
+
+  public setAccountName(name?: string): this {
+    this.options.accountName = name;
+    return this;
+  }
+
+  public setTemplate(template: string): this {
+    this.options.template = template;
+    return this;
+  }
+
+  public setDomain(domain: string): this {
+    this.options.baseUrl = domain;
+    return this;
+  }
+
+  public toUrl(): string {
+    return generateQuickLink(this.options);
+  }
+}

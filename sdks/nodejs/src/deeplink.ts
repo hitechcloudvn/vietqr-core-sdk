@@ -61,3 +61,31 @@ export function generateDeeplink(options: {
 
   return `intent://${app.androidIntentHost}#Intent;scheme=${app.androidScheme};package=${app.androidPackage};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
 }
+
+export class DeeplinkGenerator {
+  constructor(
+    public bank: string,
+    public account: string,
+    public amount?: number,
+    public memo?: string
+  ) {}
+
+  public getForApp(appId: string, forIos = false): string {
+    return generateDeeplink({
+      appId,
+      bank: this.bank,
+      account: this.account,
+      amount: this.amount,
+      memo: this.memo,
+      forIos,
+    });
+  }
+
+  public getAll(): Array<{ app: BankAppDeeplink; urlAndroid: string; urlIos?: string }> {
+    return getAllDeeplinks().map((app) => ({
+      app,
+      urlAndroid: this.getForApp(app.appId, false),
+      urlIos: app.iosScheme ? this.getForApp(app.appId, true) : undefined,
+    }));
+  }
+}

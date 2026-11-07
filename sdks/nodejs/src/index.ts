@@ -2,6 +2,8 @@ export * from './emvco';
 export * from './banks';
 export * from './deeplink';
 export * from './quicklink';
+export * from './integrations/express';
+export * from './integrations/nextjs';
 
 import { buildPayload, buildVNPayPayload, VietQrRequest, VNPayQrRequest } from './emvco';
 import { normalizeToBin } from './banks';
