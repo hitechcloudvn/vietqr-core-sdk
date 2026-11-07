@@ -1,0 +1,26 @@
+{
+  "name": "@vietqr/core-sdk",
+  "version": "1.0.0",
+  "description": "High-performance VietQR Core SDK for Node.js & TypeScript - 100% self-hosted, local assets & custom domain support",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --test dist/test/index.spec.js"
+  },
+  "keywords": [
+    "vietqr",
+    "napas247",
+    "emvco",
+    "deeplink",
+    "quicklink",
+    "payment",
+    "vietnam"
+  ],
+  "author": "HiTechCloud",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

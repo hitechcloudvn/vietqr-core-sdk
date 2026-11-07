@@ -1,0 +1,54 @@
+/orgin
+
+# Target and build directories
+target/
+build/
+dist/
+bin/
+obj/
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# C & C++
+CMakeCache.txt
+CMakeFiles/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# .NET
+*.user
+*.suo
+
+# Dart / Flutter
+.dart_tool/
+.packages
+pubspec.lock
+
+# Gradle / Kotlin / Java
+.gradle/
+*.class
+
+# Swift
+.build/
+.swiftpm/
+
+# Ruby
+.bundle/
+
+# Environment and secrets
+.env
+deploy/docker/.env
+
+# IDE & OS
+.idea/
+.DS_Store
+Thumbs.db
+

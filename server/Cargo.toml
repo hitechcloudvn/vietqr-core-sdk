@@ -1,0 +1,24 @@
+[package]
+name = "vietqr-gateway"
+version = "1.0.0"
+edition = "2021"
+authors = ["HiTechCloud VietQR Team"]
+description = "High-performance VietQR Gateway & Self-Hosted PaaS/SaaS Engine (EMVCo, NAPAS 247, Quicklink image generator, Bank App Deeplink Hub)"
+license = "MIT"
+
+[dependencies]
+axum = { version = "0.7", features = ["multipart"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.5", features = ["cors", "trace", "fs"] }
+qrcode = { version = "0.14", default-features = false }
+ab_glyph = "0.2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+flate2 = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2.5"
+urlencoding = "2.1"

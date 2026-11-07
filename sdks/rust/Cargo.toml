@@ -1,0 +1,16 @@
+[package]
+name = "vietqr"
+version = "1.0.0"
+edition = "2021"
+authors = ["HiTechCloud VietQR Team"]
+description = "High-performance VietQR Core SDK for Rust (EMVCo, NAPAS 247, Deeplink & QuickLink generator)"
+license = "MIT"
+keywords = ["vietqr", "napas247", "emvco", "qr-code", "banking"]
+categories = ["finance", "payment", "network-programming"]
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+urlencoding = "2.1"
+
+[dev-dependencies]

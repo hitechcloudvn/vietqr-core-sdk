@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net8.0;net9.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <PackageId>VietQR.Core.SDK</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>HiTechCloud VietQR Team</Authors>
+    <Description>High-performance VietQR Core SDK for .NET (EMVCo, NAPAS 247, Self-hosted Quicklink &amp; Banking Deeplink)</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\banks.json" />
+    <EmbeddedResource Include="Resources\deeplinks.json" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="System.Memory" Version="4.5.5" />
+  </ItemGroup>
+
+</Project>

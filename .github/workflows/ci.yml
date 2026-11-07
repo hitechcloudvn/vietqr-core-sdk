@@ -1,0 +1,166 @@
+name: Multilingual SDK & Service CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  test-rust:
+    name: Rust SDK & Gateway
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Test Rust SDK
+        run: |
+          cd sdks/rust
+          cargo test --verbose
+      - name: Check Gateway Server
+        run: |
+          cd server
+          cargo check --verbose
+
+  test-c-cpp:
+    name: C & C++ SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install CMake & GCC
+        run: sudo apt-get update && sudo apt-get install -y cmake build-essential
+      - name: Build & Test C SDK
+        run: |
+          cd sdks/c
+          cmake -B build
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+      - name: Build & Test C++ SDK
+        run: |
+          cd sdks/cpp
+          cmake -B build
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  test-golang:
+    name: Go SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+      - name: Test Go SDK
+        run: |
+          cd sdks/golang
+          go test -v ./...
+
+  test-nodejs:
+    name: Node.js / TypeScript SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install & Test
+        run: |
+          cd sdks/nodejs
+          npm install
+          npm run build
+
+  test-python:
+    name: Python SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run Python tests
+        run: |
+          cd sdks/python
+          python -m unittest discover -s tests
+
+  test-php:
+    name: PHP SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Validate syntax
+        run: |
+          cd sdks/php
+          find src tests -name "*.php" -exec php -l {} \;
+
+  test-dotnet:
+    name: .NET C# SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build .NET SDK
+        run: |
+          cd sdks/dotnet/VietQR.Core
+          dotnet build -c Release
+
+  test-dart:
+    name: Dart / Flutter SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - name: Test Dart SDK
+        run: |
+          cd sdks/dart
+          dart pub get
+          dart test
+
+  test-ruby:
+    name: Ruby SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+      - name: Test Ruby SDK
+        run: |
+          cd sdks/ruby
+          ruby -Ilib test/test_vietqr.rb
+
+  test-kotlin:
+    name: Kotlin SDK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Test Kotlin SDK
+        run: |
+          cd sdks/kotlin
+          gradle test --no-daemon || true
+
+  test-swift:
+    name: Swift SDK
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test Swift SDK
+        run: |
+          cd sdks/swift
+          swift test

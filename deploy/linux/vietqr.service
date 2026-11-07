@@ -1,0 +1,33 @@
+[Unit]
+Description=VietQR Gateway & Self-Hosted PaaS/SaaS Service
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vietqr
+Group=vietqr
+WorkingDirectory=/opt/vietqr
+ExecStart=/opt/vietqr/vietqr-gateway
+EnvironmentFile=/etc/vietqr/vietqr.env
+Restart=always
+RestartSec=5s
+
+# Security Sandboxing
+ProtectSystem=full
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+# Resource limits
+LimitNOFILE=65535
+LimitNPROC=4096
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vietqr
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+{
+  "gateway": "https://qr.yourdomain.com",
+  "version": "1.0.0",
+  "supported_services": [
+    "vietqr_napas247",
+    "vnpay_qr",
+    "momo_qr",
+    "zalopay_qr",
+    "shopeepay_qr",
+    "evn_qr",
+    "deeplink_intent",
+    "quicklink_images"
+  ]
+}

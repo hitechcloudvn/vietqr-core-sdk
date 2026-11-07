@@ -1,0 +1,54 @@
+package vietqr
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestBuildAndVerify(t *testing.T) {
+	req := VietQrRequest{
+		BankBinOrCode: "970422",
+		AccountNumber: "0352350917",
+		Amount:        50000,
+		Memo:          "Thanh toan don hang 123",
+		AccountName:   "Nguyen Van A",
+		ServiceType:   ServiceTypeAccount,
+	}
+
+	payload, err := Build(req)
+	if err != nil {
+		t.Fatalf("Build failed: %v", err)
+	}
+
+	if !VerifyCRC(payload) {
+		t.Fatalf("CRC validation failed for payload: %s", payload)
+	}
+
+	if !strings.Contains(payload, "970422") {
+		t.Errorf("Payload does not contain BIN 970422")
+	}
+	if !strings.Contains(payload, "0352350917") {
+		t.Errorf("Payload does not contain account 0352350917")
+	}
+}
+
+func TestBankCatalog(t *testing.T) {
+	b := FindBank("VCB")
+	if b == nil {
+		t.Fatalf("Expected to find bank VCB")
+	}
+	if b.BIN != "970436" {
+		t.Errorf("Expected BIN 970436, got %s", b.BIN)
+	}
+	if !strings.HasPrefix(b.Logo, "/assets/banks/") {
+		t.Errorf("Expected local logo path, got %s", b.Logo)
+	}
+}
+
+func TestQuickLinkLocal(t *testing.T) {
+	link := GenerateQuickLink("https://qr.mydomain.vn", "MB", "0352350917", "compact2", 50000, "Cafe", "")
+	expected := "https://qr.mydomain.vn/970422-0352350917-compact2.png?amount=50000&addInfo=Cafe"
+	if link != expected {
+		t.Errorf("Expected %s, got %s", expected, link)
+	}
+}

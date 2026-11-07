@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  vietqr-gateway:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    image: vietqr/gateway:latest
+    container_name: vietqr-gateway-prod
+    restart: always
+    expose:
+      - "8080"
+    environment:
+      - PORT=8080
+      - DOMAIN=${DOMAIN}
+      - SCHEME=https
+      - VIETQR_API_KEYS=${VIETQR_API_KEYS:-}
+      - RUST_LOG=vietqr_gateway=info,tower_http=warn
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 512M
+        reservations:
+          cpus: '0.2'
+          memory: 128M
+
+  # Caddy Reverse Proxy for Automated HTTPS SSL with Let's Encrypt
+  caddy:
+    image: caddy:2-alpine
+    container_name: vietqr-caddy-ssl
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ../reverse-proxy/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      vietqr-gateway:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:
