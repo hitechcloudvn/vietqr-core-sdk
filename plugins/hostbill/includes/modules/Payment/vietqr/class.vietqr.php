@@ -46,9 +46,9 @@ class vietqr extends PaymentModule
             'description' => 'Tiền tố nội dung chuyển tiền (ví dụ: HB thì nội dung là HB12345)',
         ],
         'gateway_url' => [
-            'value' => 'https://api.vietqr.io',
+            'value' => 'https://vietqr-core-sdk.hitechcloud.vn',
             'type' => 'input',
-            'description' => 'Địa chỉ máy chủ VietQR Gateway',
+            'description' => 'Địa chỉ máy chủ VietQR Gateway (mặc định https://vietqr-core-sdk.hitechcloud.vn hoặc máy chủ tự host)',
         ],
         'webhook_secret' => [
             'value' => '',

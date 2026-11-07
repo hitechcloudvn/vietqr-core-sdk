@@ -89,8 +89,8 @@ function vietqr_config()
             'FriendlyName' => 'Địa chỉ máy chủ VietQR Gateway',
             'Type' => 'text',
             'Size' => '50',
-            'Default' => 'https://api.vietqr.io',
-            'Description' => 'Mặc định: https://api.vietqr.io hoặc server tự host',
+            'Default' => 'https://vietqr-core-sdk.hitechcloud.vn',
+            'Description' => 'Mặc định: https://vietqr-core-sdk.hitechcloud.vn hoặc máy chủ tự host (http://localhost:8080)',
         ],
         'webhook_secret' => [
             'FriendlyName' => 'Mã bí mật Webhook (Secret Key)',

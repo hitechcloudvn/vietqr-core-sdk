@@ -37,7 +37,7 @@ Sau khi kích hoạt, cấu hình các trường sau:
 | **Tên Chủ Tài Khoản** | Tên đầy đủ người thụ hưởng (viết hoa không dấu) | `NGUYEN VAN A` |
 | **Mẫu Mã QR** | Giao diện hiển thị VietQR | `compact2` |
 | **Tiền Tố Nội Dung** | Ký tự mở đầu nội dung chuyển khoản | `HB` |
-| **Địa Chỉ Gateway** | Endpoint dịch vụ tạo QR (tự host hoặc mặc định) | `https://api.vietqr.io` |
+| **Địa Chỉ Gateway** | Endpoint dịch vụ tạo QR (tự host hoặc mặc định) | `https://vietqr-core-sdk.hitechcloud.vn` |
 | **Webhook Secret** | Khóa bí mật đối soát thanh toán tự động | `hb_secret_token_123` |
 
 ---

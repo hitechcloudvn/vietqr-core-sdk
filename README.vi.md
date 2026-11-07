@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hitechcloud-vietnam.github.io/vietqr-core-sdk/" target="_blank"><b>🚀 Trải Nghiệm Trực Tiếp Web Studio (GitHub Pages)</b></a> | 
+  <a href="https://vietqr-core-sdk.hitechcloud.vn/" target="_blank"><b>🚀 Trải Nghiệm Trực Tiếp Web Studio</b></a> | 
   <a href="README.md"><b>English Documentation</b></a> | 
   <a href="docs/vi/architecture.md"><b>Kiến Trúc</b></a> | 
   <a href="docs/vi/emvco-specs.md"><b>Đặc Tả EMVCo</b></a> | 
@@ -67,11 +67,11 @@ Bộ giải pháp hạ tầng thanh toán số **VietQR Core SDK** toàn diện,
 
 ---
 
-## 🚀 Trải Nghiệm Trực Tiếp Web Studio (GitHub Pages)
+## 🚀 Trải Nghiệm Trực Tiếp Web Studio
 
 Sử dụng đầy đủ mọi tính năng của VietQR Core trực tiếp trên trình duyệt web mà không cần cài đặt bất kỳ server nào:
 
-👉 **[https://hitechcloud-vietnam.github.io/vietqr-core-sdk/](https://hitechcloud-vietnam.github.io/vietqr-core-sdk/)**
+👉 **[https://vietqr-core-sdk.hitechcloud.vn/](https://vietqr-core-sdk.hitechcloud.vn/)**
 
 - **Tạo Mã VietQR Thời Gian Thực**: Sinh ảnh vector SVG và PNG sắc nét, tự động nhúng logo ngân hàng local chuẩn base64.
 - **7 Mẫu Thẻ Giao Diện Đẹp Mắt**: `compact2`, `compact`, `qr_only`, `print`, `loax`, `vietqr_pro`, và `payos`.

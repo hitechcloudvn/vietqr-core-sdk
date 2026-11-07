@@ -32,7 +32,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
         $this->account_name = $this->get_option('account_name', '');
         $this->template = $this->get_option('template', 'compact2');
         $this->memo_prefix = $this->get_option('memo_prefix', 'DH');
-        $this->gateway_url = rtrim($this->get_option('gateway_url', 'https://api.vietqr.io'), '/');
+        $this->gateway_url = rtrim($this->get_option('gateway_url', 'https://vietqr-core-sdk.hitechcloud.vn'), '/');
         $this->webhook_secret = $this->get_option('webhook_secret', '');
         $this->order_status_success = $this->get_option('order_status_success', 'processing');
 
@@ -130,8 +130,8 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
             'gateway_url' => [
                 'title' => __('Địa chỉ máy chủ VietQR Gateway', 'vietqr-woocommerce'),
                 'type' => 'text',
-                'description' => __('Địa chỉ máy chủ API VietQR (mặc định https://api.vietqr.io hoặc máy chủ tự host của bạn: http://your-domain:8080).', 'vietqr-woocommerce'),
-                'default' => 'https://api.vietqr.io',
+                'description' => __('Địa chỉ máy chủ API VietQR (mặc định https://vietqr-core-sdk.hitechcloud.vn hoặc máy chủ tự host của bạn: http://localhost:8080).', 'vietqr-woocommerce'),
+                'default' => 'https://vietqr-core-sdk.hitechcloud.vn',
             ],
             'webhook_secret' => [
                 'title' => __('Mã bí mật Webhook (Secret Key)', 'vietqr-woocommerce'),

@@ -6,7 +6,7 @@ authors = ["HiTechCloud Vietnam <contact@hitechcloud.vn>"]
 description = "High-performance VietQR Gateway & Self-Hosted PaaS/SaaS Engine (EMVCo, NAPAS 247, Quicklink image generator, Bank App Deeplink Hub)"
 license = "MIT"
 repository = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
-homepage = "https://hitechcloud-vietnam.github.io/vietqr-core-sdk"
+homepage = "https://vietqr-core-sdk.hitechcloud.vn"
 
 [dependencies]
 axum = { version = "0.7", features = ["multipart"] }

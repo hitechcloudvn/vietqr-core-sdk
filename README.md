@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hitechcloud-vietnam.github.io/vietqr-core-sdk/" target="_blank"><b>🚀 Launch Live Web Studio (GitHub Pages)</b></a> | 
+  <a href="https://vietqr-core-sdk.hitechcloud.vn/" target="_blank"><b>🚀 Launch Live Web Studio</b></a> | 
   <a href="README.vi.md"><b>Tiếng Việt (Vietnamese)</b></a> | 
   <a href="docs/en/architecture.md"><b>Architecture</b></a> | 
   <a href="docs/en/emvco-specs.md"><b>EMVCo Specs</b></a> | 
@@ -65,11 +65,11 @@ Designed for fintech platforms, enterprise PaaS/SaaS systems, and payment develo
 
 ---
 
-## 🚀 Live Interactive Web Studio (GitHub Pages)
+## 🚀 Live Interactive Web Studio
 
 Experience the full capabilities of VietQR Core directly in your browser without spinning up any servers:
 
-👉 **[https://hitechcloud-vietnam.github.io/vietqr-core-sdk/](https://hitechcloud-vietnam.github.io/vietqr-core-sdk/)**
+👉 **[https://vietqr-core-sdk.hitechcloud.vn/](https://vietqr-core-sdk.hitechcloud.vn/)**
 
 - **Live VietQR Generator**: Real-time vector SVG and raster PNG rendering with live bank logo embedding.
 - **7 Beautiful Card Templates**: `compact2`, `compact`, `qr_only`, `print`, `loax`, `vietqr_pro`, and `payos`.

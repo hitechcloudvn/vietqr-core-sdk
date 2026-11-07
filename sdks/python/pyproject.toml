@@ -19,7 +19,7 @@ classifiers = [
 ]
 
 [project.urls]
-"Homepage" = "https://hitechcloud-vietnam.github.io/vietqr-core-sdk"
+"Homepage" = "https://vietqr-core-sdk.hitechcloud.vn"
 "Repository" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
 "Issues" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
 
