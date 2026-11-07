@@ -337,7 +337,7 @@
               <div class="deeplink-section-card">
                 <div class="deeplink-section-header">
                   <div>
-                    <h3 style="font-size: 14px; font-weight: 700; color: #f8fafc;">Khởi Chạy Nhanh App Ngân Hàng (DeepLink)</h3>
+                    <h3 style="font-size: 14px; font-weight: 700; color: var(--text-heading);">Khởi Chạy Nhanh App Ngân Hàng (DeepLink)</h3>
                     <p style="font-size: 11px; color: var(--text-dim);">Chuyển thẳng sang App ngân hàng trên di động (Tự điền STK &amp; Tiền)</p>
                   </div>
                   <button id="btnCopyActiveDeeplink" class="btn-secondary" style="padding: 4px 8px; font-size: 11px;" title="Sao chép deeplink">
@@ -359,7 +359,7 @@
                 <!-- Self-hosted QuickLink Host Info -->
                 <div class="quicklink-domain-box">
                   <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-weight: 600; color: #cbd5e1;">Máy Chủ Tạo Ảnh QuickLink:</span>
+                    <span style="font-weight: 600; color: var(--text-main);">Máy Chủ Tạo Ảnh QuickLink:</span>
                     <select id="quicklinkHostSelect" class="control-select" style="font-size: 11px;">
                       <option value="current" selected>Domain Hiện Tại (Self-Hosted)</option>
                       <option value="prod">vietqr-core-sdk.hitechcloud.vn</option>
@@ -633,11 +633,19 @@
         </div>
       </div>
 
+      <!-- DEEPLINK INTERACTION MODAL -->
+      <div id="deeplinkModal" class="lightbox-modal">
+        <div class="lightbox-content" style="max-width: 520px; width: 95%; padding: 24px;">
+          <button id="btnCloseDeeplinkModal" class="lightbox-close-btn" title="Đóng">✕</button>
+          <div id="deeplinkModalTarget"></div>
+        </div>
+      </div>
+
       <!-- TOAST NOTIFICATION -->
       <div id="toast" class="toast"></div>
 
       <!-- FOOTER -->
-      <footer style="padding: 20px 32px; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 12px; color: var(--text-dim); background: #0b0f19;">
+      <footer style="padding: 20px 32px; border-top: 1px solid var(--border-subtle); text-align: center; font-size: 12px; color: var(--text-dim); background: var(--surface);">
         <div>VietQR Core SDK &amp; Studio &middot; Open-Source Project for Vietnam Digital Banking Ecosystem</div>
         <div style="margin-top: 4px;">Maintained by HiTechCloud Vietnam &middot; Pho Tue SoftWare Solutions JSC &middot; Licensed under MIT</div>
       </footer>

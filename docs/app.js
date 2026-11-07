@@ -7,9 +7,740 @@
  * License: MIT
  */
 
-// Datasets
-let banks = [];
-let deeplinks = [];
+// Datasets (Pre-populated with full offline & file:// resilience)
+let banks = [
+  {"id": 17, "name": "Ngân hàng TMCP Công thương Việt Nam", "code": "ICB", "bin": "970415", "shortName": "VietinBank", "logo": "/assets/banks/ICB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "ICBVVNVX"},
+  {"id": 43, "name": "Ngân hàng TMCP Ngoại Thương Việt Nam", "code": "VCB", "bin": "970436", "shortName": "Vietcombank", "logo": "/assets/banks/VCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "BFTVVNVX"},
+  {"id": 4, "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam", "code": "BIDV", "bin": "970418", "shortName": "BIDV", "logo": "/assets/banks/BIDV.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "BIDVVNVX"},
+  {"id": 42, "name": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam", "code": "VBA", "bin": "970405", "shortName": "Agribank", "logo": "/assets/banks/VBA.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VBAAVNVX"},
+  {"id": 26, "name": "Ngân hàng TMCP Phương Đông", "code": "OCB", "bin": "970448", "shortName": "OCB", "logo": "/assets/banks/OCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "ORCOVNVX"},
+  {"id": 21, "name": "Ngân hàng TMCP Quân đội", "code": "MB", "bin": "970422", "shortName": "MBBank", "logo": "/assets/banks/MB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "MSCBVNVX"},
+  {"id": 38, "name": "Ngân hàng TMCP Kỹ thương Việt Nam", "code": "TCB", "bin": "970407", "shortName": "Techcombank", "logo": "/assets/banks/TCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VTCBVNVX"},
+  {"id": 2, "name": "Ngân hàng TMCP Á Châu", "code": "ACB", "bin": "970416", "shortName": "ACB", "logo": "/assets/banks/ACB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "ASCBVNVX"},
+  {"id": 47, "name": "Ngân hàng TMCP Việt Nam Thịnh Vượng", "code": "VPB", "bin": "970432", "shortName": "VPBank", "logo": "/assets/banks/VPB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VPBKVNVX"},
+  {"id": 39, "name": "Ngân hàng TMCP Tiên Phong", "code": "TPB", "bin": "970423", "shortName": "TPBank", "logo": "/assets/banks/TPB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "TPBVVNVX"},
+  {"id": 36, "name": "Ngân hàng TMCP Sài Gòn Thương Tín", "code": "STB", "bin": "970403", "shortName": "Sacombank", "logo": "/assets/banks/SACOMBANK.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SGTTVNVX"},
+  {"id": 12, "name": "Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh", "code": "HDB", "bin": "970437", "shortName": "HDBank", "logo": "/assets/banks/HDB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "HDBCVNVX"},
+  {"id": 44, "name": "Ngân hàng TMCP Bản Việt", "code": "VCCB", "bin": "970454", "shortName": "VietCapitalBank", "logo": "/assets/banks/VCCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VCBCVNVX"},
+  {"id": 31, "name": "Ngân hàng TMCP Sài Gòn", "code": "SCB", "bin": "970429", "shortName": "SCB", "logo": "/assets/banks/SCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SACLVNVX"},
+  {"id": 45, "name": "Ngân hàng TMCP Quốc tế Việt Nam", "code": "VIB", "bin": "970441", "shortName": "VIB", "logo": "/assets/banks/VIB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VNIBVNVX"},
+  {"id": 35, "name": "Ngân hàng TMCP Sài Gòn - Hà Nội", "code": "SHB", "bin": "970443", "shortName": "SHB", "logo": "/assets/banks/SHB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SHBAVNVX"},
+  {"id": 10, "name": "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam", "code": "EIB", "bin": "970431", "shortName": "Eximbank", "logo": "/assets/banks/EIB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "EBVIVNVX"},
+  {"id": 22, "name": "Ngân hàng TMCP Hàng Hải", "code": "MSB", "bin": "970426", "shortName": "MSB", "logo": "/assets/banks/MSB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "MCOBVNVX"},
+  {"id": 53, "name": "TMCP Việt Nam Thịnh Vượng - Ngân hàng số CAKE by VPBank", "code": "CAKE", "bin": "546034", "shortName": "CAKE", "logo": "/assets/banks/CAKE.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 54, "name": "TMCP Việt Nam Thịnh Vượng - Ngân hàng số Ubank by VPBank", "code": "Ubank", "bin": "546035", "shortName": "Ubank", "logo": "/assets/banks/Ubank.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 58, "name": "Ngân hàng số Timo by Ban Viet Bank", "code": "TIMO", "bin": "963388", "shortName": "Timo", "logo": "/assets/banks/TIMO.png", "transferSupported": 1, "lookupSupported": 0, "isTransfer": 1, "swiftCode": null},
+  {"id": 57, "name": "Tổng Công ty Dịch vụ số Viettel", "code": "VTLMONEY", "bin": "971005", "shortName": "ViettelMoney", "logo": "/assets/banks/VTLMONEY.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": null},
+  {"id": 56, "name": "Trung tâm dịch vụ tài chính số VNPT (VNPT Fintech)", "code": "VNPTMONEY", "bin": "971011", "shortName": "VNPTMoney", "logo": "/assets/banks/VNPTMONEY.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": null},
+  {"id": 34, "name": "Ngân hàng TMCP Sài Gòn Công Thương", "code": "SGICB", "bin": "970400", "shortName": "SaigonBank", "logo": "/assets/banks/SGICB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SBITVNVX"},
+  {"id": 3, "name": "Ngân hàng TMCP Bắc Á", "code": "BAB", "bin": "970409", "shortName": "BacABank", "logo": "/assets/banks/BAB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "NASCVNVX"},
+  {"id": 64, "name": "Ngân hàng số PVcomBank Pay", "code": "PVDB", "bin": "971133", "shortName": "PVcomBank Pay", "logo": "/assets/banks/PVCBPay.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "WBVNVNVX"},
+  {"id": 65, "name": "Ví điện tử MoMo", "code": "MOMO", "bin": "971025", "shortName": "MoMo", "logo": "/assets/banks/momo.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 30, "name": "Ngân hàng TMCP Đại Chúng Việt Nam", "code": "PVCB", "bin": "970412", "shortName": "PVcomBank", "logo": "/assets/banks/PVCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "WBVNVNVX"},
+  {"id": 27, "name": "Ngân hàng TNHH MTV Việt Nam Hiện Đại", "code": "MBV", "bin": "970414", "shortName": "MBV", "logo": "/assets/banks/MBV.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "OCBKUS3M"},
+  {"id": 24, "name": "Ngân hàng TMCP Quốc Dân", "code": "NCB", "bin": "970419", "shortName": "NCB", "logo": "/assets/banks/NCB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "NVBAVNVX"},
+  {"id": 37, "name": "Ngân hàng TNHH MTV Shinhan Việt Nam", "code": "SHBVN", "bin": "970424", "shortName": "ShinhanBank", "logo": "/assets/banks/SHBVN.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SHBKVNVX"},
+  {"id": 1, "name": "Ngân hàng TMCP An Bình", "code": "ABB", "bin": "970425", "shortName": "ABBANK", "logo": "/assets/banks/ABB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "ABBKVNVX"},
+  {"id": 41, "name": "Ngân hàng TMCP Việt Á", "code": "VAB", "bin": "970427", "shortName": "VietABank", "logo": "/assets/banks/VAB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VNACVNVX"},
+  {"id": 23, "name": "Ngân hàng TMCP Nam Á", "code": "NAB", "bin": "970428", "shortName": "NamABank", "logo": "/assets/banks/NAB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "NAMAVNVX"},
+  {"id": 29, "name": "Ngân hàng TMCP Thịnh vượng và Phát triển", "code": "PGB", "bin": "970430", "shortName": "PGBank", "logo": "/assets/banks/PGB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "PGBLVNVX"},
+  {"id": 46, "name": "Ngân hàng TMCP Việt Nam Thương Tín", "code": "VIETBANK", "bin": "970433", "shortName": "VietBank", "logo": "/assets/banks/VIETBANK.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "VNTTVNVX"},
+  {"id": 5, "name": "Ngân hàng TMCP Bảo Việt", "code": "BVB", "bin": "970438", "shortName": "BaoVietBank", "logo": "/assets/banks/BVB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "BVBVVNVX"},
+  {"id": 33, "name": "Ngân hàng TMCP Đông Nam Á", "code": "SEAB", "bin": "970440", "shortName": "SeABank", "logo": "/assets/banks/SEAB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "SEAVVNVX"},
+  {"id": 52, "name": "Ngân hàng Hợp tác xã Việt Nam", "code": "COOPBANK", "bin": "970446", "shortName": "COOPBANK", "logo": "/assets/banks/COOPBANK.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 20, "name": "Ngân hàng TMCP Lộc Phát Việt Nam", "code": "LPB", "bin": "970449", "shortName": "LPBank", "logo": "/assets/banks/LPBANK.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "LVBKVNVX"},
+  {"id": 19, "name": "Ngân hàng TMCP Kiên Long", "code": "KLB", "bin": "970452", "shortName": "KienLongBank", "logo": "/assets/banks/KLB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "KLBKVNVX"},
+  {"id": 55, "name": "Ngân hàng Đại chúng TNHH Kasikornbank", "code": "KBank", "bin": "668888", "shortName": "KBank", "logo": "/assets/banks/KBank.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "KASIVNVX"},
+  {"id": 798, "name": "Ví điện tử ZaloPay", "code": "ZALOPAY", "bin": "971101", "shortName": "ZaloPay", "logo": "/assets/banks/ZALOPAY.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 18, "name": "Ngân hàng TNHH Indovina", "code": "IVB", "bin": "970434", "shortName": "IndovinaBank", "logo": "/assets/banks/IVB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 7, "name": "Ngân hàng TNHH MTV CIMB Việt Nam", "code": "CIMB", "bin": "422589", "shortName": "CIMB", "logo": "/assets/banks/CIMB.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "CIBBVNVN"},
+  {"id": 6, "name": "Ngân hàng Thương mại Ngoại thương Công nghệ số", "code": "CBB", "bin": "970444", "shortName": "CBBank", "logo": "/assets/banks/VCBNeo.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": "GTBAVNVX"},
+  {"id": 49, "name": "Ngân hàng TNHH MTV Woori Việt Nam", "code": "WVN", "bin": "970457", "shortName": "Woori", "logo": "/assets/banks/WVN.png", "transferSupported": 1, "lookupSupported": 1, "isTransfer": 1, "swiftCode": null},
+  {"id": 14, "name": "Ngân hàng TNHH MTV HSBC (Việt Nam)", "code": "HSBC", "bin": "458761", "shortName": "HSBC", "logo": "/assets/banks/HSBC.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": "HSBCVNVX"},
+  {"id": 32, "name": "Ngân hàng Standard Chartered Bank Việt Nam", "code": "SCVN", "bin": "970410", "shortName": "StandardChartered", "logo": "/assets/banks/SCVN.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": "SCBLVNVX"},
+  {"id": 28, "name": "Ngân hàng TNHH MTV Public Việt Nam", "code": "PBVN", "bin": "970439", "shortName": "PublicBank", "logo": "/assets/banks/PBVN.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": "VIDPVNVX"},
+  {"id": 9, "name": "Ngân hàng TNHH MTV số Vikki", "code": "VIKKI", "bin": "970406", "shortName": "Vikki", "logo": "/assets/banks/DOB.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": "EACBVNVX"},
+  {"id": 11, "name": "Ngân hàng Thương mại TNHH MTV Dầu Khí Toàn Cầu", "code": "GPB", "bin": "970408", "shortName": "GPBank", "logo": "/assets/banks/GPB.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": "GBNKVNVX"},
+  {"id": 48, "name": "Ngân hàng Liên doanh Việt - Nga", "code": "VRB", "bin": "970421", "shortName": "VRB", "logo": "/assets/banks/VRB.png", "transferSupported": 0, "lookupSupported": 1, "isTransfer": 0, "swiftCode": null},
+  {"id": 63, "name": "Ngân hàng Chính sách Xã hội", "code": "VBSP", "bin": "999888", "shortName": "VBSP", "logo": "/assets/banks/VBSP.png", "transferSupported": 0, "lookupSupported": 0, "isTransfer": 0, "swiftCode": null}
+];
+let deeplinks = [
+  {
+    "appId": "mb",
+    "appName": "MB Bank",
+    "bankName": "Ngân hàng TMCP Quân đội",
+    "bankCode": "MB",
+    "bin": "970422",
+    "iosScheme": "mbbank://",
+    "androidIntentHost": "",
+    "androidScheme": "mbbank",
+    "androidPackage": "com.mbmobile",
+    "appStoreId": "id1205807363",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "vcb",
+    "appName": "VCB Digibank",
+    "bankName": "Ngân hàng TMCP Ngoại Thương Việt Nam",
+    "bankCode": "VCB",
+    "bin": "970436",
+    "iosScheme": "vietcombankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "vietcombankmobile",
+    "androidPackage": "com.VCB",
+    "appStoreId": "id561433133",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "tcb",
+    "appName": "Techcombank Mobile",
+    "bankName": "Ngân hàng TMCP Kỹ thương Việt Nam",
+    "bankCode": "TCB",
+    "bin": "970407",
+    "iosScheme": "tcb://",
+    "androidIntentHost": "applink",
+    "androidScheme": "tcb",
+    "androidPackage": "vn.com.techcombank.bb.app",
+    "appStoreId": "id1548623362",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "bidv",
+    "appName": "BIDV SmartBanking",
+    "bankName": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+    "bankCode": "BIDV",
+    "bin": "970418",
+    "iosScheme": "bidv.smartbanking.partner://",
+    "androidIntentHost": "payment",
+    "androidScheme": "bidv.smartbanking.partner",
+    "androidPackage": "com.vnpay.bidv",
+    "appStoreId": "id1061867449",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "tpb",
+    "appName": "TPBank Mobile",
+    "bankName": "Ngân hàng TMCP Tiên Phong",
+    "bankCode": "TPB",
+    "bin": "970423",
+    "iosScheme": "hydro://",
+    "androidIntentHost": "onboarding",
+    "androidScheme": "hydro",
+    "androidPackage": "com.tpb.mb.gprsandroid",
+    "appStoreId": "id450464147",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "icb",
+    "appName": "VietinBank iPay",
+    "bankName": "Ngân hàng TMCP Công thương Việt Nam",
+    "bankCode": "ICB",
+    "bin": "970415",
+    "iosScheme": "vietinbankipay://",
+    "androidIntentHost": "",
+    "androidScheme": "vietinbankipay",
+    "androidPackage": "com.vietinbank.ipay",
+    "appStoreId": "id689963454",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vpb",
+    "appName": "VPBank NEO",
+    "bankName": "Ngân hàng TMCP Việt Nam Thịnh Vượng",
+    "bankCode": "VPB",
+    "bin": "970432",
+    "iosScheme": "vpbankneo://",
+    "androidIntentHost": "",
+    "androidScheme": "vpbankneo",
+    "androidPackage": "com.vnpay.vpbankonline",
+    "appStoreId": "id1209349510",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "acb",
+    "appName": "ACB ONE",
+    "bankName": "Ngân hàng TMCP Á Châu",
+    "bankCode": "ACB",
+    "bin": "970416",
+    "iosScheme": "acbapp://",
+    "androidIntentHost": "",
+    "androidScheme": "acbapp",
+    "androidPackage": "mobile.acb.com.vn",
+    "appStoreId": "id950141024",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "acb-biz",
+    "appName": "ACB ONE Biz",
+    "bankName": "Ngân hàng TMCP Á Châu (Doanh nghiệp)",
+    "bankCode": "ACB",
+    "bin": "970416",
+    "iosScheme": "abaapp://",
+    "androidIntentHost": "",
+    "androidScheme": "abaapp",
+    "androidPackage": "com.acb.acbb.prod",
+    "appStoreId": "id1527633285",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "vba",
+    "appName": "Agribank E-Mobile Banking",
+    "bankName": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+    "bankCode": "VBA",
+    "bin": "970405",
+    "iosScheme": "agribankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "agribankmobile",
+    "androidPackage": "com.vnpay.Agribank3g",
+    "appStoreId": "id935944952",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "hdb",
+    "appName": "HDBank",
+    "bankName": "Ngân hàng TMCP Phát triển TP.HCM",
+    "bankCode": "HDB",
+    "bin": "970437",
+    "iosScheme": "hdbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "hdbankmobile",
+    "androidPackage": "com.vnpay.hdbank",
+    "appStoreId": "id1461658565",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "stb",
+    "appName": "Sacombank mBanking",
+    "bankName": "Ngân hàng TMCP Sài Gòn Thương Tín",
+    "bankCode": "STB",
+    "bin": "970403",
+    "iosScheme": "sacombankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "sacombankmobile",
+    "androidPackage": "src.com.sacombank",
+    "appStoreId": "id885814869",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "shb",
+    "appName": "SHB Mobile",
+    "bankName": "Ngân hàng TMCP Sài Gòn - Hà Nội",
+    "bankCode": "SHB",
+    "bin": "970443",
+    "iosScheme": "shbmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "shbmobile",
+    "androidPackage": "vn.shb.mbanking",
+    "appStoreId": "id538278798",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "seab",
+    "appName": "SeAMobile",
+    "bankName": "Ngân hàng TMCP Đông Nam Á",
+    "bankCode": "SEAB",
+    "bin": "970440",
+    "iosScheme": "seabankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "seabankmobile",
+    "androidPackage": "vn.com.seabank.mb1",
+    "appStoreId": "id846407152",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "vib",
+    "appName": "MyVIB 2.0",
+    "bankName": "Ngân hàng TMCP Quốc tế Việt Nam",
+    "bankCode": "VIB",
+    "bin": "970441",
+    "iosScheme": "myvib2://",
+    "androidIntentHost": "",
+    "androidScheme": "myvib2",
+    "androidPackage": "com.vib.myvib2",
+    "appStoreId": "id1626624790",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "msb",
+    "appName": "MSB mBank",
+    "bankName": "Ngân hàng TMCP Hàng Hải Việt Nam",
+    "bankCode": "MSB",
+    "bin": "970426",
+    "iosScheme": "msbmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "msbmobile",
+    "androidPackage": "vn.com.msb.smartBanking",
+    "appStoreId": "id436134873",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "ocb",
+    "appName": "OCB OMNI",
+    "bankName": "Ngân hàng TMCP Phương Đông",
+    "bankCode": "OCB",
+    "bin": "970448",
+    "iosScheme": "omniapp://",
+    "androidIntentHost": "",
+    "androidScheme": "omniapp",
+    "androidPackage": "com.ocb.omniextra",
+    "appStoreId": "id1358682577",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "liobank",
+    "appName": "Liobank",
+    "bankName": "Ngân hàng số Liobank by OCB",
+    "bankCode": "LIO",
+    "bin": "970448",
+    "iosScheme": "lio://",
+    "androidIntentHost": "",
+    "androidScheme": "lio",
+    "androidPackage": "com.ocb.liobank",
+    "appStoreId": "id6444787281",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "lpb",
+    "appName": "LPBank",
+    "bankName": "Ngân hàng TMCP Lộc Phát Việt Nam",
+    "bankCode": "LPB",
+    "bin": "970449",
+    "iosScheme": "lv24h://",
+    "androidIntentHost": "",
+    "androidScheme": "lv24h",
+    "androidPackage": "vn.com.lpb.lienviet24h",
+    "appStoreId": "id1488794748",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "cake",
+    "appName": "CAKE by VPBank",
+    "bankName": "Ngân hàng số Cake",
+    "bankCode": "CAKE",
+    "bin": "546034",
+    "iosScheme": "cake.vn://",
+    "androidIntentHost": "",
+    "androidScheme": "cake.vn",
+    "androidPackage": "xyz.be.cake",
+    "appStoreId": "id1551907051",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "timo",
+    "appName": "Timo by BVBank",
+    "bankName": "Ngân hàng số Timo",
+    "bankCode": "TIMO",
+    "bin": "963388",
+    "iosScheme": "plus://",
+    "androidIntentHost": "",
+    "androidScheme": "plus",
+    "androidPackage": "io.lifestyle.plus",
+    "appStoreId": "id1521230347",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "bvb-digimi",
+    "appName": "BVBank Digimi",
+    "bankName": "Ngân hàng TMCP Bản Việt",
+    "bankCode": "VCCB",
+    "bin": "970454",
+    "iosScheme": "bvbankdigimi://",
+    "androidIntentHost": "",
+    "androidScheme": "bvbankdigimi",
+    "androidPackage": "vn.banvietbank.mobilebanking",
+    "appStoreId": "id1526444697",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "shbvn",
+    "appName": "Shinhan SOL Vietnam",
+    "bankName": "Ngân hàng TNHH MTV Shinhan Việt Nam",
+    "bankCode": "SHBVN",
+    "bin": "970424",
+    "iosScheme": "shinhanglbvnbank://",
+    "androidIntentHost": "",
+    "androidScheme": "shinhanglbvnbank",
+    "androidPackage": "com.shinhan.global.vn.bank",
+    "appStoreId": "id1071033810",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "nab",
+    "appName": "Nam A Bank Open Banking",
+    "bankName": "Ngân hàng TMCP Nam Á",
+    "bankCode": "NAB",
+    "bin": "970428",
+    "iosScheme": "deeplinkapp://",
+    "androidIntentHost": "nab/softotp",
+    "androidScheme": "deeplinkapp",
+    "androidPackage": "ops.namabank.com.vn",
+    "appStoreId": "id1456997296",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "abb",
+    "appName": "ABBank",
+    "bankName": "Ngân hàng TMCP An Bình",
+    "bankCode": "ABB",
+    "bin": "970425",
+    "iosScheme": "abbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "abbankmobile",
+    "androidPackage": "com.vnpay.abbank",
+    "appStoreId": "id1137160023",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "eib",
+    "appName": "Eximbank EDigi",
+    "bankName": "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam",
+    "bankCode": "EIB",
+    "bin": "970431",
+    "iosScheme": "eximbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "eximbankmobile",
+    "androidPackage": "com.vnpay.EximBankOmni",
+    "appStoreId": "id1242260338",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "coopbank",
+    "appName": "Co-opBank Mobile Banking",
+    "bankName": "Ngân hàng Hợp tác xã Việt Nam",
+    "bankCode": "COOPBANK",
+    "bin": "970446",
+    "iosScheme": "coopbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "coopbankmobile",
+    "androidPackage": "com.vnpay.coopbank",
+    "appStoreId": "id1578445811",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "pvcb",
+    "appName": "PVConnect",
+    "bankName": "Ngân hàng TMCP Đại Chúng Việt Nam",
+    "bankCode": "PVCB",
+    "bin": "970412",
+    "iosScheme": "pvcombankapp://",
+    "androidIntentHost": "",
+    "androidScheme": "pvcombankapp",
+    "androidPackage": "com.pvcombank.retail",
+    "appStoreId": "id957284067",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "wvn",
+    "appName": "Woori WON Vietnam",
+    "bankName": "Ngân hàng TNHH MTV Woori Việt Nam",
+    "bankCode": "WVN",
+    "bin": "970457",
+    "iosScheme": "wvbs://",
+    "androidIntentHost": "",
+    "androidScheme": "wvbs",
+    "androidPackage": "vn.com.woori.smart",
+    "appStoreId": "id1501785125",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "klb",
+    "appName": "KienlongBank Plus",
+    "bankName": "Ngân hàng TMCP Kiên Long",
+    "bankCode": "KLB",
+    "bin": "970452",
+    "iosScheme": "kienlongbankmobilebanking://",
+    "androidIntentHost": "ksbank.co",
+    "androidScheme": "ksbank",
+    "androidPackage": "com.sunshine.ksbank",
+    "appStoreId": "id1562823941",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "bvb",
+    "appName": "BAOVIET Smart",
+    "bankName": "Ngân hàng TMCP Bảo Việt",
+    "bankCode": "BVB",
+    "bin": "970438",
+    "iosScheme": "baovietmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "baovietmobile",
+    "androidPackage": "com.vnpay.bvbank",
+    "appStoreId": "id1504422967",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vab",
+    "appName": "VietABank EzMobile",
+    "bankName": "Ngân hàng TMCP Việt Á",
+    "bankCode": "VAB",
+    "bin": "970427",
+    "iosScheme": "vabmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "vabmobilebanking",
+    "androidPackage": "phn.com.vn.mb",
+    "appStoreId": "id910897337",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vietbank",
+    "appName": "Vietbank Digital Plus",
+    "bankName": "Ngân hàng TMCP Việt Nam Thương Tín",
+    "bankCode": "VIETBANK",
+    "bin": "970433",
+    "iosScheme": "vietbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "vietbankmobilebanking",
+    "androidPackage": "com.vnpay.vietbank",
+    "appStoreId": "id1461658565",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "ncb",
+    "appName": "NCB iziMobile",
+    "bankName": "Ngân hàng TMCP Quốc Dân",
+    "bankCode": "NCB",
+    "bin": "970419",
+    "iosScheme": "ncbizimobile://",
+    "androidIntentHost": "",
+    "androidScheme": "ncbizimobile",
+    "androidPackage": "com.ncb.bank",
+    "appStoreId": "id1465217154",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "oceanbank",
+    "appName": "OceanBank Mobile Banking",
+    "bankName": "Ngân hàng Thương mại TNHH MTV Đại Dương",
+    "bankCode": "MBV",
+    "bin": "970414",
+    "iosScheme": "oceanbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "oceanbankmobilebanking",
+    "androidPackage": "com.vnpay.ocean",
+    "appStoreId": "id1469028843",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "pbvn",
+    "appName": "PB engage VN",
+    "bankName": "Ngân hàng TNHH MTV Public Việt Nam",
+    "bankCode": "PBVN",
+    "bin": "970439",
+    "iosScheme": "publicbankmobile://",
+    "androidIntentHost": "",
+    "androidScheme": "publicbankmobile",
+    "androidPackage": "com.vnpay.publicbank",
+    "appStoreId": "id1573736472",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "sgicb",
+    "appName": "SAIGONBANK Smart Banking",
+    "bankName": "Ngân hàng TMCP Sài Gòn Công Thương",
+    "bankCode": "SGICB",
+    "bin": "970400",
+    "iosScheme": "saigonbankmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "Sgbmobile",
+    "androidPackage": "com.vnpay.sgbank",
+    "appStoreId": "id1481832587",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "scb",
+    "appName": "SCB Mobile Banking",
+    "bankName": "Ngân hàng TMCP Sài Gòn",
+    "bankCode": "SCB",
+    "bin": "970429",
+    "iosScheme": "scbmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "scbmobilebanking",
+    "androidPackage": "com.vnpay.SCB",
+    "appStoreId": "id954973621",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "cimb",
+    "appName": "OCTO by CIMB Vietnam",
+    "bankName": "Ngân hàng TNHH MTV CIMB Việt Nam",
+    "bankCode": "CIMB",
+    "bin": "422589",
+    "iosScheme": "cimb://",
+    "androidIntentHost": "",
+    "androidScheme": "cimb",
+    "androidPackage": "vn.cimbbank.octo",
+    "appStoreId": "id1318127958",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "ivb",
+    "appName": "IVB Mobile Banking",
+    "bankName": "Ngân hàng TNHH Indovina",
+    "bankCode": "IVB",
+    "bin": "970434",
+    "iosScheme": "ivbmobilebanking://",
+    "androidIntentHost": "",
+    "androidScheme": "ivbmobilebanking",
+    "androidPackage": "com.vnpay.ivb",
+    "appStoreId": "id1096963960",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vikki",
+    "appName": "Vikki Digital Bank",
+    "bankName": "Ngân hàng số Vikki by HDBank",
+    "bankCode": "VIKKI",
+    "bin": "970437",
+    "iosScheme": "vikki://",
+    "androidIntentHost": "",
+    "androidScheme": "vikki",
+    "androidPackage": "com.finx.vikki",
+    "appStoreId": "id6471952024",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": false
+  },
+  {
+    "appId": "momo",
+    "appName": "Ví MoMo",
+    "bankName": "Ví điện tử MoMo",
+    "bankCode": "MOMO",
+    "bin": "971025",
+    "iosScheme": "momo://",
+    "androidIntentHost": "",
+    "androidScheme": "momo",
+    "androidPackage": "com.mservice.momotransfer",
+    "appStoreId": "id918786111",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "zalopay",
+    "appName": "Ví ZaloPay",
+    "bankName": "Ví điện tử ZaloPay",
+    "bankCode": "ZALOPAY",
+    "bin": "971101",
+    "iosScheme": "zalopay://",
+    "androidIntentHost": "",
+    "androidScheme": "zalopay",
+    "androidPackage": "vn.com.vng.zalopay",
+    "appStoreId": "id1112407590",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "shopeepay",
+    "appName": "ShopeePay (AirPay)",
+    "bankName": "Ví điện tử ShopeePay",
+    "bankCode": "AIRPAY",
+    "bin": "971036",
+    "iosScheme": "airpay://",
+    "androidIntentHost": "",
+    "androidScheme": "airpay",
+    "androidPackage": "com.airpay.vietnam",
+    "appStoreId": "id1032301823",
+    "autofill": false,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  },
+  {
+    "appId": "vnpay",
+    "appName": "Ví VNPAY",
+    "bankName": "Ví điện tử VNPAY",
+    "bankCode": "VNPAY",
+    "bin": "971011",
+    "iosScheme": "vnpay://",
+    "androidIntentHost": "",
+    "androidScheme": "vnpay",
+    "androidPackage": "com.vnpay.wallet",
+    "appStoreId": "id720864887",
+    "autofill": true,
+    "supportVietQR": true,
+    "supportVNPayQR": true
+  }
+];
 
 // App State
 const state = {
@@ -521,43 +1252,272 @@ function buildCurrentQuicklinkUrl() {
   return url;
 }
 
-function generateBankDeeplinkUrl(appId, bank, account, amount, memo) {
-  const bin = bank ? bank.bin : '970422';
-  const amt = amount || 0;
-  const mem = encodeURIComponent(memo || '');
-  const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+// Web Banking Portals Map (for Desktop users)
+const webBankingUrls = {
+  'vcb': 'https://vcbdigibank.vietcombank.com.vn/',
+  'mb': 'https://online.mbbank.com.vn/',
+  'tcb': 'https://ebank.tcb.com.vn/',
+  'bidv': 'https://smartbanking.bidv.com.vn/',
+  'icb': 'https://ipay.vietinbank.vn/',
+  'ctg': 'https://ipay.vietinbank.vn/',
+  'vpb': 'https://neo.vpbank.com.vn/',
+  'acb': 'https://online.acb.com.vn/',
+  'tpb': 'https://ebank.tpb.vn/',
+  'stb': 'https://www.isacombank.com.vn/',
+  'shb': 'https://ibanking.shb.com.vn/',
+  'hdb': 'https://ebanking.hdbank.vn/',
+  'vib': 'https://myvib.vib.com.vn/',
+  'msb': 'https://ebank.msb.com.vn/',
+  'ocb': 'https://omni.ocb.com.vn/',
+  'seab': 'https://seanet.vn/',
+  'vba': 'https://ibanking.agribank.com.vn/',
+  'agribank': 'https://ibanking.agribank.com.vn/'
+};
 
-  switch ((appId || '').toLowerCase()) {
-    case 'mb':
-      return isIos
-        ? `mbbank://transfer?bank=${bin}&acc=${account}&amount=${amt}&memo=${mem}`
-        : `intent://transfer?bank=${bin}&acc=${account}&amount=${amt}&memo=${mem}#Intent;scheme=mbbank;package=com.mbmobile;end`;
-    case 'vcb':
-      return isIos
-        ? `vietcombankmobile://transfer?bank=${bin}&acc=${account}&amount=${amt}`
-        : `intent://#Intent;scheme=vietcombankmobile;package=com.VCB;end`;
-    case 'tcb':
-      return isIos
-        ? `tcb://transfer?bank=${bin}&acc=${account}&amount=${amt}`
-        : `intent://applink#Intent;scheme=tcb;package=vn.com.techcombank.bb.app;end`;
-    case 'bidv':
-      return isIos
-        ? `bidv.smartbanking.partner://payment?bank=${bin}&acc=${account}&amount=${amt}`
-        : `intent://payment#Intent;scheme=bidv.smartbanking.partner;package=com.vnpay.bidv;end`;
-    case 'icb':
-      return isIos ? 'vietinbankpay://' : 'intent://#Intent;scheme=vietinbankpay;package=com.vietinbank.ipay;end';
-    case 'vpb':
-      return isIos ? 'vpbankneo://' : 'intent://#Intent;scheme=vpbankneo;package=com.vnpay.vpbankonline;end';
-    case 'momo':
-      return `momo://?action=p2p&phone=${account}&amount=${amt}&comment=${mem}`;
-    case 'zalopay':
-      return `zalopay://launch`;
-    default:
-      return `intent://#Intent;scheme=${appId};end`;
+// Lookup Deeplink configuration by appId, bankCode, BIN or aliases
+function findDeeplinkConfig(appIdOrBank) {
+  if (!deeplinks || !deeplinks.length || !appIdOrBank) return null;
+  
+  const query = typeof appIdOrBank === 'string' 
+    ? appIdOrBank.trim().toLowerCase() 
+    : (appIdOrBank.code || appIdOrBank.appId || appIdOrBank.bin || '').trim().toLowerCase();
+
+  const bin = typeof appIdOrBank === 'object' ? appIdOrBank.bin : query;
+
+  // Direct match by appId, bankCode, or bin
+  let match = deeplinks.find(d => 
+    d.appId.toLowerCase() === query || 
+    d.bankCode.toLowerCase() === query || 
+    d.bin === bin
+  );
+
+  if (match) return match;
+
+  // Match by shortName / bankName
+  if (typeof appIdOrBank === 'object' && appIdOrBank.shortName) {
+    const sName = appIdOrBank.shortName.toLowerCase();
+    match = deeplinks.find(d => 
+      d.appName.toLowerCase().includes(sName) || 
+      (d.bankName && d.bankName.toLowerCase().includes(sName))
+    );
+    if (match) return match;
   }
+
+  // Alias lookups
+  const aliasMap = {
+    'ctg': 'icb',
+    'vietinbank': 'icb',
+    'vietcombank': 'vcb',
+    'techcombank': 'tcb',
+    'mbbank': 'mb',
+    'tpbank': 'tpb',
+    'vpbank': 'vpb',
+    'agribank': 'vba',
+    'sacombank': 'stb',
+    'seabank': 'seab',
+    'lienvietpostbank': 'lio',
+    'lpbank': 'lio'
+  };
+
+  const alias = aliasMap[query];
+  if (alias) {
+    return deeplinks.find(d => d.appId.toLowerCase() === alias || d.bankCode.toLowerCase() === alias);
+  }
+
+  return null;
 }
 
-// ---------------------------------------------------------------------------
+// Generate precise mobile URI scheme or Android intent
+function generateBankDeeplinkUrl(appId, bank, account, amount, memo, forIos = null) {
+  const config = findDeeplinkConfig(appId) || findDeeplinkConfig(bank) || {
+    appId: (typeof appId === 'string' ? appId : 'mb').toLowerCase(),
+    appName: (bank && bank.shortName) || 'Ngân hàng',
+    bin: (bank && bank.bin) || '970422',
+    iosScheme: `${(typeof appId === 'string' ? appId : 'mb').toLowerCase()}://`,
+    androidScheme: (typeof appId === 'string' ? appId : 'mb').toLowerCase(),
+    androidPackage: 'com.mbmobile',
+    androidIntentHost: ''
+  };
+
+  const bin = (bank && bank.bin) || config.bin || '970422';
+  const amt = amount || 0;
+  const mem = memo || '';
+  const isIos = forIos !== null ? forIos : /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isIos) {
+    if (config.appId === 'mb') {
+      return `mbbank://transfer?bank=${bin}&acc=${account}&amount=${amt}&memo=${encodeURIComponent(mem)}`;
+    }
+    if (config.appId === 'bidv') {
+      return `bidv.smartbanking.partner://payment?bank=${bin}&acc=${account}&amount=${amt}`;
+    }
+    if (config.appId === 'momo') {
+      return `momo://?action=p2p&phone=${account}&amount=${amt}&comment=${encodeURIComponent(mem)}`;
+    }
+    if (config.appId === 'zalopay') {
+      return 'zalopay://launch';
+    }
+    return config.iosScheme || (config.androidScheme ? `${config.androidScheme}://` : `${config.appId}://`);
+  }
+
+  // Android Intent with Play Store fallback
+  const playStore = `https://play.google.com/store/apps/details?id=${config.androidPackage || ''}`;
+  return `intent://${config.androidIntentHost || ''}#Intent;scheme=${config.androidScheme || config.appId};package=${config.androidPackage || ''};S.browser_fallback_url=${encodeURIComponent(playStore)};end`;
+}
+
+// Desktop Interaction Modal for Banking DeepLinks
+function openDesktopDeeplinkModal(config, bank, account, amount, memo) {
+  const modal = document.getElementById('deeplinkModal');
+  const target = document.getElementById('deeplinkModalTarget');
+  const closeBtn = document.getElementById('btnCloseDeeplinkModal');
+  if (!modal || !target) return;
+
+  const bin = (bank && bank.bin) || config.bin || '970422';
+  const amt = amount || 0;
+  const mem = memo || '';
+  const formattedAmt = amt > 0 ? Number(amt).toLocaleString('vi-VN') + ' VND' : 'Tùy chọn';
+  const logoUrl = getBankLogoUrl(config.bankCode || (bank && bank.code) || 'MB');
+  const deepUrl = generateBankDeeplinkUrl(config.appId, bank || config, account, amt, mem, true);
+  const webUrl = webBankingUrls[(config.appId || '').toLowerCase()] || webBankingUrls[(config.bankCode || '').toLowerCase()];
+
+  // Generate clean QR code thumbnail for modal
+  const modalPayload = buildVietQrPayload(bin, account, amt, mem, state.accountName, state.serviceType);
+  const modalSvg = generateOfficialVectorSvg('qr_only', modalPayload, bank || config, account, amt, mem, state.accountName, 'M', 'none');
+
+  target.innerHTML = `
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border);">
+      <img src="${logoUrl}" alt="${config.appName}" style="width: 44px; height: 44px; object-fit: contain; border-radius: 8px; background: #ffffff; padding: 4px; border: 1px solid var(--border-strong);" onerror="this.src='./assets/brand/vietqr.png'"/>
+      <div>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 2px;">Khởi Chạy Ứng Dụng ${config.appName}</h3>
+        <p style="font-size: 12px; color: var(--ink-soft);">${config.bankName || config.bankCode || ''}</p>
+      </div>
+    </div>
+
+    <div style="background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 16px; font-size: 12px; color: var(--ink-soft); line-height: 1.5;">
+      💡 Bạn đang thao tác trên <strong>Máy tính (Desktop)</strong>. Ứng dụng ngân hàng được cài trên điện thoại di động. Hãy mở app <strong>${config.appName}</strong> trên điện thoại và quét mã QR này:
+    </div>
+
+    <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 18px; flex-wrap: wrap;">
+      <div style="background: #ffffff; padding: 8px; border: 1px solid var(--border); border-radius: 10px; width: 140px; height: 140px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); flex-shrink: 0;">
+        <div style="width: 124px; height: 124px;">${modalSvg}</div>
+      </div>
+      <div style="flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;">
+          <div>
+            <span style="color: var(--ink-faint); font-size: 11px;">STK:</span>
+            <strong style="color: var(--navy); margin-left: 4px; font-family: var(--font-mono);">${account}</strong>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnModalCopyAcc">Copy STK</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;">
+          <div>
+            <span style="color: var(--ink-faint); font-size: 11px;">Số tiền:</span>
+            <strong style="color: var(--success); margin-left: 4px;">${formattedAmt}</strong>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnModalCopyAmt">Copy Tiền</button>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px;">
+          <div style="max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            <span style="color: var(--ink-faint); font-size: 11px;">Nội dung:</span>
+            <strong style="color: var(--navy); margin-left: 4px;">${mem || '(Trống)'}</strong>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btnModalCopyMemo">Copy ND</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; gap: 8px;">
+        <button class="btn btn-primary" style="flex: 1; font-size: 12px; justify-content: center;" id="btnModalCopyScheme">
+          📋 Copy DeepLink Scheme
+        </button>
+        ${webUrl ? `<a href="${webUrl}" target="_blank" rel="noopener" class="btn btn-secondary" style="flex: 1; font-size: 12px; justify-content: center; text-decoration: none;">🌐 Mở Web Banking</a>` : ''}
+      </div>
+
+      <div style="display: flex; gap: 8px;">
+        ${config.appStoreId ? `<a href="https://apps.apple.com/app/${config.appStoreId}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="flex: 1; justify-content: center; text-decoration: none; font-size: 11px;">🍎 App Store (iOS)</a>` : ''}
+        ${config.androidPackage ? `<a href="https://play.google.com/store/apps/details?id=${config.androidPackage}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="flex: 1; justify-content: center; text-decoration: none; font-size: 11px;">🤖 Google Play (Android)</a>` : ''}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('btnModalCopyAcc').onclick = () => {
+    navigator.clipboard.writeText(String(account));
+    showToast(`✅ Đã copy STK: ${account}`);
+  };
+  document.getElementById('btnModalCopyAmt').onclick = () => {
+    navigator.clipboard.writeText(String(amt));
+    showToast(`✅ Đã copy số tiền: ${amt}`);
+  };
+  document.getElementById('btnModalCopyMemo').onclick = () => {
+    navigator.clipboard.writeText(String(mem));
+    showToast(`✅ Đã copy nội dung: ${mem}`);
+  };
+  document.getElementById('btnModalCopyScheme').onclick = () => {
+    navigator.clipboard.writeText(deepUrl);
+    showToast(`✅ Đã copy DeepLink: ${deepUrl}`);
+  };
+
+  modal.classList.add('show');
+  const closeModal = () => modal.classList.remove('show');
+  if (closeBtn) closeBtn.onclick = closeModal;
+  modal.onclick = (e) => {
+    if (e.target === modal) closeModal();
+  };
+}
+
+// Master DeepLink Launcher
+function launchBankApp(appId, bank, account, amount, memo) {
+  const config = findDeeplinkConfig(appId) || findDeeplinkConfig(bank) || {
+    appId: typeof appId === 'string' ? appId : 'mb',
+    appName: (bank && bank.shortName) || 'Ngân hàng',
+    bankCode: (bank && bank.code) || 'MB',
+    bin: (bank && bank.bin) || '970422',
+    iosScheme: 'mbbank://',
+    androidScheme: 'mbbank',
+    androidPackage: 'com.mbmobile'
+  };
+
+  const bin = (bank && bank.bin) || config.bin || '970422';
+  const amt = amount || 0;
+  const mem = memo || '';
+  const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const isAndroid = /Android/i.test(navigator.userAgent);
+  const isMobile = isIos || isAndroid;
+
+  // Auto copy account number to clipboard
+  if (account) {
+    try {
+      navigator.clipboard.writeText(String(account));
+    } catch (e) {}
+  }
+
+  // 1. Mobile devices (iOS & Android)
+  if (isMobile) {
+    const deepUrl = generateBankDeeplinkUrl(config.appId, bank || config, account, amt, mem, isIos);
+    showToast(`🚀 Đang mở App ${config.appName}... (Đã copy STK: ${account})`);
+
+    const start = Date.now();
+    window.location.href = deepUrl;
+
+    // Fallback if app not installed on iOS
+    if (isIos && config.appStoreId) {
+      setTimeout(() => {
+        if (Date.now() - start < 2200) {
+          if (confirm(`Ứng dụng ${config.appName} chưa được mở. Bạn có muốn tải từ App Store không?`)) {
+            window.location.href = `https://apps.apple.com/app/${config.appStoreId}`;
+          }
+        }
+      }, 1500);
+    }
+    return;
+  }
+
+  // 2. Desktop (PC / Laptop / Mac)
+  openDesktopDeeplinkModal(config, bank || config, account, amt, mem);
+}// ---------------------------------------------------------------------------
 // 5. TOAST & NOTIFICATIONS
 // ---------------------------------------------------------------------------
 function showToast(message) {
@@ -1040,17 +2000,17 @@ function setupQuickDeeplinks() {
   if (copyBtn) {
     copyBtn.addEventListener('click', () => {
       const b = state.selectedBank ? state.selectedBank.code.toLowerCase() : 'mb';
-      const link = generateBankDeeplinkUrl(b, state.selectedBank, state.accountNumber, state.amount, state.memo);
+      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const link = generateBankDeeplinkUrl(b, state.selectedBank, state.accountNumber, state.amount, state.memo, isIos);
       navigator.clipboard.writeText(link);
-      showToast('✅ Đã sao chép DeepLink mở App ngân hàng!');
+      showToast(`✅ Đã sao chép DeepLink: ${link}`);
     });
   }
 
   if (featuredBtn) {
     featuredBtn.addEventListener('click', () => {
       const b = state.selectedBank ? state.selectedBank.code.toLowerCase() : 'mb';
-      const link = generateBankDeeplinkUrl(b, state.selectedBank, state.accountNumber, state.amount, state.memo);
-      window.location.href = link;
+      launchBankApp(b, state.selectedBank, state.accountNumber, state.amount, state.memo);
     });
   }
 
@@ -1076,8 +2036,7 @@ function setupQuickDeeplinks() {
       `;
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const url = generateBankDeeplinkUrl(app.id, state.selectedBank, state.accountNumber, state.amount, state.memo);
-        window.location.href = url;
+        launchBankApp(app.id, state.selectedBank, state.accountNumber, state.amount, state.memo);
       });
       grid.appendChild(btn);
     });
@@ -1123,7 +2082,7 @@ function setupDeeplinksPane() {
         </div>
         <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px;">
           ${hasVietQR ? '<span class="status-badge live" style="font-size: 0.65rem;">VietQR</span>' : ''}
-          ${hasAutofill ? '<span class="status-badge" style="font-size: 0.65rem; background: rgba(14,165,233,0.15); color: var(--accent-cyan); border-color: rgba(14,165,233,0.3);">Autofill</span>' : ''}
+          ${hasAutofill ? '<span class="status-badge" style="font-size: 0.65rem; background: var(--info-soft); color: var(--info); border-color: rgba(23,92,211,0.25);">Autofill</span>' : ''}
           <span style="font-size: 0.65rem; color: var(--text-muted); font-family: var(--font-mono);">${dl.bin || dl.bankCode}</span>
         </div>
       </div>
@@ -1141,18 +2100,14 @@ function setupDeeplinksPane() {
     const openBtn = card.querySelectorAll('button')[1];
 
     copyBtn.addEventListener('click', () => {
-      const scheme = dl.iosScheme || (dl.androidScheme ? `${dl.androidScheme}://` : '');
-      if (scheme) {
-        navigator.clipboard.writeText(scheme);
-        showToast(`✅ Đã copy Scheme: ${scheme}`);
-      } else {
-        showToast('ℹ️ Không có URI Scheme trực tiếp');
-      }
+      const isIos = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const scheme = generateBankDeeplinkUrl(dl.appId, dl, state.accountNumber, state.amount, state.memo, isIos);
+      navigator.clipboard.writeText(scheme);
+      showToast(`✅ Đã copy Scheme: ${scheme}`);
     });
 
     openBtn.addEventListener('click', () => {
-      const url = generateBankDeeplinkUrl(dl.appId || dl.bankCode.toLowerCase(), dl, state.accountNumber, state.amount, state.memo);
-      window.location.href = url;
+      launchBankApp(dl.appId, dl, state.accountNumber, state.amount, state.memo);
     });
 
     grid.appendChild(card);
