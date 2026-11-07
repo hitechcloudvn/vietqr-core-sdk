@@ -52,6 +52,8 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.21'
+          cache: false
+          cache-dependency-path: sdks/golang/go.mod
       - name: Test Go SDK
         run: |
           cd sdks/golang
@@ -71,6 +73,7 @@ jobs:
           cd sdks/nodejs
           npm install
           npm run build
+          npm test
 
   test-python:
     name: Python SDK
@@ -95,10 +98,11 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-      - name: Validate syntax
+      - name: Validate syntax & run tests
         run: |
           cd sdks/php
           find src tests -name "*.php" -exec php -l {} \;
+          php tests/run_tests.php
 
   test-dotnet:
     name: .NET C# SDK
@@ -109,10 +113,12 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Build .NET SDK
+      - name: Build .NET SDKs
         run: |
           cd sdks/dotnet/VietQR.Core
           dotnet build -c Release
+          dotnet build ../../fsharp/VietQR.FSharp.fsproj -c Release
+          dotnet build ../../vbnet/VietQR.VB.vbproj -c Release
 
   test-dart:
     name: Dart / Flutter SDK
@@ -146,7 +152,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'

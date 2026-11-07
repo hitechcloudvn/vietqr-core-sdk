@@ -292,6 +292,17 @@ pub fn build_vietqr_payload(
     memo: Option<&str>,
     account_name: Option<&str>,
 ) -> Result<String> {
+    build_vietqr_payload_with_service(bank_or_bin, account, amount, memo, account_name, None)
+}
+
+pub fn build_vietqr_payload_with_service(
+    bank_or_bin: &str,
+    account: &str,
+    amount: i64,
+    memo: Option<&str>,
+    account_name: Option<&str>,
+    service_code: Option<&str>,
+) -> Result<String> {
     let bin = bank_code_to_bin(bank_or_bin)
         .or_else(|| {
             let digits: String = bank_or_bin.chars().filter(|c| c.is_ascii_digit()).collect();
@@ -304,12 +315,17 @@ pub fn build_vietqr_payload(
         bail!("Account number cannot be empty");
     }
 
+    let svc = match service_code.unwrap_or("QRIBFTTA").trim().to_ascii_uppercase().as_str() {
+        "QRIBFTTC" | "CARD" => "QRIBFTTC",
+        _ => "QRIBFTTA",
+    };
+
     let sub_acc = format!("{}{}", tlv("00", bin), tlv("01", &clean_acc));
     let tag38 = format!(
         "{}{}{}",
         tlv("00", "A000000727"),
         tlv("01", &sub_acc),
-        tlv("02", "QRIBFTTA")
+        tlv("02", svc)
     );
 
     let mut buf = String::with_capacity(512);
@@ -503,5 +519,32 @@ pub fn decode_vietqr_payload(payload: &str) -> DecodedVietQr {
         service_code,
         raw_crc: Some(raw_crc),
         expected_crc: Some(expected_crc),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_build_and_decode_vietqr_account_and_card() {
+        // Test account transfer (QRIBFTTA)
+        let payload_acc = build_vietqr_payload("970422", "0352350917", 50000, Some("Coffee"), Some("Nguyen Van A"))
+            .expect("build payload account");
+        let decoded_acc = decode_vietqr_payload(&payload_acc);
+        assert!(decoded_acc.is_valid);
+        assert_eq!(decoded_acc.bin.as_deref(), Some("970422"));
+        assert_eq!(decoded_acc.account.as_deref(), Some("0352350917"));
+        assert_eq!(decoded_acc.amount, Some(50000));
+        assert_eq!(decoded_acc.service_code.as_deref(), Some("QRIBFTTA"));
+
+        // Test card transfer (QRIBFTTC)
+        let payload_card = build_vietqr_payload_with_service("VCB", "9704361234567890", 100000, Some("Card Pay"), None, Some("QRIBFTTC"))
+            .expect("build payload card");
+        let decoded_card = decode_vietqr_payload(&payload_card);
+        assert!(decoded_card.is_valid);
+        assert_eq!(decoded_card.bin.as_deref(), Some("970436"));
+        assert_eq!(decoded_card.account.as_deref(), Some("9704361234567890"));
+        assert_eq!(decoded_card.service_code.as_deref(), Some("QRIBFTTC"));
     }
 }
