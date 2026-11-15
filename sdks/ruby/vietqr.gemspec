@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
 
   spec.summary       = "Enterprise VietQR & VNPay-QR SDK for Ruby with Deeplinks and QuickLinks"
   spec.description   = "Polyglot, zero 3rd-party dependencies VietQR EMVCo generator and parser for Ruby."
-  spec.homepage      = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
+  spec.homepage      = "https://github.com/hitechcloudvn/vietqr-core-sdk"
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 2.7.0"
 

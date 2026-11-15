@@ -20,8 +20,8 @@ classifiers = [
 
 [project.urls]
 "Homepage" = "https://vietqr-core-sdk.hitechcloud.vn"
-"Repository" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"
-"Issues" = "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
+"Repository" = "https://github.com/hitechcloudvn/vietqr-core-sdk"
+"Issues" = "https://github.com/hitechcloudvn/vietqr-core-sdk/issues"
 
 [project.scripts]
 vietqr = "vietqr.cli:main"

@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/pages.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-blue.svg" alt="Release v2.0.0" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-blue.svg" alt="Release v2.0.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Gi%E1%BA%A5y%20ph%C3%A9p-MIT-blue.svg" alt="Giấy phép: MIT" /></a>
   <img src="https://img.shields.io/badge/N%E1%BB%81n%20t%E1%BA%A3ng-Linux%20|%20Windows%20|%20macOS-brightgreen.svg" alt="Nền tảng" />
   <img src="https://img.shields.io/badge/Ki%E1%BA%BFn%20tr%C3%BAc-x86_64%20|%20aarch64%20|%20armv7-orange.svg" alt="Kiến trúc" />

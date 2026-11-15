@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/pages.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
-  <a href="https://github.com/hitechcloud-vietnam/vietqr-core-sdk/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-blue.svg" alt="Release v2.0.0" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
+  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-blue.svg" alt="Release v2.0.0" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg" alt="Platforms" />
   <img src="https://img.shields.io/badge/Architecture-x86_64%20|%20aarch64%20|%20armv7-orange.svg" alt="Architecture" />

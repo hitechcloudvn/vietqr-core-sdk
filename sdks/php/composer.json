@@ -22,8 +22,8 @@
   ],
   "homepage": "https://vietqr-core-sdk.hitechcloud.vn",
   "support": {
-    "source": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk",
-    "issues": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
+    "source": "https://github.com/hitechcloudvn/vietqr-core-sdk",
+    "issues": "https://github.com/hitechcloudvn/vietqr-core-sdk/issues"
   },
   "require": {
     "php": ">=7.4 || >=8.0",

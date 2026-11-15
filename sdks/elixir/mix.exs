@@ -24,7 +24,7 @@ defmodule VietQR.MixProject do
   defp package do
     [
       licenses: ["MIT"],
-      links: %{"GitHub" => "https://github.com/hitechcloud-vietnam/vietqr-core-sdk"}
+      links: %{"GitHub" => "https://github.com/hitechcloudvn/vietqr-core-sdk"}
     ]
   end
 end

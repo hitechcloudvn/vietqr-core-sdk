@@ -21,11 +21,11 @@
   "homepage": "https://vietqr-core-sdk.hitechcloud.vn",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk.git",
+    "url": "https://github.com/hitechcloudvn/vietqr-core-sdk.git",
     "directory": "sdks/nodejs"
   },
   "bugs": {
-    "url": "https://github.com/hitechcloud-vietnam/vietqr-core-sdk/issues"
+    "url": "https://github.com/hitechcloudvn/vietqr-core-sdk/issues"
   },
   "license": "MIT",
   "devDependencies": {

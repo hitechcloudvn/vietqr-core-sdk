@@ -9,7 +9,7 @@
     <Authors>HiTechCloud Vietnam</Authors>
     <Company>Pho Tue SoftWare Solutions JSC</Company>
     <PackageProjectUrl>https://hitechcloud-vietnam.github.io/vietqr-core-sdk</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/hitechcloud-vietnam/vietqr-core-sdk</RepositoryUrl>
+    <RepositoryUrl>https://github.com/hitechcloudvn/vietqr-core-sdk</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <Description>High-performance VietQR Core SDK for .NET (EMVCo, NAPAS 247, Self-hosted Quicklink &amp; Banking Deeplink)</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: VietQR Payment Gateway for WooCommerce
- * Plugin URI: https://github.com/hitechcloud-vietnam/vietqr-core-sdk
+ * Plugin URI: https://github.com/hitechcloudvn/vietqr-core-sdk
  * Description: Cổng thanh toán tự động VietQR chuẩn EMVCo / NAPAS 247 cho WooCommerce. Hỗ trợ hiển thị mã QR theo đơn hàng, nút mở app ngân hàng di động (DeepLinks) và Webhook xác nhận tự động.
  * Version: 2.0.0
  * Author: HiTechCloud Vietnam

@@ -28,7 +28,7 @@
     <scm>
         <connection>scm:git:git://github.com/hitechcloud-vietnam/vietqr-core-sdk.git</connection>
         <developerConnection>scm:git:ssh://github.com:hitechcloud-vietnam/vietqr-core-sdk.git</developerConnection>
-        <url>https://github.com/hitechcloud-vietnam/vietqr-core-sdk</url>
+        <url>https://github.com/hitechcloudvn/vietqr-core-sdk</url>
     </scm>
 
     <properties>

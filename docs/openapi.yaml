@@ -8,7 +8,7 @@ info:
   version: 1.0.0
   contact:
     name: VietQR Core SDK Team
-    url: https://github.com/hitechcloud-vietnam/vietqr-core-sdk
+    url: https://github.com/hitechcloudvn/vietqr-core-sdk
 servers:
   - url: http://localhost:8080
     description: Local Gateway Instance
