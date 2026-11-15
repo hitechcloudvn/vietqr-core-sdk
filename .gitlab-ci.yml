@@ -1,0 +1,82 @@
+# ===== HiTechCloud VietQR Core SDK — GitLab CI/CD =====
+# EN: Test the SDKs and publish a GitLab Release on v* tags.
+# VI: Test các SDK và phát hành GitLab Release khi có tag v*.
+# Repos: https://github.com/hitechcloudvn/vietqr-core-sdk · https://gitlab.com/hitechcloudvn/vietqr-core-sdk
+
+stages:
+  - test
+  - release
+
+default:
+  interruptible: true
+
+test:nodejs:
+  stage: test
+  image: node:20
+  script:
+    # EN: Install, build (tests import dist/), then test. / VI: Cài đặt, build (test import từ dist/), rồi chạy test.
+    - cd sdks/nodejs
+    - npm install
+    - npm run build
+    - npm test
+
+test:python:
+  stage: test
+  image: python:3.11
+  script:
+    # EN: Run the stdlib unittest suite (no extra dependencies). / VI: Chạy bộ test unittest (không cần phụ thuộc ngoài).
+    - cd sdks/python
+    - python -m unittest discover -s tests
+
+test:php:
+  stage: test
+  image: php:8.2-cli
+  script:
+    # EN: Syntax-check the sources and run the custom test runner. / VI: Kiểm tra cú pháp nguồn và chạy bộ test chuyên dụng.
+    - cd sdks/php
+    - find src tests -name "*.php" -exec php -l {} \;
+    - php tests/run_tests.php
+
+test:golang:
+  stage: test
+  image: golang:1.21
+  script:
+    # EN: Run the Go SDK tests. / VI: Chạy test SDK Go.
+    - cd sdks/golang
+    - go test -v ./...
+
+test:rust:
+  stage: test
+  image: rust:latest
+  script:
+    # EN: Test the Rust SDK, then type-check the gateway server. / VI: Test SDK Rust, rồi kiểm tra kiểu gateway server.
+    - cd sdks/rust
+    - cargo test --verbose
+    - cd ../../server
+    - cargo check --verbose
+
+release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^v/
+  script:
+    # EN: Extract the release notes from the CHANGELOG.md section for this version.
+    # VI: Trích xuất ghi chú phát hành từ mục tương ứng trong CHANGELOG.md.
+    - |
+      VERSION="${CI_COMMIT_TAG#v}"
+      awk -v ver="$VERSION" '
+        $0 ~ "^## \\[" ver "\\]" { flag=1; next }
+        flag && $0 ~ /^## \\[/ { exit }
+        flag { print }
+      ' CHANGELOG.md > release-notes.md
+      if [ ! -s release-notes.md ]; then
+        echo "No CHANGELOG.md section found for [$VERSION] / Không tìm thấy mục [$VERSION] trong CHANGELOG.md" >&2
+        exit 1
+      fi
+      echo "===== Release notes / Ghi chú phát hành ====="
+      cat release-notes.md
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: 'Release $CI_COMMIT_TAG'
+    description: './release-notes.md'
