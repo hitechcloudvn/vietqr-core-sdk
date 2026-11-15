@@ -10,7 +10,7 @@
 
     <name>VietQR Core SDK</name>
     <description>VietQR Core SDK for Java - Standard EMVCo/NAPAS 247, Self-hosted Quicklink &amp; Bank Deeplinks</description>
-    <url>https://hitechcloud-vietnam.github.io/vietqr-core-sdk</url>
+    <url>https://hitechcloudvn.github.io/vietqr-core-sdk</url>
 
     <organization>
         <name>Pho Tue SoftWare Solutions JSC</name>
@@ -26,8 +26,8 @@
     </developers>
 
     <scm>
-        <connection>scm:git:git://github.com/hitechcloud-vietnam/vietqr-core-sdk.git</connection>
-        <developerConnection>scm:git:ssh://github.com:hitechcloud-vietnam/vietqr-core-sdk.git</developerConnection>
+        <connection>scm:git:git://github.com/hitechcloudvn/vietqr-core-sdk.git</connection>
+        <developerConnection>scm:git:ssh://github.com:hitechcloudvn/vietqr-core-sdk.git</developerConnection>
         <url>https://github.com/hitechcloudvn/vietqr-core-sdk</url>
     </scm>
 

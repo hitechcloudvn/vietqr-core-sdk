@@ -336,7 +336,7 @@ Embed crisp vector or high-speed raster QR codes directly into invoices, web app
 
 ## 📚 Complete Technical Documentation
 
-- 🚀 **[Live GitHub Pages Web Studio](https://hitechcloud-vietnam.github.io/vietqr-core-sdk/)**
+- 🚀 **[Live GitHub Pages Web Studio](https://hitechcloudvn.github.io/vietqr-core-sdk/)**
 - 📐 **Architecture:** [English](docs/en/architecture.md) | [Tiếng Việt](docs/vi/architecture.md)
 - 📜 **EMVCo & NAPAS 247 Specs:** [English](docs/en/emvco-specs.md) | [Tiếng Việt](docs/vi/emvco-specs.md)
 - 🔌 **Enterprise Plugins Guide:** [English](docs/en/plugins.md) | [Tiếng Việt](docs/vi/plugins.md)

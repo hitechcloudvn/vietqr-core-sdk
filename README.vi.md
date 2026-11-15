@@ -223,7 +223,7 @@ var decoded = VietQRBuilder.Decode(qr);
 
 ## 📖 Toàn Bộ Tài Liệu Kỹ Thuật
 
-- 🚀 **[Trải Nghiệm Web Studio (GitHub Pages)](https://hitechcloud-vietnam.github.io/vietqr-core-sdk/)**
+- 🚀 **[Trải Nghiệm Web Studio (GitHub Pages)](https://hitechcloudvn.github.io/vietqr-core-sdk/)**
 - 📐 **Kiến Trúc Hệ Thống:** [Tiếng Việt](docs/vi/architecture.md) | [English](docs/en/architecture.md)
 - 📜 **Đặc Tả Kỹ Thuật EMVCo & NAPAS 247:** [Tiếng Việt](docs/vi/emvco-specs.md) | [English](docs/en/emvco-specs.md)
 - 🔌 **Hướng Dẫn Cài Đặt Plugins Doanh Nghiệp:** [Tiếng Việt](docs/vi/plugins.md) | [English](docs/en/plugins.md)
