@@ -2379,7 +2379,7 @@ print("SVG:", svg_url)`;
 
 import (
     "fmt"
-    "github.com/vietqr/vietqr-go"
+    "github.com/hitechcloudvn/vietqr-core-sdk/sdks/golang"
 )
 
 func main() {
