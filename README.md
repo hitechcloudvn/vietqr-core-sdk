@@ -1,355 +1,194 @@
-# VietQR Core SDK (Enterprise PaaS & SaaS Solution)
+<p align="center"><img src="presentation/images/banner-en.png" alt="VietQR Core SDK: Create and read VietQR transfer codes on your own server, with libraries, a gateway and plugins"></p>
+
+# VietQR Core SDK
+
+**English** · [Tiếng Việt](README.vi.md)
+
+Open-source toolkit for VietQR, the QR format for NAPAS 247 bank transfers in Viet Nam, built on the EMVCo QR standard. It contains libraries for common languages, a Rust gateway that draws the QR images, and payment plugins for WooCommerce, WHMCS and HostBill. The code is created on your side, so account numbers and amounts are not sent to a QR service. Anyone who prints payment codes on invoices or checkout pages can use it; it does not confirm that money has arrived.
+
+**Showcase**: [features, flow, components](presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](presentation/vietqr-core-sdk-en.pptx), [PDF](presentation/vietqr-core-sdk-en.pdf)
+
+<p align="center"><img src="presentation/images/features-en.png" alt="What is in the toolkit: Create codes; Read codes; Gateway; Bank data; App links; Plugins"></p>
 
 <p align="center">
-  <a href="https://vietqr.net" target="_blank" rel="noopener noreferrer">
-    <img src="assets/brand/vietqr.png" alt="VietQR Official Standard" height="70" />
-  </a>
-  &emsp;&emsp;&emsp;&emsp;
-  <a href="https://napas.com.vn" target="_blank" rel="noopener noreferrer">
-    <img src="assets/brand/napas247.png" alt="NAPAS 247 Quick Transfer" height="70" />
-  </a>
+<img src="presentation/images/shot-templates.png" width="49%" alt="The seven SVG templates of the gateway, sample account">
+<img src="presentation/images/shot-studio.png" width="49%" alt="The studio page served by the gateway">
 </p>
 
-<p align="center">
-  <strong>The Definitive Open-Source NAPAS 247 &amp; EMVCo QR Code Infrastructure for Vietnam Banking Ecosystem</strong>
-</p>
+## How it works
 
-<p align="center">
-  <a href="https://vietqr-core-sdk.hitechcloud.vn/" target="_blank"><b>🚀 Launch Live Web Studio</b></a> | 
-  <a href="README.vi.md"><b>Tiếng Việt (Vietnamese)</b></a> | 
-  <a href="docs/en/architecture.md"><b>Architecture</b></a> | 
-  <a href="docs/en/emvco-specs.md"><b>EMVCo Specs</b></a> | 
-  <a href="docs/en/plugins.md"><b>Plugins (WooCommerce, WHMCS, HostBill)</b></a> | 
-  <a href="docs/openapi.yaml"><b>OpenAPI</b></a>
-</p>
+<p align="center"><img src="presentation/images/flow-en.png" alt="Order → Payload → Image → Transfer → Matching"></p>
 
-<p align="center">
-  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/pages.yml/badge.svg" alt="GitHub Pages" /></a>
-  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml"><img src="https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg" alt="Docker" /></a>
-  <a href="https://github.com/hitechcloudvn/vietqr-core-sdk/releases/tag/v2.0.0"><img src="https://img.shields.io/badge/Release-v2.0.0-blue.svg" alt="Release v2.0.0" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20|%20Windows%20|%20macOS-brightgreen.svg" alt="Platforms" />
-  <img src="https://img.shields.io/badge/Architecture-x86_64%20|%20aarch64%20|%20armv7-orange.svg" alt="Architecture" />
-  <img src="https://img.shields.io/badge/SDKs-55%2B%20Languages-purple.svg" alt="55+ SDKs" />
-</p>
+## Libraries
 
----
+[![CI](https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/ci.yml)
+[![Docker](https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/hitechcloudvn/vietqr-core-sdk/actions/workflows/docker-publish.yml)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-## 🌟 Why VietQR Core SDK?
+The packages are not on npm, PyPI, Packagist or crates.io. The name `vietqr` on PyPI belongs to another project, so install from this repository.
 
-**VietQR Core SDK** is an enterprise-grade, ultra-high-performance polyglot infrastructure complying 100% with the **Vietnamese National Standard NAPAS 247** and the international **EMVCo QR Code Specification for Payment Systems**.
+| Language | Folder | Install |
+|---|---|---|
+| Python | [`sdks/python`](sdks/python) | `pip install ./sdks/python` |
+| Node.js, TypeScript | [`sdks/nodejs`](sdks/nodejs) | `cd sdks/nodejs && npm install && npm run build`, then `npm install <path>` in your project |
+| PHP, Laravel | [`sdks/php`](sdks/php) | Composer path repository, package `vietqr/core-sdk` |
+| Go | [`sdks/golang`](sdks/golang) | `replace` directive to a local clone, or `go get` of a commit |
+| Rust | [`sdks/rust`](sdks/rust) | `vietqr = { path = "…/sdks/rust" }` (the crate reads `data/` of the repository) |
+| .NET | [`sdks/dotnet`](sdks/dotnet) | Project reference to `VietQR.Core` |
+| C, C++, Dart, Ruby, Kotlin, Swift | [`sdks/`](sdks) | Build from the folder of the language |
 
-Designed for fintech platforms, enterprise PaaS/SaaS systems, and payment developers, it runs **100% self-hosted with zero external dependencies**, guarantees **sub-millisecond latency (< 45 µs)**, and provides battle-tested production packages across **55+ programming languages**, a standalone client-side **Web Studio on GitHub Pages**, and drop-in plugins for **WordPress WooCommerce, WHMCS, and HostBill**.
+These twelve libraries have tests that run in CI. [`sdks/java`](sdks/java) has tests but no CI job. The remaining folders hold short samples that build a payload; they have no tests, so check their output before you rely on it.
 
----
+## Create and read a code
 
-## 📊 Comprehensive Comparison Matrix
+Python:
 
-| Feature / Capability | **VietQR Core SDK** (This Project) | **VietQR.io Public API** | **PayOS** | **Casso** |
-| :--- | :---: | :---: | :---: | :---: |
-| **Pricing & Licensing** | **100% Free & Open Source (MIT)** | Freemium / Paid Tiers | Paid per transaction | Monthly subscription |
-| **Hosting Model** | **100% Self-Hosted / Local / Offline** | Cloud 3rd-party only | Cloud 3rd-party only | Cloud 3rd-party only |
-| **Data Privacy & Leak Prevention** | **Zero leakage** (Never leaves your server) | Account & amounts sent to 3rd party | Transactions logged on 3rd party | Transactions logged on 3rd party |
-| **External CDN Dependencies** | **None (Zero 3rd-party calls)** | Depends on `img.vietqr.io` | Depends on PayOS servers | Depends on Casso servers |
-| **Latency / Processing Time** | **< 45 µs (Microseconds in Rust)** | 150 – 500 ms (HTTP overhead) | 120 – 400 ms (HTTP overhead) | Webhook dependent |
-| **Throughput Capacity** | **100,000+ QRs / sec** | Throttled / Rate Limited | Plan-based limits | Plan-based limits |
-| **EMVCo Bidirectional Engine** | **Encode + Decode + TLV Parser** | Generation only | Generation only | Webhook sync only |
-| **Card Transfer (`QRIBFTTC`)** | **Full Support (Account & Card)** | Account transfer only | Account transfer only | Account transfer only |
-| **Image Formats** | **Vector SVG + Raster PNG** | PNG only | PNG only | Pre-rendered PNG |
-| **Card Templates** | **7 Built-in Templates** | 2 – 3 Templates | Single layout | Single layout |
-| **Polyglot SDKs Available** | **55+ Native Languages** | 3 – 4 Languages | 3 – 4 Languages | 2 – 3 Languages |
-| **Enterprise Plugins** | **WooCommerce + WHMCS + HostBill** | Limited community plugins | WooCommerce plugin | WooCommerce plugin |
-| **VNPay v2.1.0 Gateway** | **Built-in (HMAC-SHA512)** | None | None | None |
-| **Client-Side Studio (GitHub Pages)** | **Included (Zero-backend Web Studio)** | None | None | None |
-
----
-
-## 🚀 Live Interactive Web Studio
-
-Experience the full capabilities of VietQR Core directly in your browser without spinning up any servers:
-
-👉 **[https://vietqr-core-sdk.hitechcloud.vn/](https://vietqr-core-sdk.hitechcloud.vn/)**
-
-- **Live VietQR Generator**: Real-time vector SVG and raster PNG rendering with live bank logo embedding.
-- **7 Beautiful Card Templates**: `compact2`, `compact`, `qr_only`, `print`, `loax`, `vietqr_pro`, and `payos`.
-- **Smart QR Scanner & Decoder**: Drag-and-drop, paste from clipboard (Ctrl+V), or upload any QR image to parse bank BIN, account number, beneficiary name, amount, and memo via client-side `jsQR`.
-- **45+ Banking & E-Wallet Deeplinks**: Click to test deep linking to 45+ banking apps (VCB, MB, Techcombank, VPBank, ACB, MoMo, ZaloPay, etc.) on iOS and Android.
-- **VNPay v2.1.0 Gateway Simulator**: Build HMAC-SHA512 checkout URLs and simulate IPN callbacks.
-- **Polyglot Code Generator**: Real-time snippet generation in TypeScript, Python, Go, PHP, Rust, and .NET.
-
----
-
-## ⚡ High-Performance Benchmarks
-
-Benchmarked on AMD Ryzen 9 / Linux x86_64 and Apple Silicon M2:
-
-| Metric | VietQR Core (Rust Engine) | Standard Node.js / Python API | Improvement |
-| :--- | :---: | :---: | :---: |
-| **EMVCo String Encoding** | **1.8 µs** | 42.0 µs | **23.3x faster** |
-| **TLV Parsing & Decoding** | **2.4 µs** | 58.0 µs | **24.1x faster** |
-| **Vector SVG Generation** | **44.0 µs** | 1,850 µs | **42.0x faster** |
-| **Raster PNG Generation** | **310 µs** | 6,500 µs | **20.9x faster** |
-| **Max Concurrent Throughput** | **110,000 req/sec** | 4,200 req/sec | **26.2x higher** |
-| **Resident Memory Footprint** | **< 32 MB** | 180 – 350 MB | **8.5x leaner** |
-
----
-
-## 🔌 Enterprise E-Commerce & Billing Plugins
-
-Ready-to-use payment gateway plugins located in `plugins/`:
-
-### 🛒 1. WordPress / WooCommerce (`plugins/wordpress-woocommerce/`)
-- Native WooCommerce Payment Gateway (`WC_Payment_Gateway`).
-- Dynamic QR code generation matching order total with `WC{order_id}` memo.
-- Real-time AJAX polling automatically redirects customers upon payment completion.
-- Webhook listener with HMAC-SHA256 signature verification.
-
-### 🌐 2. WHMCS Hosting Billing Module (`plugins/whmcs/`)
-- Standard WHMCS Gateway Module (`vietqr_MetaData()`, `vietqr_config()`, `vietqr_link()`).
-- Automatically ganches invoices and provisions hosting/VPS upon receipt of webhook.
-- Customizable memo prefixes (`INV`, `WHMCS`).
-
-### ☁️ 3. HostBill Cloud & Billing Module (`plugins/hostbill/`)
-- Native `PaymentModule` implementation for HostBill.
-- Formatted VND amount with one-click copy fields and mobile banking app deep links.
-- Automated `addTransaction()` and `logTransaction()` audit trails.
-
-👉 *See the full [Plugins Installation & Configuration Guide](docs/en/plugins.md).*
-
----
-
-## 💻 Multilingual Native SDKs
-
-All major SDKs feature an identical fluent builder API, support for both **Account Transfer (`QRIBFTTA`)** and **Card Transfer (`QRIBFTTC`)**, and full **EMVCo TLV parsing**:
-
-### TypeScript / Node.js
-```typescript
-import { VietQR, decodePayload, QRPay } from 'vietqr-core-sdk';
-
-// 1. Generate EMVCo QR Code
-const qr = new VietQR('970422', '0352350917')
-    .setAmount(100000)
-    .setMemo('Don hang #101')
-    .setAccountName('NGUYEN VAN A')
-    .build();
-
-// 2. Decode an existing QR Code
-const decoded = decodePayload(qr);
-console.log(decoded.bankBin, decoded.accountNumber, decoded.amount);
-```
-
-### Python
 ```python
-from vietqr import VietQR, decode_payload
+from vietqr import VietQR
 
-# Generate with Card Transfer (QRIBFTTC)
-qr = (VietQR("970422", "9704229988776655")
-      .set_service_type("QRIBFTTC")
-      .set_amount(50000)
-      .set_memo("Don hang #101")
+qr = (VietQR("970436", "1234567890")      # bank BIN or code, account number
+      .with_amount(100000)
+      .with_memo("ORDER 101")
       .build())
 
-# Parse & validate
-data = decode_payload(qr)
-print(data.bank_bin, data.account_number, data.is_card_transfer())
+data = VietQR.decode(qr)
+print(data.bin, data.account, data.amount, data.memo, data.is_valid)
 ```
 
-### Go
-```go
-qr, err := vietqr.New("970436", "1234567890").
-    WithAmount(100000).
-    WithMemo("Don hang #101").
-    WithAccountName("NGUYEN VAN A").
-    Build()
+Node.js:
 
-decoded, err := vietqr.DecodePayload(qr)
+```typescript
+import { VietQR } from "@vietqr/core-sdk";
+
+const qr = VietQR.build({ bank: "970436", account: "1234567890", amount: 100000, memo: "ORDER 101" });
+console.log(VietQR.decode(qr));
 ```
 
-### PHP / Laravel
+PHP:
+
 ```php
 use VietQR\VietQR;
-use VietQR\EMVCo;
 
-$qr = (new VietQR('970436', '1234567890'))
-    ->setAmount(100000)
-    ->setMemo('Don hang #101')
-    ->build();
-
-$data = EMVCo::decode($qr);
+$qr = VietQR::create('970436', '1234567890')->withAmount(100000)->withMemo('ORDER 101')->build();
+print_r(VietQR::decode($qr));
 ```
 
-### Rust
+Go:
+
+```go
+import vietqr "github.com/hitechcloudvn/vietqr-core-sdk/sdks/golang"
+
+qr, err := vietqr.Build(vietqr.VietQrRequest{
+    BankBinOrCode: "970436", AccountNumber: "1234567890", Amount: 100000, Memo: "ORDER 101",
+})
+data := vietqr.DecodePayload(qr)
+```
+
+Rust:
+
 ```rust
-use vietqr::{EMVCoBuilder, decode_payload};
+use vietqr::emvco::{build_payload, decode_payload, VietQrRequest};
 
-let qr = EMVCoBuilder::new("970422", "0352350917")
-    .amount(100_000)
-    .memo("Don hang #101")
-    .build();
-
-let decoded = decode_payload(&qr).unwrap();
+let qr = build_payload(&VietQrRequest::new("970436", "1234567890").amount(100_000).memo("ORDER 101"))?;
+let data = decode_payload(&qr);
 ```
 
-### .NET C#
+C#:
+
 ```csharp
 using VietQR.Core;
 
-var qr = new VietQRBuilder("970422", "0352350917")
-    .WithAmount(100000)
-    .WithMemo("Don hang #101")
-    .Build();
-
-var decoded = VietQRBuilder.Decode(qr);
+var qr = VietQR.Core.VietQR.Create("970436", "1234567890").WithAmount(100000).WithMemo("ORDER 101").Build();
+var data = VietQR.Core.VietQR.Decode(qr);
 ```
 
----
+For a transfer to a card, set the service type to `QRIBFTTC`. Libraries strip Vietnamese accents from the note and limit its length, because banks do not accept every character.
 
-## 📁 Repository Structure
+## Gateway
 
-```
-vietqr-core-sdk/
-├── assets/                       # Local offline assets (Zero 3rd-party dependencies)
-│   ├── banks/                    # 62+ Bank logos in high-res PNG (indexed by BIN & Code)
-│   ├── brand/                    # VietQR, NAPAS, PTN badges
-│   └── fonts/                    # Roboto-Bold typography supporting Vietnamese diacritics
-├── data/
-│   ├── banks.json                # Canonical NAPAS bank catalog
-│   └── deeplinks.json            # 45+ Mobile banking & wallet app URL schemes
-├── sdks/                         # 55+ Multilingual SDK implementations
-│   ├── rust/                     # High-performance Rust crate
-│   ├── golang/                   # Idiomatic Go package
-│   ├── nodejs/                   # Node.js & TypeScript SDK
-│   ├── php/                      # PHP 7.4 / 8.x Composer library
-│   ├── python/                   # Python 3.8+ package
-│   ├── dotnet/                   # .NET Standard 2.0 / .NET 8 / .NET 9
-│   ├── java/                     # Java 11+ Maven library
-│   ├── c/                        # Pure C99 SDK (CMake, Shared/Static Library)
-│   ├── cpp/                      # Modern C++17 Fluent SDK
-│   └── ...                       # 45+ other language SDKs
-├── plugins/                      # Production E-Commerce & Billing Gateways
-│   ├── wordpress-woocommerce/    # WooCommerce Payment Gateway plugin
-│   ├── whmcs/                    # WHMCS Payment Gateway module
-│   └── hostbill/                 # HostBill Payment module
-├── server/                       # Rust Axum Gateway Engine (PaaS / SaaS)
-│   ├── Cargo.toml
-│   └── src/                      # Gateway server, EMVCo encoder/decoder, SVG/PNG renderer
-├── deploy/                       # Production deployment configurations
-│   ├── docker/                   # Multi-arch Dockerfile & Docker Compose
-│   ├── linux/                    # Automated shell installer & Systemd service
-│   └── reverse-proxy/            # Caddy & Nginx reverse proxy templates
-├── docs/                         # Comprehensive Bilingual Documentation & GitHub Pages Studio
-│   ├── index.html                # Web Studio HTML5
-│   ├── app.js                    # Client-side engine, scanner, templates
-│   ├── styles.css                # Modern responsive UI styling
-│   ├── vi/                       # Vietnamese documentation (Kiến trúc, Cài đặt, API, SDK)
-│   ├── en/                       # English documentation (Architecture, Deployment, API, SDKs)
-│   └── openapi.yaml              # Complete OpenAPI 3.0.3 specification
-└── .github/workflows/            # Automated CI/CD workflows
-    ├── ci.yml                    # Automated tests across all SDKs
-    ├── pages.yml                 # Automated GitHub Pages deployment
-    ├── release-artifacts.yml     # Cross-platform compilation for 10 OS/CPU targets
-    └── docker-publish.yml        # Multi-arch Docker build & push to GHCR
-```
+`vietqr-gateway` is an HTTP server in Rust. It draws the QR images, lists banks, reads codes and serves a studio page where staff can create a code by hand.
 
----
-
-## ⚡ Quick Start: Deploying the Gateway (SaaS)
-
-### Option A: Docker Compose with Automated Let's Encrypt SSL (Recommended)
-
-1. Clone the repository and configure your custom domain:
-   ```bash
-   cd deploy/docker
-   cp .env.example .env
-   ```
-2. Edit `.env` with your domain:
-   ```ini
-   DOMAIN=qr.yourdomain.com
-   PORT=8080
-   SCHEME=https
-   ACME_EMAIL=admin@yourdomain.com
-   ```
-3. Start the stack:
-   ```bash
-   docker-compose -f docker-compose.prod.yml up -d
-   ```
-   *Caddy automatically requests and renews valid TLS certificates from Let's Encrypt and proxies traffic to the Gateway!*
-
----
-
-### Option B: Native Linux Systemd Service
-
-Install on any Linux distribution (Ubuntu, Debian, CentOS, RHEL, Alpine):
 ```bash
-sudo bash deploy/linux/install.sh --domain qr.yourdomain.com --scheme https
+cd server
+cargo run --release        # http://localhost:8080
 ```
-The installer automatically detects CPU architecture (`x86_64`, `aarch64`, `armv7l`), deploys local bank assets, and registers `vietqr.service`.
 
-Manage the service:
+Prebuilt binaries for Linux, macOS and Windows are attached to the [releases](https://github.com/hitechcloudvn/vietqr-core-sdk/releases), together with `SHA256SUMS.txt`.
+
+Use an image in a page or an e-mail:
+
+```html
+<img src="https://qr.example.com/image/970436-1234567890-compact2.svg?amount=100000&addInfo=ORDER101&accountName=NGUYEN+VAN+A" alt="VietQR">
+```
+
+| Route | Use |
+|---|---|
+| `GET /image/{bank}-{account}-{template}.svg` or `.png` | QR image |
+| `GET` or `POST /api/v1/generate` | Payload, image link and app link as JSON |
+| `GET` or `POST /api/v1/decode` | Fields of a payload |
+| `GET /api/v1/banks`, `/api/v1/banks/search?q=` | Bank list |
+| `GET /api/v1/deeplinks`, `/pay` | App links and the page that opens a banking app |
+| `GET /studio` | Studio page |
+| `GET /health`, `/metrics` | Monitoring |
+
+Templates: `compact2` (default), `compact`, `qr_only`, `print`, `loax`, `vietqr_pro`, `payos`. Prefer SVG, or `print` for PNG: in v1.0.0 the PNG of the other templates has wrong colours. The code is white, the background depends on the viewer, and scanners that do not read inverted codes fail.
+
+| Variable | Meaning |
+|---|---|
+| `PORT` | Port, default `8080` |
+| `DOMAIN`, `SCHEME` | Public address used in links |
+| `REDIRECT_RASTER_TO_SVG` | Answer PNG requests with a redirect to SVG |
+
+The gateway is meant for an internal network. Put it behind your reverse proxy and control access there; do not expose its port to the Internet.
+
+## Deployment
+
+Docker Compose with Caddy, which requests the certificate:
+
 ```bash
-sudo systemctl status vietqr
-sudo journalctl -u vietqr -f
+cd deploy/docker
+cp .env.example .env       # set DOMAIN and ACME_EMAIL
+docker compose -f docker-compose.prod.yml up -d --build
 ```
 
----
+Linux service: build the gateway first, then run the installer as root. It copies `server/target/release/vietqr-gateway` and creates `vietqr.service`.
 
-## 🔗 QuickLinks & Deeplinks (Zero 3rd-Party)
-
-### 1. Vector SVG & High-Res PNG Image Endpoints
-Embed crisp vector or high-speed raster QR codes directly into invoices, web apps, emails, and PDFs:
-
-**Modern SVG Vector Route:**
-```html
-<img src="https://qr.yourdomain.com/image/970422-0352350917-compact2.svg?amount=50000&addInfo=ORDER100&accountName=NGUYEN+VAN+A" alt="VietQR SVG" />
+```bash
+(cd server && cargo build --release)
+sudo bash deploy/linux/install.sh --domain qr.example.com
 ```
 
-**Short SVG Route (defaults to `compact2`):**
-```html
-<img src="https://qr.yourdomain.com/image/970422-0352350917.svg" alt="VietQR Default SVG" />
-```
+Without a local build the installer tries to download a binary, and the address in the script does not point to this organisation. Build first, or place a binary from our releases next to the script. More in the [deployment guide](docs/en/deployment.md).
 
-**7 Official & Community Templates:**
-- `compact2` (Default standard card with bank header, account, and recipient)
-- `compact` (Minimalist card)
-- `qr_only` (Pure QR matrix without frame or text)
-- `print` (High-contrast clean layout for POS thermal and A4/A5 printers)
-- `loax` (Modern gradient badge with bank branding)
-- `vietqr_pro` (Enterprise VietQR Pro gold/dark theme)
-- `payos` (Modern tech-forward fintech styling)
+## Plugins
 
----
+| Platform | Folder | Notes |
+|---|---|---|
+| WordPress, WooCommerce | [`plugins/wordpress-woocommerce`](plugins/wordpress-woocommerce/README.md) | Shows the code at checkout and waits for the order status |
+| WHMCS | [`plugins/whmcs`](plugins/whmcs/README.md) | Gateway module with callback |
+| HostBill | [`plugins/hostbill`](plugins/hostbill/README.md) | Payment module with callback |
 
-## 🌐 55+ Supported Programming Languages
+Each plugin marks an invoice as paid when a webhook with the right note and amount arrives. The webhook must come from a service that watches your bank account. **Always set the webhook secret:** without it the callback accepts any request.
 
-| Category | Languages |
-| :--- | :--- |
-| **Systems & Native** | Rust, C, C++, Go, Zig, Nim, Crystal, D, Pascal, Fortran, V, Ada |
-| **Enterprise & JVM** | Java, Kotlin, Scala, Groovy, Clojure, C# .NET, F#, VB.NET |
-| **Web & Scripting** | Node.js, TypeScript, Python, PHP, Ruby, Perl, Lua, AWK, Bash, PowerShell |
-| **Mobile & Cross-Platform** | Swift (iOS), Dart (Flutter), Objective-C |
-| **Functional** | Elixir, Erlang, Haskell, OCaml, Racket, Common Lisp, Scheme, Elm, PureScript |
-| **Data & Scientific** | Julia, R |
-| **Fintech & Web3** | Solidity, Vyper, Ballerina, ReScript, CoffeeScript, Apex, ActionScript, Haxe, Smalltalk, WASM |
+## Documentation
 
----
+- [Architecture](docs/en/architecture.md)
+- [EMVCo and NAPAS 247 format](docs/en/emvco-specs.md)
+- [Libraries](docs/en/sdk-guides.md)
+- [HTTP API](docs/en/api-reference.md) and [OpenAPI](docs/openapi.yaml)
+- [Plugins](docs/en/plugins.md)
+- [Changelog](CHANGELOG.md)
 
-## 📚 Complete Technical Documentation
+`docs/index.html` is a studio that runs in the browser without the gateway. Open it through a local web server, for example `python3 -m http.server -d docs`.
 
-- 🚀 **[Live GitHub Pages Web Studio](https://hitechcloudvn.github.io/vietqr-core-sdk/)**
-- 📐 **Architecture:** [English](docs/en/architecture.md) | [Tiếng Việt](docs/vi/architecture.md)
-- 📜 **EMVCo & NAPAS 247 Specs:** [English](docs/en/emvco-specs.md) | [Tiếng Việt](docs/vi/emvco-specs.md)
-- 🔌 **Enterprise Plugins Guide:** [English](docs/en/plugins.md) | [Tiếng Việt](docs/vi/plugins.md)
-- 📦 **SDK Integration Guides:** [English](docs/en/sdk-guides.md) | [Tiếng Việt](docs/vi/sdk-guides.md)
-- 📡 **REST API & QuickLinks:** [English](docs/en/api-reference.md) | [Tiếng Việt](docs/vi/api-reference.md)
-- 🐳 **Production Deployment:** [English](docs/en/deployment.md) | [Tiếng Việt](docs/vi/deployment.md)
-- 📋 **OpenAPI 3.0 Specification:** [`docs/openapi.yaml`](docs/openapi.yaml)
+## Trademarks
 
----
+VietQR and NAPAS 247 are names and logos of their owners; see [vietqr.net](https://vietqr.net) and [napas.com.vn](https://napas.com.vn). Bank and wallet logos belong to the banks and wallets. This project is not a product of NAPAS.
 
-## 🛡️ License & Authors
+## License
 
-- **License:** [MIT License](LICENSE)
-- **Author:** **HiTechCloud Vietnam** (<contact@hitechcloud.vn>) & **Pho Tue SoftWare Solutions JSC**
-- **Community:** Open for contributions, pull requests, and commercial use.
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 VietQR Core SDK Contributors. Maintained by HiTechCloud Vietnam and Pho Tue SoftWare Solutions JSC.
 
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
